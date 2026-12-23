@@ -1,0 +1,91 @@
+- ask: "Which data type would you choose for a customer's full name?"
+  one_of:
+    - "`INTEGER`"
+    - "`TEXT`"
+    - "`BOOLEAN`"
+    - "`DATE`"
+  answer: "`TEXT`"
+  explanation: "`TEXT` stores names of different lengths, including spaces, accents and hyphens."
+
+- ask: "Superstore needs to store postal codes such as `02108`. Which data type would you choose?"
+  one_of:
+    - "`INTEGER`"
+    - "`NUMERIC`"
+    - "`TEXT`"
+    - "`SMALLINT`"
+  answer: "`TEXT`"
+  explanation: "`TEXT` keeps all five characters. A numeric type would store `02108` as `2108`, losing the leading zero."
+
+- ask: "Which data type would you choose to store the number of office chairs purchased in an order?"
+  one_of:
+    - "`TEXT`"
+    - "`BOOLEAN`"
+    - "`INTEGER`"
+    - "`DATE`"
+  answer: "`INTEGER`"
+  explanation: "Chairs are counted in whole units. With `INTEGER`, you can add quantities across orders to find the total number sold."
+
+- ask: "A wireless mouse costs $24.99. Which data type would be most appropriate for storing its exact price?"
+  one_of:
+    - "`INTEGER`"
+    - "`REAL`"
+    - "`NUMERIC(10, 2)`"
+    - "`BOOLEAN`"
+  answer: "`NUMERIC(10, 2)`"
+  explanation: "`NUMERIC(10, 2)` stores the price exactly to two decimal places. `INTEGER` cannot store the cents, and `REAL` can introduce small rounding errors."
+
+- ask: "Which of the following values can be stored in a `NUMERIC(5, 2)` column without rounding? Select all that apply."
+  any_of:
+    - "`123.45`"
+    - "`9.99`"
+    - "`1234.56`"
+    - "`999.99`"
+    - "`123.456`"
+  answer: ["`123.45`","`9.99`","`999.99`"]
+  explanation: "Five digits in total with two after the decimal point leaves room for three before it. `1234.56` has too many digits before the point, and `123.456` would round to `123.46`."
+
+- ask: "Superstore wants to record the date an order was shipped, without recording the time. Which data type should we use?"
+  one_of:
+    - "`TIME`"
+    - "`DATE`"
+    - "`TIMESTAMP`"
+    - "`TEXT`"
+  answer: "`DATE`"
+  explanation: "`DATE` stores a calendar day. You can subtract the order date from the shipping date to count how many days it took to ship."
+
+- ask: "We need to record the exact date and time a customer placed an order. Which data type would you choose?"
+  one_of:
+    - "`DATE`"
+    - "`TIME`"
+    - "`TIMESTAMP`"
+    - "`INTEGER`"
+  answer: "`TIMESTAMP`"
+  explanation: "`TIMESTAMP` stores both parts together, for example `2023-01-03 14:30:00`. `DATE` alone would lose the time, and `TIME` alone would lose the day."
+
+- ask: "Which of the following columns would be good candidates for the `BOOLEAN` data type? Select all that apply."
+  any_of:
+    - "`is_returned`"
+    - "`customer_name`"
+    - "`is_available`"
+    - "`quantity`"
+    - "`is_active`"
+  answer: ["`is_returned`","`is_available`","`is_active`"]
+  explanation: "Returned, available and active are yes-or-no questions that `TRUE` and `FALSE` can answer. A customer name needs text and a quantity needs a number."
+
+- ask: "What will PostgreSQL return when executing `SELECT 9 / 4;`?"
+  one_of:
+    - "`2.25`"
+    - "`2`"
+    - "`3`"
+    - "An error."
+  answer: "`2`"
+  explanation: "Both numbers are integers, so PostgreSQL discards the fractional part of `2.25`. Try `SELECT 9.0 / 4;` to keep it."
+
+- ask: "What will PostgreSQL return when executing `SELECT pg_typeof(9.0 / 4);`?"
+  one_of:
+    - "`integer`"
+    - "`text`"
+    - "`numeric`"
+    - "`boolean`"
+  answer: "`numeric`"
+  explanation: "PostgreSQL treats `9.0` as `numeric`, so the division produces a `numeric` result. `pg_typeof()` returns the type of that result rather than its value, `2.25`."

@@ -1,0 +1,35 @@
+title: Creating Your First Table
+difficulty: 1
+tags: []
+draft: true
+kind: terminal
+startingPoint: empty-superstore
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -At -v ON_ERROR_STOP=1 <<'SQL'
+
+  SELECT CASE
+    WHEN c.relkind <> 'r' OR c.relpersistence <> 'p' THEN 'Create a permanent table named public.customers.'
+    WHEN c.relowner <> current_user::regrole THEN 'The table should belong to analyst.'
+    WHEN (SELECT array_agg(a.attname::text ORDER BY a.attname)
+          FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped)
+          IS DISTINCT FROM ARRAY['customer_id','name','segment']
+      THEN 'Check the column names with \d public.customers. You need customer_id, name and segment.'
+    WHEN EXISTS (SELECT FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0
+                 AND NOT a.attisdropped AND a.atttypid <> 'text'::regtype)
+      THEN 'Check the column types with \d public.customers. All three should be TEXT.'
+    ELSE 'pass'
+  END
+
+  FROM pg_class c WHERE c.oid = to_regclass('public.customers');
+
+  SQL
+
+  ) || { echo 'Check that you can connect with psql -U analyst -d superstore.';
+  exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "${result:-Create the customers table in the public schema of superstore.}"
+    exit 1
+  fi
+
+  echo 'The customers table belongs to analyst and has all three TEXT columns.'

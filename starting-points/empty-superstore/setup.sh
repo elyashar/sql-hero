@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+psql -X -w -v ON_ERROR_STOP=1 -U postgres -d postgres \
+  -c 'CREATE USER analyst' \
+  -c 'CREATE DATABASE superstore OWNER analyst'

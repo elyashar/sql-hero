@@ -1,0 +1,41 @@
+title: Creating Users and Databases
+difficulty: 1
+tags: []
+draft: true
+kind: terminal
+startingPoint: fresh-postgres
+check: >-
+  result=$(psql -XAtw -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+
+  SELECT CASE
+    WHEN r.oid IS NULL THEN 'Create the analyst user first.'
+    WHEN NOT r.rolcanlogin THEN 'The analyst role needs permission to log in.'
+    WHEN r.rolsuper THEN 'The analyst user should not be a superuser.'
+    WHEN d.oid IS NULL THEN 'Create the superstore database next.'
+    WHEN d.datdba <> r.oid THEN 'The superstore database exists. Make analyst its owner.'
+    ELSE 'ready'
+  END
+
+  FROM (VALUES (1)) AS seed(n)
+
+  LEFT JOIN pg_catalog.pg_roles r ON r.rolname = 'analyst'
+
+  LEFT JOIN pg_catalog.pg_database d ON d.datname = 'superstore';
+
+  SQL
+
+  ) || { echo 'Could not reach PostgreSQL. Run pg_isready -U postgres and try
+  again.'; exit 1; }
+
+  if [ "$result" != ready ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  if ! psql -XAtw -U analyst -d superstore -c 'SELECT 1' >/dev/null; then
+    echo 'Check that analyst can connect to superstore.'
+    exit 1
+  fi
+
+  echo 'Ready! analyst owns superstore and can connect without superuser
+  privileges.'

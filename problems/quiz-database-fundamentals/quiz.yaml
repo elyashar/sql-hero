@@ -1,0 +1,61 @@
+- ask: "Why is Superstore migrating its data from Excel to a relational database?"
+  one_of:
+    - "Excel cannot store numbers."
+    - "To reduce data duplication and improve data consistency."
+    - "SQL requires Excel to be installed."
+    - "Relational databases automatically generate sales reports."
+  answer: "To reduce data duplication and improve data consistency."
+
+- ask: "What does SQL stand for?"
+  one_of:
+    - "Standard Question Language"
+    - "Structured Query Language"
+    - "Sequential Query Logic"
+    - "Structured Question Logic"
+  answer: "Structured Query Language"
+
+- ask: "Which of the following are relational database management systems? Select all that apply."
+  any_of:
+    - "PostgreSQL"
+    - "MongoDB"
+    - "MySQL"
+    - "SQLite"
+  answer: ["PostgreSQL","MySQL","SQLite"]
+
+- ask: "What does a row represent in a relational database table?"
+  one_of:
+    - "A single record."
+    - "A database."
+    - "A collection of tables."
+    - "A column's data type."
+  answer: "A single record."
+
+- ask: "What's the relationship between SQL and PostgreSQL?"
+  one_of:
+    - "They're two names for the same software."
+    - "PostgreSQL is a programming language."
+    - "SQL is a language, and PostgreSQL is software that executes SQL instructions."
+    - "SQL is a newer version of PostgreSQL."
+  answer: "SQL is a language, and PostgreSQL is software that executes SQL instructions."
+
+- ask: "Where can PostgreSQL run? Select all that apply."
+  any_of:
+    - "On your laptop."
+    - "Inside a virtual machine."
+    - "Inside a Docker container."
+    - "On a cloud server."
+  answer: ["On your laptop.","Inside a virtual machine.","Inside a Docker container.","On a cloud server."]
+
+- ask: "What is the main purpose of a package manager?"
+  one_of:
+    - "Managing database users."
+    - "Installing, updating and removing software."
+    - "Executing SQL queries."
+    - "Creating database backups."
+  answer: "Installing, updating and removing software."
+
+- ask: "Superstore has 100 rows in its Orders worksheet. Does that necessarily mean it has received 100 orders?"
+  one_of:
+    - "Yes, each row always represents a different order."
+    - "No, a single order can contain multiple products and span several rows."
+  answer: "No, a single order can contain multiple products and span several rows."
