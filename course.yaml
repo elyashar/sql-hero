@@ -25,7 +25,7 @@ runtime:
         -l,
         /tmp/postgres.log,
         -o,
-        "-c listen_addresses=",
+        -c listen_addresses=,
         -W,
         start
       ]
@@ -72,3 +72,4 @@ sections:
           ]
       }
   ]
+upstream: https://github.com/Mankee-brain/sql-hero.git
