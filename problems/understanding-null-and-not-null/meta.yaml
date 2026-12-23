@@ -1,7 +1,6 @@
 title: Understanding NULL and NOT NULL
 difficulty: 1
 tags: []
-draft: true
 kind: terminal
 startingPoint: customers-table
 check: >-

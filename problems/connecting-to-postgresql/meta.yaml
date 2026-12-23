@@ -1,6 +1,5 @@
 title: Connecting to PostgreSQL
 difficulty: 1
 tags: []
-draft: true
 kind: terminal
 startingPoint: fresh-postgres
