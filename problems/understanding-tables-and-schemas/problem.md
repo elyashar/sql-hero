@@ -11,6 +11,8 @@ We've created a **database** for **Superstore**, but we haven't defined how we'r
 
 Remember the **data duplication** problem we discussed in our first lesson? Phillina's information appears three times because she purchased three different products in the same order. Let's start solving that problem, by storing customer data **once**!.
 
+<p align="center"><img src="../../assets/data-duplication.png" width="270" alt="The SQL Hero cat looks dizzy. Two rows say Phillina, but the third says Philina with one l."></p>
+
 ## Designing the customers table
 
 We'll create a dedicated table to store information about our **customers**. Before writing any SQL, let's think about what information we need to store. For now, we'll keep things simple.
@@ -20,6 +22,8 @@ We'll create a dedicated table to store information about our **customers**. Bef
 | `customer_id` | A unique identifier for each customer | DP-13000 |
 | `name` | The customer's full name | Darren Powers |
 | `segment` | The customer segment | Consumer |
+
+<p align="center"><img src="../../assets/blueprint-cat.png" width="300" alt="The SQL Hero cat sketches three connected database tables on a blueprint."></p>
 
 Our table will be called `customers`, and if we were to populate it using the four rows from our previous example, it would look like this:
 
@@ -64,6 +68,8 @@ Throughout this course, we'll use:
 - Underscores to separate words (`order_items` instead of `orderItems`).
 - Plural names for tables (`customers` instead of `customer`).
 - Descriptive names for columns (`unit_price` instead of `price`, `order_date` instead of `date`, `customer_id` instead of `cid`).
+
+<p align="center"><img src="../../assets/handshake-cats.png" width="270" alt="The SQL Hero cat and a colleague shake paws to agree on naming conventions."></p>
 
 | Recommended | Avoid |
 |---|---|
@@ -127,6 +133,8 @@ In our first lesson, we used the word *schema* to describe the overall structure
 
 You'll encounter both meanings throughout your SQL journey.
 
+<p align="center"><img src="../../assets/two-meanings-of-schema.png" width="360" alt="A puzzled cat considers two meanings of schema. Blue shows the database design and red shows a named container for tables."></p>
+
 ## The public schema
 
 When we created our `superstore` database, PostgreSQL already provided us with a default schema called `public`. We didn't need to create it ourselves. At the beginning, we'll keep our tables inside this [**default schema**](https://www.postgresql.org/docs/17/ddl-schemas.html#DDL-SCHEMAS-PUBLIC).
@@ -160,6 +168,8 @@ Let's see what we currently have. Open your terminal and connect to PostgreSQL:
 ```bash
 psql -U analyst -d superstore
 ```
+
+<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
 
 ### Listing schemas
 
@@ -236,6 +246,8 @@ This is known as a **schema-qualified table name**. We'll see it in action short
 We've decided what our first table will be called and which columns it will contain. But there's still an important question to answer:
 
 > **What kind of information can each column store?**
+
+<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
 
 Can a **customer ID** contain letters? Can a **price** contain decimal numbers? How should we store a date? And remember those two calculations from the previous lesson?
 

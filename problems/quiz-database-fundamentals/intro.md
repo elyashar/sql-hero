@@ -2,4 +2,4 @@
 
 Before connecting to PostgreSQL, check what you remember about Superstore's workbook, relational databases and PostgreSQL.
 
-Answer all eight questions. For questions marked **Select all that apply**, choose every correct option.
+<p align="center"><img src="../../assets/quiz-cat.png" width="240" alt="The SQL Hero cat fills in a quiz, sweating with its tongue out in concentration."></p>

@@ -1,8 +1,12 @@
 # Databases and SQL
 
+A **database** is an organised collection of data that makes it possible to store, retrieve and modify information.
+
+<p align="center"><img src="../../assets/database-logos.png" width="420" alt="The puzzled SQL Hero cat is surrounded by the logos of MySQL, PostgreSQL, SQLite, MongoDB, CouchDB, Redis, Amazon DynamoDB, Neo4j and Amazon Neptune."></p>
+
 ## What's a database?
 
-A **database** is an organised collection of data that makes it possible to store, retrieve and modify information. There are multiple types of databases:
+There are multiple types of databases:
 
 - Relational databases (like MySQL, PostgreSQL and SQLite).
 - Document databases (like MongoDB and CouchDB).
@@ -46,10 +50,13 @@ WHERE price > 100;
 
 A request for information like this is called a [**query**](https://www.postgresql.org/docs/17/sql-select.html). Here's what the database would return for our example.
 
-| name | price |
-|---|---:|
-| Office Chair | 149.99 |
-| Standing Desk | 349.00 |
+```text
+     name      | price
+---------------+--------
+ Office Chair  | 149.99
+ Standing Desk | 349.00
+(2 rows)
+```
 
 Compare the result with the original table. Only two products cost more than $100, and we asked to see just their names and prices. Don't worry about understanding every word yet. We'll write queries together soon. For now, you can read the example without running it. We haven't created the table yet.
 

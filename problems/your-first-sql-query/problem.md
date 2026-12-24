@@ -10,6 +10,8 @@ From your Linux terminal, start the **PostgreSQL client**:
 psql -U analyst -d superstore
 ```
 
+<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+
 If you're already at the `superstore=>` prompt, you can stay there.
 
 > [!TIP]
@@ -36,6 +38,8 @@ You should see something like this.
 
 🎉 You've just executed your first SQL query!
 
+<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+
 | Part | Meaning |
 |---|---|
 | `SELECT` | Ask PostgreSQL to return a result. |
@@ -51,6 +55,8 @@ A customer wants to buy three office chairs at $149.99 each. How much will they 
 ```sql
 SELECT 149.99 * 3;
 ```
+
+The **output** should look something like:
 
 ```text
  ?column?
@@ -68,6 +74,8 @@ PostgreSQL calculated the total using the numbers you supplied. It didn't need t
 | `*` | Multiplication | `SELECT 10 * 5;` | 50 |
 | `/` | Division | `SELECT 10 / 5;` | 2 |
 | `%` | Remainder | `SELECT 10 % 3;` | 1 |
+
+<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
 
 > [!TIP]
 > **Something to try**
@@ -107,9 +115,12 @@ SELECT
 
 If you type the query one line at a time, the prompt changes to `superstore->` while psql waits for the rest. The semicolon on the last line tells psql the statement is complete.
 
-| product_name | unit_price | quantity | total_price |
-|---|---:|---:|---:|
-| Office Chair | 149.99 | 3 | 449.97 |
+```text
+ product_name | unit_price | quantity | total_price
+--------------+------------+----------+-------------
+ Office Chair |     149.99 |        3 |      449.97
+(1 row)
+```
 
 Does this look familiar? Our result already looks like a small Excel spreadsheet, complete with column names and a row of data.
 
@@ -129,16 +140,19 @@ In the last lesson, we used `\conninfo` to check our connection. We can also ask
 SELECT current_database();
 ```
 
-| current_database |
-|---|
-| superstore |
+The **output** should look like:
+
+```text
+ current_database
+------------------
+ superstore
+(1 row)
+```
 
 The built-in function [`current_database()`](https://www.postgresql.org/docs/17/functions-info.html#FUNCTIONS-INFO-SESSION) returns the name of the database we're connected to.
 
 > [!NOTE]
-> Remember when we talked about **SQL dialects**?
->
-> `current_database()` is a PostgreSQL-specific function. Other database engines may provide different functions to retrieve the same information.
+> Remember when we talked about **SQL dialects**? Well, `current_database()` is a PostgreSQL-specific function. Other database engines may provide different functions to retrieve the same information.
 >
 > For example, in MySQL, we would write `SELECT DATABASE();`.
 >
@@ -150,9 +164,14 @@ Now let's find out which user we're working as.
 SELECT current_user;
 ```
 
-| current_user |
-|---|
-| analyst |
+The **output** should look like:
+
+```text
+ current_user
+--------------
+ analyst
+(1 row)
+```
 
 Notice the parentheses after `current_database()`. Leave them off `current_user`, which is a [special SQL expression](https://www.postgresql.org/docs/17/functions-info.html#FUNCTIONS-INFO-SESSION).
 
@@ -171,15 +190,20 @@ You've received another email from Superstore's IT department.
 >
 > Thanks!
 
+<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+
 Write one `SELECT` statement in psql that produces this result.
 
-| database_name | username |
-|---|---|
-| superstore | analyst |
+```text
+ database_name | username
+---------------+----------
+ superstore    | analyst
+(1 row)
+```
 
 Use aliases to match both column headings. Ask PostgreSQL for the current database and user so your query will still work if someone runs it from a different account. Don't type `'superstore'` or `'analyst'` into the query.
 
-Compare your result with the table above. You can also use `\conninfo` to double-check both values. When they match, type `\q` to return to the Linux terminal and choose **Mark as done**.
+Compare your result with the output above. You can also use `\conninfo` to double-check both values. When they match, type `\q` to return to the Linux terminal and choose **Mark as done**.
 
 ## What's next?
 
@@ -190,5 +214,7 @@ You've completed the first section of SQL Hero! In this lesson you've learned:
 - How to write queries that calculate totals and report connection details.
 
 Our query returned a row about office chairs, but where would we store that row so it's still there tomorrow?
+
+<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
 
 In the next section, we'll return to the Superstore workbook and design our first database table.

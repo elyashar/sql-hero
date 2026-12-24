@@ -1,0 +1,47 @@
+title: "Primary Keys and Unique Constraints"
+kind: terminal
+difficulty: 1
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -At -v ON_ERROR_STOP=1 <<'SQL'
+
+  SELECT CASE
+    WHEN c.relkind <> 'r' OR c.relpersistence <> 'p' THEN 'Create a permanent table named public.customers.'
+    WHEN c.relowner <> current_user::regrole THEN 'The table should belong to analyst.'
+    WHEN (SELECT array_agg(a.attname::text ORDER BY a.attname)
+          FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped)
+          IS DISTINCT FROM ARRAY['customer_id','name','segment']
+      THEN 'Check the column names with \d public.customers. You need customer_id, name and segment.'
+    WHEN EXISTS (SELECT FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attnum > 0
+                 AND NOT a.attisdropped AND a.atttypid <> 'text'::regtype)
+      THEN 'Check the column types with \d public.customers. All three should be TEXT.'
+    WHEN EXISTS (SELECT FROM pg_attribute a WHERE a.attrelid = c.oid
+                 AND a.attname IN ('customer_id','name') AND NOT a.attnotnull)
+      THEN 'Set NOT NULL on both customer_id and name.'
+    WHEN EXISTS (SELECT FROM pg_attribute a WHERE a.attrelid = c.oid
+                 AND a.attname = 'segment' AND a.attnotnull)
+      THEN 'Keep segment optional. Check the Nullable column in \d customers.'
+    WHEN NOT EXISTS (SELECT FROM pg_constraint k WHERE k.conrelid = c.oid AND k.contype = 'p')
+      THEN 'Add a PRIMARY KEY to customers. UNIQUE alone does not declare a primary key.'
+    WHEN NOT EXISTS (
+      SELECT FROM pg_constraint k
+      JOIN pg_attribute a ON a.attrelid = k.conrelid AND a.attname = 'customer_id'
+      WHERE k.conrelid = c.oid AND k.contype = 'p' AND k.conkey = ARRAY[a.attnum]
+    ) THEN 'Check the primary key with \d customers. It should contain only customer_id.'
+    ELSE 'pass'
+  END
+
+  FROM pg_class c WHERE c.oid = to_regclass('public.customers');
+
+  SQL
+
+  ) || { echo 'Check that you can connect with psql -U analyst -d superstore.';
+  exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "${result:-Create the customers table in the public schema of superstore.}"
+    exit 1
+  fi
+
+  echo 'customer_id is the primary key. The name is required and the segment is
+  optional.'
+startingPoint: customers-not-null

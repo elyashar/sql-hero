@@ -14,7 +14,7 @@
     - "Structured Question Logic"
   answer: "Structured Query Language"
 
-- ask: "Which of the following are relational database management systems? Select all that apply."
+- ask: "Which of the following are relational database management systems?"
   any_of:
     - "PostgreSQL"
     - "MongoDB"
@@ -38,7 +38,7 @@
     - "SQL is a newer version of PostgreSQL."
   answer: "SQL is a language, and PostgreSQL is software that executes SQL instructions."
 
-- ask: "Where can PostgreSQL run? Select all that apply."
+- ask: "Where can PostgreSQL run?"
   any_of:
     - "On your laptop."
     - "Inside a virtual machine."

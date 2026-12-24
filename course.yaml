@@ -68,8 +68,12 @@ sections:
             understanding-data-types,
             quiz-choosing-the-right-data-type,
             creating-your-first-table,
-            understanding-null-and-not-null
+            understanding-null-and-not-null,
+            primary-keys-and-unique-constraints,
+            the-check-constraint,
+            quiz-tables-data-types-and-constraints
           ]
-      }
+      },
+    {title: Working with Data, problems: [inserting-your-first-records]}
   ]
 upstream: https://github.com/Mankee-brain/sql-hero.git

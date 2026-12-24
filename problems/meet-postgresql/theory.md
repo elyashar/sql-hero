@@ -30,6 +30,8 @@ There are many relational database management systems available. You might have 
 
 All of them support SQL, although each has its own features and slight differences in syntax. These variations are known as **SQL dialects**. The good news is that most of what you'll learn throughout this course will also be useful if you work with a different database engine in the future.
 
+<p align="center"><img src="../../assets/one-language-many-engines.png" width="420" alt="The smiling SQL Hero cat holds up a SQL sign surrounded by the logos of PostgreSQL, MySQL, SQLite, Microsoft SQL Server and Oracle Database."></p>
+
 ## Why PostgreSQL?
 
 For our Superstore migration project, we've chosen **PostgreSQL**, often referred to as **Postgres**. There are several reasons for this choice.
@@ -48,9 +50,7 @@ PostgreSQL is a piece of software that you can install on your computer, just li
 
 ### On your own computer
 
-You can install PostgreSQL directly on your laptop or desktop computer.
-
-This is a common choice for learning, experimenting and developing applications.
+You can install PostgreSQL directly on your laptop or desktop computer. This is a common choice for learning, experimenting and developing applications.
 
 ### On a dedicated server
 
@@ -86,9 +86,7 @@ Let's see how simple it can be to install it on Ubuntu, a popular Linux distribu
 
 ### A quick introduction to package managers
 
-If you've ever installed software on Windows or macOS, you're probably familiar with downloading an installer and following a series of steps. On Linux, software is often installed using a **package manager**.
-
-A package manager is a tool that helps you find, install, update and remove software. It also takes care of installing other software that a program depends on.
+If you've ever installed software on Windows or macOS, you're probably familiar with downloading an installer and following a series of steps. On Linux, software is often installed using a **package manager**. A package manager is a tool that helps you find, install, update and remove software. It also takes care of installing other software that a program depends on.
 
 Different Linux distributions use different package managers.
 
@@ -99,17 +97,15 @@ Different Linux distributions use different package managers.
 | Arch Linux | Pacman |
 | Alpine Linux | APK |
 
-Ubuntu uses [APT](https://documentation.ubuntu.com/server/how-to/software/package-management/).
+Ubuntu uses [APT](https://documentation.ubuntu.com/server/how-to/software/package-management/). To install PostgreSQL, we would open a terminal and execute two commands:
 
-To install PostgreSQL, we would open a terminal and execute two commands.
-
-First, update the list of available packages.
+1. First, update the list of available packages.
 
 ```bash
 sudo apt update
 ```
 
-Then, install PostgreSQL.
+2. Then, install PostgreSQL.
 
 ```bash
 sudo apt install postgresql
@@ -144,6 +140,8 @@ Throughout this course, you'll have your very own **virtual machine (VM)**. A vi
 | Installation required | None |
 
 Your virtual machine is isolated from other students' environments and your own operating system. More importantly, **your work will persist throughout the course** ✅.
+
+<p align="center"><img src="../../assets/postgresql-server.png" width="320" alt="The SQL Hero cat guards a PostgreSQL 17 server with a golden key."></p>
 
 Every database you create, every table you design and every record you insert will become part of your Superstore migration project. We'll start with an **empty project** and gradually build a relational database capable of replacing Superstore's existing Excel workbook.
 

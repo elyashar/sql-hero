@@ -34,7 +34,7 @@
   answer: "`NUMERIC(10, 2)`"
   explanation: "`NUMERIC(10, 2)` stores the price exactly to two decimal places. `INTEGER` cannot store the cents, and `REAL` can introduce small rounding errors."
 
-- ask: "Which of the following values can be stored in a `NUMERIC(5, 2)` column without rounding? Select all that apply."
+- ask: "Which of the following values can be stored in a `NUMERIC(5, 2)` column without rounding?"
   any_of:
     - "`123.45`"
     - "`9.99`"
@@ -62,7 +62,7 @@
   answer: "`TIMESTAMP`"
   explanation: "`TIMESTAMP` stores both parts together, for example `2023-01-03 14:30:00`. `DATE` alone would lose the time, and `TIME` alone would lose the day."
 
-- ask: "Which of the following columns would be good candidates for the `BOOLEAN` data type? Select all that apply."
+- ask: "Which of the following columns would be good candidates for the `BOOLEAN` data type?"
   any_of:
     - "`is_returned`"
     - "`customer_name`"

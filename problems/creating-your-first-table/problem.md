@@ -82,6 +82,8 @@ Open your Linux terminal and connect to PostgreSQL using the account we created 
 psql -U analyst -d superstore
 ```
 
+<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+
 If you're already connected, you can verify your connection with:
 
 ```text
@@ -109,6 +111,8 @@ CREATE TABLE
 ```
 
 Congratulations! You've just created your first database table. 🥳
+
+<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
 
 ### Wait, why did my prompt change?
 
@@ -269,6 +273,8 @@ PostgreSQL has detected that the table already exists and skipped its creation.
 
 ## Check your work
 
+<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+
 Before continuing, make sure your database contains the following structure.
 
 ```text
@@ -292,6 +298,8 @@ We've successfully created our first table. However, our current design has a fe
 - Could we create a customer without a name?
 - Could two customers share the same customer ID?
 - Could we create a completely empty customer record?
+
+<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
 
 At the moment, PostgreSQL would allow all three!
 

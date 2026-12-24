@@ -1,0 +1,45 @@
+title: "Inserting Your First Records"
+kind: terminal
+difficulty: 1
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -At -v ON_ERROR_STOP=1 <<'SQL'
+
+  WITH expected(customer_id, name, segment) AS (
+      VALUES
+          ('DP-13000', 'Darren Powers', 'Consumer'),
+          ('PO-19195', 'Phillina Ober', 'Home Office'),
+          ('MB-18085', 'Mick Brown', 'Consumer'),
+          ('ME-17320', 'Maria Etezadi', 'Home Office')
+  ), missing AS (
+      SELECT string_agg(e.customer_id, ', ' ORDER BY e.customer_id) AS ids
+      FROM expected e LEFT JOIN public.customers c USING (customer_id)
+      WHERE c.customer_id IS NULL
+  )
+
+  SELECT CASE
+      WHEN NOT EXISTS (SELECT FROM public.customers)
+          THEN 'Your customers table is still empty. Start by inserting Darren Powers.'
+      WHEN EXISTS (SELECT FROM public.customers WHERE customer_id = 'Darren Powers')
+          THEN 'Check the order of your values. Darren Powers belongs in name and DP-13000 in customer_id.'
+      WHEN missing.ids IS NOT NULL THEN 'Check the customer IDs. You still need ' || missing.ids || '.'
+      WHEN EXISTS (SELECT FROM expected e JOIN public.customers c USING (customer_id)
+                   WHERE (c.name, c.segment) IS DISTINCT FROM (e.name, e.segment))
+          THEN 'Check the names and segments against the workbook, including capitalisation and spaces.'
+      WHEN (SELECT count(*) FROM public.customers) <> 4
+          THEN 'There are extra records. The first seven rows in Orders represent four distinct customers.'
+      ELSE 'pass'
+  END FROM missing;
+
+  SQL
+
+  ) || { echo 'Check that you can connect with psql -U analyst -d superstore and
+  inspect the customers table with \d customers.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All four customers match the workbook. Each customer appears exactly
+  once.'
+startingPoint: customers-check-constraint

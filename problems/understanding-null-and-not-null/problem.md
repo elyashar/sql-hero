@@ -21,6 +21,8 @@ Everything looks good, right? Well, imagine Superstore receives the following cu
 
 Something's missing. We don't know the name of the third customer, and we don't know which segment Jane Doe belongs to! 😱 How do we represent missing information in a relational database?
 
+<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+
 ## What's NULL?
 
 In SQL, **`NULL`** represents missing or unknown information. It's an important concept that you'll encounter frequently when working with databases. Consider the following examples.
@@ -62,6 +64,8 @@ Connect to your Superstore database.
 ```bash
 psql -U analyst -d superstore
 ```
+
+<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
 
 Execute the following query.
 
@@ -146,6 +150,8 @@ A [**constraint**](https://www.postgresql.org/docs/17/ddl-constraints.html) is a
 - A product's price cannot be negative.
 - An order must contain at least one product.
 
+<p align="center"><img src="../../assets/constraints-cat.png" width="340" alt="The SQL Hero cat accepts Ana and stops a customer record with a NULL name."></p>
+
 PostgreSQL provides several types of constraints that help us enforce rules like these. Let's start with one of the simplest.
 
 ## The NOT NULL constraint
@@ -229,6 +235,8 @@ From now on, PostgreSQL will reject any attempt to store a null value in either 
 
 ## Check your work
 
+<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+
 Your table should now have the following structure.
 
 ```text
@@ -238,14 +246,12 @@ customers
 └── segment     (TEXT)
 ```
 
-Exit psql using `\q` and choose **Check**.
+Exit psql using `\q` and click **Check**.
 
 ## What's next?
 
-We've made sure that every customer has an identifier and a name.
+We've made sure that every customer has an identifier and a name. But what prevents us from accidentally assigning the same identifier to two different customers?
 
-But what prevents us from accidentally assigning the same identifier to two different customers?
+<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
 
-Absolutely nothing. Yet!
-
-In the next lesson, we'll discover **primary keys** and **unique constraints**.
+Absolutely nothing. Yet! In the next lesson, we'll discover **primary keys** and **unique constraints**.

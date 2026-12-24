@@ -7,6 +7,8 @@ Our **PostgreSQL server** is up and running inside our **virtual machine**, but:
 
 We need a **database client**!
 
+<p align="center"><img src="../../assets/client-to-server.png" width="420" alt="The SQL Hero cat plugs a cable from a laptop running psql into the PostgreSQL server."></p>
+
 ## Clients and servers
 
 You've probably used a [**client-server architecture**](https://www.postgresql.org/docs/17/tutorial-arch.html) many times without realising it. Every time you visit a website, your web browser communicates with a web server. The browser requests information, and the server responds. Databases work in a similar way.

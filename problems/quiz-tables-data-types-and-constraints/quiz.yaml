@@ -1,0 +1,104 @@
+- ask: "In `public.customers`, what does `public` represent?"
+  one_of:
+    - "The database."
+    - "The table owner."
+    - "The schema."
+    - "A table accessible to everyone."
+  answer: "The schema."
+  explanation: "A schema is a named container used to organise database objects. In this example, `customers` is a table belonging to the `public` schema."
+
+- ask: "Which `psql` command would you use to inspect the columns and constraints of our `customers` table?"
+  one_of:
+    - "`\\dt`"
+    - "`\\d customers`"
+    - "`\\conninfo`"
+    - "`SELECT * FROM customers;`"
+  answer: "`\\d customers`"
+  explanation: "`\\d customers` displays the structure of the table, including its columns, data types, constraints and indexes."
+
+- ask: "Why did we choose `TEXT` for the `customer_id` column?"
+  one_of:
+    - "Primary keys must always be text."
+    - "PostgreSQL doesn't support numeric identifiers."
+    - "Customer IDs are used in mathematical calculations."
+    - "Superstore's customer IDs contain letters, numbers and a hyphen."
+  answer: "Superstore's customer IDs contain letters, numbers and a hyphen."
+  explanation: "An identifier such as `DP-13000` cannot be represented using an integer. Identifiers don't necessarily have to be numbers."
+
+- ask: "Which of the following statements about primary keys are correct?"
+  any_of:
+    - "A primary key can contain `NULL`."
+    - "A primary key can consist of multiple columns."
+    - "A table can have multiple primary keys."
+    - "A primary key uniquely identifies each row."
+    - "PostgreSQL automatically creates a unique index when defining a primary key."
+  answer: ["A primary key can consist of multiple columns.","A primary key uniquely identifies each row.","PostgreSQL automatically creates a unique index when defining a primary key."]
+  explanation: "A table can have only one primary key, although that key can consist of multiple columns. Its values must be unique and cannot be `NULL`. PostgreSQL creates a unique index to enforce uniqueness."
+
+- ask: "Remember Harry Olson? Would PostgreSQL allow us to store two customers with exactly the same name?"
+  one_of:
+    - "Yes, provided they have different customer IDs and satisfy the remaining constraints."
+    - "No, because the `name` column has a `NOT NULL` constraint."
+    - "Yes, but only if they belong to different segments."
+    - "No, because every column must contain unique values."
+  answer: "Yes, provided they have different customer IDs and satisfy the remaining constraints."
+  explanation: "The `NOT NULL` constraint makes the customer's name mandatory. It doesn't prevent two customers from sharing the same name."
+
+- ask: "Which of the following values would satisfy the `NOT NULL` constraint on the `name` column?"
+  any_of:
+    - "`NULL`"
+    - "`''`"
+    - "`'NULL'`"
+    - "`'Darren Powers'`"
+    - "`'   '` (three spaces)"
+  answer: ["`''`","`'NULL'`","`'Darren Powers'`","`'   '` (three spaces)"]
+  explanation: "An empty string, the word `'NULL'` and a string containing only spaces are all valid text values. PostgreSQL would accept them, even though they wouldn't make particularly useful customer names."
+
+- ask: "Superstore introduces an optional loyalty programme. Which column definition would ensure that two customers cannot share the same membership number, while allowing customers to remain outside the programme?"
+  one_of:
+    - "`membership_number TEXT NOT NULL`"
+    - "`membership_number TEXT PRIMARY KEY`"
+    - "`membership_number TEXT UNIQUE`"
+    - "`membership_number TEXT`"
+  answer: "`membership_number TEXT UNIQUE`"
+  explanation: "`UNIQUE` prevents duplicate membership numbers. By default, PostgreSQL allows multiple `NULL` values in a column with a unique constraint."
+
+- ask: "Which of the following values would our `segment` column accept?"
+  any_of:
+    - "`'Consumer'`"
+    - "`'consumer'`"
+    - "`'Corporate'`"
+    - "`NULL`"
+    - "`''`"
+    - "`'Home Office'`"
+    - "`'Banana'` 🍌"
+  answer: ["`'Consumer'`","`'Corporate'`","`NULL`","`'Home Office'`"]
+  explanation: "Our `CHECK` constraint restricts the permitted segments. Since the column is optional and the condition evaluates to `NULL` when the segment is unknown, PostgreSQL also accepts `NULL`."
+
+- ask: |-
+    Imagine our `customers` table doesn't have a `CHECK` constraint yet. It already contains 1,000 records, including three customers whose segment is incorrectly spelled `Comsumer`. What would happen if we executed the following query?
+
+    ```sql
+    ALTER TABLE customers
+    ADD CONSTRAINT customers_segment_check
+    CHECK (segment IN ('Consumer', 'Corporate', 'Home Office'));
+    ```
+  one_of:
+    - "PostgreSQL would automatically correct the spelling mistakes."
+    - "PostgreSQL would delete the three invalid records."
+    - "PostgreSQL would apply the constraint exclusively to future records."
+    - "PostgreSQL would reject the statement."
+  answer: "PostgreSQL would reject the statement."
+  explanation: "PostgreSQL checks existing records when adding this constraint. We'd have to correct the invalid values before we could successfully add it."
+
+- ask: "Our first data migration! Our `customers` table contains just one record, `('DP-13000', 'Darren Powers', 'Consumer')`. Which of the following records would PostgreSQL accept? Evaluate each record independently."
+  any_of:
+    - "`('DP-13000', 'Jane Doe', 'Corporate')`"
+    - "`('PO-19195', 'Phillina Ober', 'Home Office')`"
+    - "`('MB-18085', NULL, 'Consumer')`"
+    - "`('JD-15200', 'Jane Doe', NULL)`"
+    - "`(NULL, 'Harry Olson', 'Consumer')`"
+    - "`('HO-15230', 'Harry Olson', 'Banana')`"
+    - "`('HO-15231', '', 'Consumer')`"
+  answer: ["`('PO-19195', 'Phillina Ober', 'Home Office')`","`('JD-15200', 'Jane Doe', NULL)`","`('HO-15231', '', 'Consumer')`"]
+  explanation: "Phillina's record satisfies every constraint. Jane's `JD-15200` record is valid because `segment` is optional. `HO-15231` also passes because an empty string satisfies `NOT NULL`. The other records reuse `DP-13000`, omit a required name or ID, or use the invalid segment `'Banana'`. Just because a database accepts a record doesn't necessarily mean the information is useful or correct."

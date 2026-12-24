@@ -16,6 +16,8 @@ You've just received another email from Superstore's IT department.
 
 It's time to write our first SQL statements.
 
+<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+
 ## Understanding database users
 
 In the previous lesson, we connected to PostgreSQL using an account named `postgres`. In our installation, this account is a [**superuser**](https://www.postgresql.org/docs/17/role-attributes.html).
@@ -151,12 +153,15 @@ Remember how to list the databases on our server?
 
 Look at the **Name** and **Owner** columns. You should see the following entries.
 
-| Name | Owner |
-|---|---|
-| postgres | postgres |
-| superstore | analyst |
-| template0 | postgres |
-| template1 | postgres |
+```text
+    Name    |  Owner
+------------+----------
+ postgres   | postgres
+ superstore | analyst
+ template0  | postgres
+ template1  | postgres
+(4 rows)
+```
 
 ### What happens if I run the same command twice?
 
@@ -211,6 +216,8 @@ You should see that you're connected to the `superstore` database as `analyst`.
 
 ## Check your work
 
+<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+
 Keep the terminal open and press **Check**. The app will verify that:
 
 - The `analyst` user exists and can log in.
@@ -224,5 +231,7 @@ You can press **Check** again after making a correction. The check leaves your d
 Superstore now has a database and a dedicated account for the migration. Both will be available throughout the course.
 
 Our database is still empty. Can we ask PostgreSQL a question before we've created any tables?
+
+<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
 
 In the next lesson, we'll try it with **`SELECT`**.

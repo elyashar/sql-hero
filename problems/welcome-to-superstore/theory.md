@@ -2,6 +2,8 @@
 
 You've just joined **Superstore**, a retail company that sells furniture, office supplies and technology products across the United States and Canada. Every day, customers place orders, products are shipped, payments are processed and sometimes things get returned. All of these activities generate **data**.
 
+<p align="center"><img src="../../assets/superstore-cat.png" width="300" alt="The SQL Hero cat raises an eyebrow at the pile of Excel spreadsheets surrounding the Superstore logo."></p>
+
 Here's a simplified example of what the company knows about its **products**.
 
 | product_id | name | category | price |
@@ -53,6 +55,8 @@ Data duplication is not a good thing. Imagine we discover that Phillina's name h
 
 We could end up with **inconsistent information** about the very same customer, not to mention the huge amount of work tracking the customer and changing their data.
 
+<p align="center"><img src="../../assets/data-duplication.png" width="270" alt="The SQL Hero cat looks dizzy. Two rows say Phillina, but the third says Philina with one l."></p>
+
 To reduce data duplication and avoid these kinds of problems, we could [reorganise our data into separate tables](https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description). We could even do this in Excel, using a different worksheet for each table.
 
 - **Customers** — information about our customers.
@@ -62,6 +66,8 @@ To reduce data duplication and avoid these kinds of problems, we could [reorgani
 - **Returns** — information about returned orders.
 
 Instead of repeating Phillina's personal information every time she places an order, we could store it once and use her unique customer ID (`PO-19195`) to reference it whenever we need it.
+
+<p align="center"><img src="../../assets/one-phillina.png" width="300" alt="Three orders point to one customer record for Phillina, PO-19195. The relieved SQL Hero cat hugs the card."></p>
 
 Here's what that might look like if we did that in SQL:
 
@@ -104,6 +110,8 @@ erDiagram
 ```
 
 Each box represents a table. The lines show how the tables are connected. You don't need to understand every symbol yet.
+
+<p align="center"><img src="../../assets/phillinas-order.png" width="470" alt="Follow the line from customers to orders to order_items. Phillina has one order with three items, and the SQL Hero cat celebrates."></p>
 
 We can get all the info we need about an order, if we follow the line from **customers** to **orders**, then on to **order_items**. For Phillina's purchase, that's one customer, one order and three order items. Each item points to a product in **products**. If the order comes back, we can record it in **returns**.
 
