@@ -2,6 +2,8 @@
 
 We've spent quite some time planning our database, understanding schemas and exploring data types. It's finally time to start building something! 🎉
 
+<p align="center"><img src="../../assets/create-table-cat.png" width="320" alt="The SQL Hero cat wears a hard hat and hammers the last nail into a wooden table with three columns on top."></p>
+
 Remember the `customers` table we designed?
 
 | Column | Data type | Example |
@@ -286,7 +288,7 @@ superstore
         └── segment     (TEXT)
 ```
 
-Use `\q` to return to your Linux terminal and choose **Check**. The app will verify the table, its owner, the column names and their data types.
+✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**. The app will verify the table, its owner, the column names and their data types.
 
 > [!TIP]
 > **Don't delete this table.** We'll continue working with it throughout the course.
@@ -301,6 +303,4 @@ We've successfully created our first table. However, our current design has a fe
 
 <p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
 
-At the moment, PostgreSQL would allow all three!
-
-In the next lesson, we'll learn how to prevent some of these situations using **constraints**.
+At the moment, PostgreSQL would allow all three! In the next lesson, we'll learn how to prevent some of these situations using **constraints**.

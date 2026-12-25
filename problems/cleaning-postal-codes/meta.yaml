@@ -1,0 +1,47 @@
+title: "Cleaning Postal Codes"
+kind: terminal
+draft: true
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM staging.orders) <> 10194 OR (SELECT count(DISTINCT order_id) FROM staging.orders) <> 5111 OR (SELECT sum(sales) FROM staging.orders) IS DISTINCT FROM 2326534.3543
+          THEN 'Check the Orders import. You need all 10,194 lines in staging.orders, including the orders under review.'
+      WHEN (SELECT count(*) FROM staging.people) <> 4 OR EXISTS (VALUES
+          ('West', 'Sadie Pawthorne'), ('East', 'Chuck Magee'), ('Central', 'Roxanne Rodriguez'), ('South', 'Fred Suzuki')
+          EXCEPT SELECT region, regional_manager FROM staging.people)
+          THEN 'Check the four regional managers in staging.people.'
+      WHEN (SELECT count(*) FROM staging.returns) <> 296 OR (SELECT count(DISTINCT order_id) FROM staging.returns WHERE returned = 'Yes') <> 296
+          THEN 'Check the 296 returned orders in staging.returns.'
+      WHEN (SELECT count(*) FROM staging.orders WHERE country='United States' AND postal_code ~ '^[0-9]{5}$') <> 9994
+          OR (SELECT count(*) FROM staging.orders WHERE country='United States' AND postal_code LIKE '0%') <> 449
+          OR (SELECT count(*) FROM staging.orders WHERE city='Burlington' AND postal_code='05401') <> 11
+          OR NOT EXISTS (SELECT FROM staging.orders WHERE row_id=99 AND postal_code='07036')
+          THEN 'Check the US postal codes. Restore 438 leading zeros without changing the eleven Burlington entries.'
+      WHEN (SELECT count(*) FROM staging.orders WHERE country='Canada' AND length(postal_code)=3) <> 200
+          OR NOT EXISTS (SELECT FROM staging.orders WHERE row_id=62 AND postal_code='M7A')
+          THEN 'Keep the Canadian entries unchanged. Toronto''s code in Row ID 62 should still be M7A.'
+      WHEN (SELECT count(*) FROM public.customers) <> 13 OR (SELECT count(*) FROM public.products) <> 6
+          THEN 'Keep the thirteen customers and six catalogue entries from the previous section.'
+      WHEN (SELECT count(*) FROM public.orders) <> 4
+          THEN 'Keep the original four orders in public.orders.'
+      WHEN (SELECT count(*) FROM public.order_items) <> 7
+          THEN 'You should still have seven original order items.'
+      WHEN (SELECT count(*) FROM public.returns) <> 1 OR NOT EXISTS (SELECT FROM public.returns WHERE order_id='US-2023-108609')
+          THEN 'Keep Anthony''s original return in public.returns.'
+      ELSE 'pass'
+  END;
+
+  SQL
+
+  ) || { echo 'Check your connection, table names and columns. If you have an
+  open transaction, check it before committing.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All US postal codes have five digits. The Toronto example is still M7A.'
+startingPoint: workbook-imported

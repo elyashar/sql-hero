@@ -1,0 +1,52 @@
+title: "Missing Values and Apostrophes"
+kind: terminal
+difficulty: 1
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -At -v ON_ERROR_STOP=1 <<'SQL'
+
+  WITH previous(customer_id, name, segment) AS (
+      VALUES
+          ('DP-13000', 'Darren Powers', 'Consumer'),
+          ('PO-19195', 'Phillina Ober', 'Home Office'),
+          ('MB-18085', 'Mick Brown', 'Consumer'),
+          ('ME-17320', 'Maria Etezadi', 'Home Office')
+  ), additions(customer_id, name, segment) AS (
+      VALUES
+          ('JO-15145', 'Jack O''Briant', 'Corporate'),
+          ('LS-17230', 'Lycoris Saunders', NULL),
+          ('VS-21820', 'Vivek Sundaresam', NULL)
+  )
+
+  SELECT CASE
+      WHEN EXISTS (SELECT * FROM previous EXCEPT SELECT customer_id, name, segment FROM public.customers)
+          THEN 'Check the first four customers against the previous lesson. The Starting point contains those four records.'
+      WHEN EXISTS (SELECT FROM additions a LEFT JOIN public.customers c USING (customer_id) WHERE c.customer_id IS NULL)
+          THEN 'Check the customer IDs. You still need ' ||
+               (SELECT string_agg(a.name || ' (' || a.customer_id || ')', ', ' ORDER BY a.customer_id)
+                FROM additions a LEFT JOIN public.customers c USING (customer_id) WHERE c.customer_id IS NULL) || '.'
+      WHEN EXISTS (SELECT FROM public.customers WHERE customer_id = 'JO-15145' AND name IS DISTINCT FROM 'Jack O''Briant')
+          THEN 'Check Jack''s surname. Write two single quotation marks in the SQL statement to store one apostrophe in O''Briant.'
+      WHEN EXISTS (SELECT FROM public.customers WHERE customer_id = 'JO-15145' AND segment IS DISTINCT FROM 'Corporate')
+          THEN 'Jack O''Briant belongs to the Corporate segment. Check Row ID 8 in Orders.'
+      WHEN EXISTS (SELECT FROM additions a JOIN public.customers c USING (customer_id) WHERE c.name IS DISTINCT FROM a.name)
+          THEN 'Check the spelling of Lycoris Saunders and Vivek Sundaresam against the workbook.'
+      WHEN EXISTS (SELECT FROM public.customers WHERE customer_id IN ('LS-17230','VS-21820') AND segment IS NOT NULL)
+          THEN 'Sales asked us to leave both segments unassigned. Lycoris and Vivek should each have NULL in segment.'
+      WHEN (SELECT count(*) FROM public.customers) <> 7
+          THEN 'You should have seven customers in total. Check for extra records, including any test customers.'
+      ELSE 'pass'
+  END;
+
+  SQL
+
+  ) || { echo 'Check that you can connect with psql -U analyst -d superstore and
+  inspect the customers table with \d customers.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo "All seven customers are correct. Jack's surname has one apostrophe and
+  both unconfirmed segments are NULL."
+startingPoint: customers-first-four

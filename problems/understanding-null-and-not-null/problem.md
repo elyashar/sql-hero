@@ -246,7 +246,7 @@ customers
 └── segment     (TEXT)
 ```
 
-Exit psql using `\q` and click **Check**.
+✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
 
 ## What's next?
 

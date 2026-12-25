@@ -1,0 +1,59 @@
+title: "Connecting Tables with Foreign Keys"
+kind: terminal
+difficulty: 1
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
+
+  SET search_path = pg_catalog, public;
+
+  SET datestyle = 'ISO, YMD';
+
+  SELECT CASE
+      WHEN EXISTS (SELECT FROM (VALUES ('order_id', 'text', true), ('customer_id', 'text', true), ('order_date', 'date', true), ('ship_date', 'date', false)) e(col, typ, required)
+          LEFT JOIN pg_attribute a ON a.attrelid='public.orders'::regclass AND a.attname=e.col AND NOT a.attisdropped
+          WHERE a.atttypid IS DISTINCT FROM e.typ::regtype OR a.attnotnull IS DISTINCT FROM e.required)
+          THEN 'Check the column types and which columns allow NULL in orders. Use \d orders to inspect the table.'
+      WHEN NOT EXISTS (SELECT FROM pg_constraint WHERE conrelid='public.orders'::regclass AND convalidated AND contype='p' AND conkey=ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid='public.orders'::regclass AND attname='order_id')])
+          THEN 'Check the primary key on orders (order_id).'
+      WHEN NOT EXISTS (SELECT FROM pg_constraint WHERE conrelid='public.orders'::regclass AND convalidated AND contype='f' AND conkey=ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid='public.orders'::regclass AND attname='customer_id')] AND confrelid='public.customers'::regclass AND confdeltype='a' AND confkey=ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid='public.customers'::regclass AND attname='customer_id')])
+          THEN 'Check the foreign key on orders (customer_id) and its reference to customers using the default deletion rule.'
+      WHEN EXISTS (SELECT FROM pg_attribute a WHERE a.attrelid='public.orders'::regclass AND a.attname IN ('order_date', 'ship_date')
+          AND NOT EXISTS (SELECT FROM pg_constraint c WHERE c.conrelid=a.attrelid AND c.contype='c' AND c.convalidated AND a.attnum=ANY(c.conkey)))
+          THEN 'Check the constraints on order_date, ship_date in orders.'
+      WHEN (SELECT count(*) FROM customers) <> 13 OR EXISTS (
+          VALUES
+      ('DP-13000', 'Darren Powers', 'Consumer'),
+      ('PO-19195', 'Phillina Ober', 'Home Office'),
+      ('MB-18085', 'Mick Brown', 'Consumer'),
+      ('ME-17320', 'Maria Etezadi', 'Home Office'),
+      ('JO-15145', 'Jack O''Briant', 'Corporate'),
+      ('LS-17230', 'Lycoris Saunders', 'Consumer'),
+      ('VS-21820', 'Vivek Sundaresam', 'Consumer'),
+      ('MS-17830', 'Melanie Seite', 'Consumer'),
+      ('AJ-10780', 'Anthony Jacobs', 'Corporate'),
+      ('SV-20365', 'Seth Vernon', 'Consumer'),
+      ('BD-11605', 'Brian Dahlen', 'Consumer'),
+      ('ND-18370', 'Natalie DeCherney', 'Consumer'),
+      ('MM-17920', 'Michael Moore', 'Consumer')
+          EXCEPT SELECT customer_id,name,segment FROM customers)
+          THEN 'Keep all thirteen customers from the previous section. Check the customer IDs, names and segments.'
+      WHEN (SELECT count(*) FROM orders) <> 1 OR EXISTS (
+          VALUES
+      ('US-2023-112326', 'PO-19195', '2023-01-04', '2023-01-08')
+          EXCEPT SELECT order_id,customer_id,order_date::text,ship_date::text FROM orders)
+          THEN 'Check the order IDs, customer IDs and dates for US-2023-112326.'
+      ELSE 'pass'
+  END;
+
+  SQL
+
+  ) || { echo 'Check your connection, table names and columns. Use \dt and \d in
+  psql.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo "Phillina's order is linked to her customer record."
+startingPoint: customers-first-thirteen

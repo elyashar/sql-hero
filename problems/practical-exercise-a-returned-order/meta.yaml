@@ -1,0 +1,88 @@
+title: "Practical Exercise: A Returned Order"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
+
+  SET search_path = pg_catalog, public;
+
+  SET datestyle = 'ISO, YMD';
+
+  SELECT CASE
+      WHEN EXISTS (SELECT FROM (VALUES ('order_id', 'text', true)) e(col, typ, required)
+          LEFT JOIN pg_attribute a ON a.attrelid='public.returns'::regclass AND a.attname=e.col AND NOT a.attisdropped
+          WHERE a.atttypid IS DISTINCT FROM e.typ::regtype OR a.attnotnull IS DISTINCT FROM e.required)
+          THEN 'Check the column types and which columns allow NULL in returns. Use \d returns to inspect the table.'
+      WHEN NOT EXISTS (SELECT FROM pg_constraint WHERE conrelid='public.returns'::regclass AND convalidated AND contype='p' AND conkey=ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid='public.returns'::regclass AND attname='order_id')])
+          THEN 'Check the primary key on returns (order_id).'
+      WHEN NOT EXISTS (SELECT FROM pg_constraint WHERE conrelid='public.returns'::regclass AND convalidated AND contype='f' AND conkey=ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid='public.returns'::regclass AND attname='order_id')] AND confrelid='public.orders'::regclass AND confdeltype='a' AND confkey=ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid='public.orders'::regclass AND attname='order_id')])
+          THEN 'Check the foreign key on returns (order_id) and its reference to orders using the default deletion rule.'
+      WHEN NOT EXISTS (SELECT FROM public.orders WHERE order_id='US-2023-108609')
+          THEN 'Anthony''s order is missing. Check the order ID and make sure you committed your transaction.'
+      WHEN (SELECT count(*) FROM customers) <> 13 OR EXISTS (
+          VALUES
+      ('DP-13000', 'Darren Powers', 'Consumer'),
+      ('PO-19195', 'Phillina Ober', 'Home Office'),
+      ('MB-18085', 'Mick Brown', 'Consumer'),
+      ('ME-17320', 'Maria Etezadi', 'Home Office'),
+      ('JO-15145', 'Jack O''Briant', 'Corporate'),
+      ('LS-17230', 'Lycoris Saunders', 'Consumer'),
+      ('VS-21820', 'Vivek Sundaresam', 'Consumer'),
+      ('MS-17830', 'Melanie Seite', 'Consumer'),
+      ('AJ-10780', 'Anthony Jacobs', 'Corporate'),
+      ('SV-20365', 'Seth Vernon', 'Consumer'),
+      ('BD-11605', 'Brian Dahlen', 'Consumer'),
+      ('ND-18370', 'Natalie DeCherney', 'Consumer'),
+      ('MM-17920', 'Michael Moore', 'Consumer')
+          EXCEPT SELECT customer_id,name,segment FROM customers)
+          THEN 'Keep all thirteen customers from the previous section. Check the customer IDs, names and segments.'
+      WHEN (SELECT count(*) FROM orders) <> 4 OR EXISTS (
+          VALUES
+      ('US-2023-112326', 'PO-19195', '2023-01-04', '2023-01-08'),
+      ('US-2024-110891', 'PO-19195', '2024-11-20', '2024-11-24'),
+      ('US-2024-165512', 'VS-21820', '2024-05-24', '2024-05-26'),
+      ('US-2023-108609', 'AJ-10780', '2023-10-31', '2023-11-02')
+          EXCEPT SELECT order_id,customer_id,order_date::text,ship_date::text FROM orders)
+          THEN 'Check the order IDs, customer IDs and dates for US-2023-112326, US-2024-110891, US-2024-165512, US-2023-108609.'
+      WHEN (SELECT count(*) FROM products) <> 6 OR EXISTS (
+          VALUES
+      ('OFF-BI-10004094', 'GBC Standard Plastic Binding Systems Combs', 'Office Supplies', 'Binders'),
+      ('OFF-LA-10003223', 'Avery 508', 'Office Supplies', 'Labels'),
+      ('OFF-ST-10002743', 'SAFCO Boltless Steel Shelving', 'Office Supplies', 'Storage'),
+      ('FUR-CH-10002880', 'Global High-Back Leather Tilter, Burgundy', 'Furniture', 'Chairs'),
+      ('OFF-BI-10001249', 'Avery Heavy-Duty EZD View Binder with Locking Rings', 'Office Supplies', 'Binders'),
+      ('FUR-TA-10003954', 'Hon 94000 Series Round Tables', 'Furniture', 'Tables')
+          EXCEPT SELECT product_code,name,category,sub_category FROM products)
+          THEN 'Compare the product codes, names and categories with the workbook. Keep just one catalogue entry for the chair.'
+      WHEN (SELECT count(*) FROM order_items) <> 7 OR EXISTS (
+          VALUES
+      (2, 'US-2023-112326', 'OFF-BI-10004094', 'GBC Standard Plastic Binding Systems Combs', 2, 3.54, 0.8, -5.487),
+      (3, 'US-2023-112326', 'OFF-LA-10003223', 'Avery 508', 3, 11.784, 0.2, 4.2717),
+      (4, 'US-2023-112326', 'OFF-ST-10002743', 'SAFCO Boltless Steel Shelving', 3, 272.736, 0.2, -64.7748),
+      (3719, 'US-2024-110891', 'FUR-CH-10002880', 'Global High-Back Leather Tilter, Burgundy', 4, 344.372, 0.3, -93.4724),
+      (2575, 'US-2024-165512', 'FUR-CH-10002880', 'Global High-Back Leather Tilter, Burgundy', 7, 602.651, 0.3, -163.5767),
+      (2576, 'US-2024-165512', 'OFF-BI-10001249', 'Avery Heavy-Duty EZD View Binder with Locking Rings', 6, 7.656, 0.8, -13.0152),
+      (1421, 'US-2023-108609', 'FUR-TA-10003954', 'Hon 94000 Series Round Tables', 8, 1421.664, 0.4, -734.5264)
+          EXCEPT SELECT i.row_id,i.order_id,p.product_code,p.name,i.quantity,i.sales,i.discount,i.profit FROM order_items i JOIN products p USING (product_id))
+          THEN 'Check the order lines, quantities, sales, discounts and profits. Match the generated IDs with the codes in your own products table.'
+      WHEN (SELECT count(*) FROM returns) <> 1 OR EXISTS (
+          VALUES
+      ('US-2023-108609')
+          EXCEPT SELECT order_id FROM returns)
+          THEN 'Record exactly one return for Anthony''s order. Keep the original order and its item.'
+      ELSE 'pass'
+  END;
+
+  SQL
+
+  ) || { echo 'Check your connection, table names and columns. Use \dt and \d in
+  psql.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo "Anthony's order, eight round tables and one return are all accounted
+  for."
+startingPoint: ready-for-returns

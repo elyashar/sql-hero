@@ -122,9 +122,7 @@ If you type the query one line at a time, the prompt changes to `superstore->` w
 (1 row)
 ```
 
-Does this look familiar? Our result already looks like a small Excel spreadsheet, complete with column names and a row of data.
-
-We could write the same query on one line.
+Does this look familiar? Our result already looks like a small Excel spreadsheet, complete with column names and a row of data. We could write the same query on one line.
 
 ```sql
 SELECT 'Office Chair' AS product_name, 149.99 AS unit_price, 3 AS quantity, 149.99 * 3 AS total_price;
@@ -179,6 +177,8 @@ Notice the parentheses after `current_database()`. Leave them off `current_user`
 
 You've received another email from Superstore's IT department.
 
+<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+
 > **From:** IT Department  
 > **Subject:** Connection verification
 >
@@ -189,8 +189,6 @@ You've received another email from Superstore's IT department.
 > Please send us a single query that returns your database name and username.
 >
 > Thanks!
-
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
 
 Write one `SELECT` statement in psql that produces this result.
 
@@ -203,7 +201,8 @@ Write one `SELECT` statement in psql that produces this result.
 
 Use aliases to match both column headings. Ask PostgreSQL for the current database and user so your query will still work if someone runs it from a different account. Don't type `'superstore'` or `'analyst'` into the query.
 
-Compare your result with the output above. You can also use `\conninfo` to double-check both values. When they match, type `\q` to return to the Linux terminal and choose **Mark as done**.
+> [!TIP]
+> Compare your result with the output above. You can also use `\conninfo` to double-check both values. When they match, type `\q` to return to the Linux terminal and choose **Mark as done**.
 
 ## What's next?
 

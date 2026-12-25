@@ -74,6 +74,48 @@ sections:
             quiz-tables-data-types-and-constraints
           ]
       },
-    {title: Working with Data, problems: [inserting-your-first-records]}
+    {
+        title: Working with Data,
+        problems:
+          [
+            inserting-your-first-records,
+            missing-values-and-apostrophes,
+            finding-specific-records,
+            updating-records,
+            deleting-records,
+            transactions-and-rollbacks,
+            practical-exercise-customer-maintenance,
+            quiz-working-with-data
+          ]
+      },
+    {
+        title: Building a Relational Database,
+        problems:
+          [
+            one-customer-many-orders,
+            connecting-tables-with-foreign-keys,
+            protecting-related-records,
+            building-the-product-catalogue,
+            many-to-many-relationships,
+            recording-returns,
+            practical-exercise-a-returned-order,
+            quiz-building-a-relational-database
+          ]
+      },
+    {
+        title: Migrating Superstore's Data,
+        problems:
+          [
+            from-excel-to-csv,
+            importing-csv-files-with-psql,
+            cleaning-postal-codes,
+            which-harry-olson,
+            migrating-customers-and-products,
+            migrating-orders,
+            matching-products-to-order-items,
+            practical-exercise-finishing-the-migration,
+            quiz-migrating-superstore-s-data
+          ]
+      }
   ]
 upstream: https://github.com/Mankee-brain/sql-hero.git

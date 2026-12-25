@@ -53,9 +53,7 @@ DP-13000
 PO-19195
 ```
 
-Although they contain numbers, they also contain letters and a hyphen. We'll therefore store them as `TEXT`.
-
-But what about a postal code like `02108`? It contains nothing but digits. Should we store it as a number? If we did, we'd lose the leading zero, and `02108` would become `2108`.
+Although they contain numbers, they also contain letters and a hyphen. We'll therefore store them as `TEXT`. But what about a postal code like `02108`? It contains nothing but digits. Should we store it as a number? If we did, we'd lose the leading zero, and `02108` would become `2108`.
 
 > [!TIP]
 > Just because something contains **only digits** doesn't mean it should be stored as a **number**.

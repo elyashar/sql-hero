@@ -210,6 +210,8 @@ You should now have two customers.
 
 Imagine having to write a separate `INSERT` statement for every customer in Superstore's workbook. We'd be here for quite some time!
 
+<p align="center"><img src="../../assets/endless-inserts-cat.png" width="350" alt="The SQL Hero cat has grown a long white beard while typing one INSERT statement after another."></p>
+
 Fortunately, SQL allows us to [insert multiple rows using a single statement](https://www.postgresql.org/docs/17/dml-insert.html). Let's insert our two remaining customers:
 
 ```sql
@@ -234,9 +236,7 @@ And remember what the last number in PostgreSQL's response represents? We've suc
 
 ## Let's put our primary key to the test!
 
-Remember how we established that every customer must have a unique identifier? Let's see what happens if we accidentally attempt to insert Darren Powers again.
-
-Go ahead and execute the following statement.
+Remember how we established that every customer must have a unique identifier? Let's see what happens if we accidentally attempt to insert Darren Powers again. Go ahead and execute the following statement:
 
 ```sql
 INSERT INTO customers (customer_id, name, segment)
@@ -250,19 +250,23 @@ DETAIL:  Key (customer_id)=(DP-13000) already exists.
 
 An error! Exactly what we wanted. 😏
 
+<p align="center"><img src="../../assets/duplicate-key-cat.png" width="340" alt="The SQL Hero cat holds two keys labelled DP-13000. A green tick marks the first and a red cross marks the rejected duplicate."></p>
+
 PostgreSQL has prevented us from inserting a duplicate customer identifier. Notice how the error message even tells us the name of the constraint we've violated, `customers_pkey`, and the value responsible for the violation.
 
 Our primary key is doing its job!
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
-
 Execute the following query one last time.
 
 ```sql
 SELECT * FROM customers;
 ```
+
+<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+
+The output should be:
 
 ```text
  customer_id |     name      |   segment
@@ -277,7 +281,7 @@ SELECT * FROM customers;
 > [!NOTE]
 > The records might appear in a different order on your machine. SQL doesn't guarantee a particular order unless we explicitly request one using [`ORDER BY`](https://www.postgresql.org/docs/17/queries-order.html). We'll explore this later.
 
-Exit psql using `\q` and choose **Check**.
+✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
 
 > [!IMPORTANT]
 > These four customers are now part of your Superstore database. We'll continue working with them in the following lessons.

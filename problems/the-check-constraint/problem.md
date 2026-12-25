@@ -15,9 +15,9 @@ If we counted how many times each segment appears throughout the worksheet, we'd
 
 Thousands of rows, but only three different values!
 
-Now, imagine someone accidentally enters `Comsumer` instead of `Consumer`. Would our database accept it? Unfortunately, yes. 😱
+<p align="center"><img src="../../assets/segments-cat.png" width="360" alt="The exhausted SQL Hero cat slumps over three piles of paperwork labelled Consumer, Corporate and Home Office."></p>
 
-We've defined `segment` as a `TEXT` column, which means PostgreSQL would happily accept any of the following values.
+Now, imagine someone accidentally enters `Comsumer` instead of `Consumer`. Would our database accept it? Unfortunately, yes. We've defined `segment` as a `TEXT` column, which means PostgreSQL would happily accept any of the following values.
 
 - `Consumer`
 - `Comsumer`
@@ -147,11 +147,7 @@ SELECT NULL IN ('Consumer', 'Corporate', 'Home Office');
 (1 row)
 ```
 
-Interesting! We didn't get `TRUE` or `FALSE`. We got `NULL`.
-
-If we don't know the customer's segment, we can't determine whether it belongs to our list of permitted values.
-
-PostgreSQL evaluates `CHECK` constraints according to the following rules.
+Interesting! We didn't get `TRUE` or `FALSE`. We got `NULL`. If we don't know the customer's segment, we can't determine whether it belongs to our list of permitted values. PostgreSQL evaluates `CHECK` constraints according to the following rules.
 
 | Condition result | Will PostgreSQL accept the value? |
 |---|---|
@@ -195,6 +191,8 @@ Make sure that `customer_id` is the primary key and that `name` has a `NOT NULL`
 
 ### Step 2 — Add the CHECK constraint
 
+If you run the following query:
+
 ```sql
 ALTER TABLE customers
 ADD CONSTRAINT customers_segment_check
@@ -219,11 +217,7 @@ Let's break down the statement.
 
 ### Why are we naming our constraint?
 
-Remember how PostgreSQL automatically assigned the name `customers_pkey` to our primary key? We can also choose our own constraint names.
-
-Giving constraints descriptive names makes them easier to identify when something goes wrong, or when we need to modify or remove them later.
-
-A common naming convention is:
+Remember how PostgreSQL automatically assigned the name `customers_pkey` to our primary key? We can also choose our own constraint names. Giving constraints descriptive names makes them easier to identify when something goes wrong, or when we need to modify or remove them later. A common **naming convention** is:
 
 ```text
 <table_name>_<column_name>_<constraint_type>
@@ -253,11 +247,7 @@ Check constraints:
     "customers_segment_check" CHECK (segment = ANY (ARRAY['Consumer'::text, 'Corporate'::text, 'Home Office'::text]))
 ```
 
-Wait, what happened to our `IN` operator? And where did `ANY`, `ARRAY` and `::text` come from? 😅
-
-Don't worry! PostgreSQL has rewritten our condition into an equivalent expression. We'll explore these concepts later in the course.
-
-For now, just verify that the constraint exists and contains all three permitted segments.
+Wait, what happened to our `IN` operator? And where did `ANY`, `ARRAY` and `::text` come from? 😅 Don't worry! PostgreSQL has rewritten our condition into an equivalent expression. We'll explore these concepts later in the course. For now, just verify that the constraint exists and contains all three permitted segments.
 
 ## Check your work
 
@@ -271,7 +261,7 @@ Our `customers` table should now enforce the following business rules.
 | `name` | `TEXT` | Mandatory |
 | `segment` | `TEXT` | Optional, restricted to three permitted values |
 
-Exit psql using `\q` and choose **Check**.
+✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
 
 ## What's next?
 

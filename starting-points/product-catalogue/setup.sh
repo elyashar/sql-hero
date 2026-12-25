@@ -1,0 +1,60 @@
+#!/bin/sh
+set -eu
+psql -X -w -v ON_ERROR_STOP=1 -U postgres -d postgres \
+  -c 'CREATE USER analyst' \
+  -c 'CREATE DATABASE superstore OWNER analyst'
+psql -X -w -v ON_ERROR_STOP=1 -U analyst -d superstore <<'SQL'
+CREATE TABLE public.customers (
+    customer_id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    segment TEXT CONSTRAINT customers_segment_check
+        CHECK (segment IN ('Consumer', 'Corporate', 'Home Office'))
+);
+
+INSERT INTO public.customers (customer_id, name, segment) VALUES
+    ('DP-13000', 'Darren Powers', 'Consumer'),
+    ('PO-19195', 'Phillina Ober', 'Home Office'),
+    ('MB-18085', 'Mick Brown', 'Consumer'),
+    ('ME-17320', 'Maria Etezadi', 'Home Office'),
+    ('JO-15145', 'Jack O''Briant', 'Corporate'),
+    ('LS-17230', 'Lycoris Saunders', 'Consumer'),
+    ('VS-21820', 'Vivek Sundaresam', 'Consumer'),
+    ('MS-17830', 'Melanie Seite', 'Consumer'),
+    ('AJ-10780', 'Anthony Jacobs', 'Corporate'),
+    ('SV-20365', 'Seth Vernon', 'Consumer'),
+    ('BD-11605', 'Brian Dahlen', 'Consumer'),
+    ('ND-18370', 'Natalie DeCherney', 'Consumer'),
+    ('MM-17920', 'Michael Moore', 'Consumer');
+
+CREATE TABLE orders (
+    order_id TEXT PRIMARY KEY,
+    customer_id TEXT NOT NULL REFERENCES customers (customer_id),
+    order_date DATE NOT NULL,
+    ship_date DATE,
+    CHECK (ship_date >= order_date)
+);
+INSERT INTO orders (order_id, customer_id, order_date, ship_date)
+VALUES
+    ('US-2023-112326', 'PO-19195', '2023-01-04', '2023-01-08');
+
+INSERT INTO orders (order_id, customer_id, order_date, ship_date)
+VALUES
+    ('US-2024-110891', 'PO-19195', '2024-11-20', '2024-11-24'),
+    ('US-2024-165512', 'VS-21820', '2024-05-24', '2024-05-26');
+
+CREATE TABLE products (
+    product_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    product_code TEXT NOT NULL,
+    name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    sub_category TEXT NOT NULL,
+    UNIQUE (product_code, name)
+);
+INSERT INTO products (product_code, name, category, sub_category)
+VALUES
+    ('OFF-BI-10004094', 'GBC Standard Plastic Binding Systems Combs', 'Office Supplies', 'Binders'),
+    ('OFF-LA-10003223', 'Avery 508', 'Office Supplies', 'Labels'),
+    ('OFF-ST-10002743', 'SAFCO Boltless Steel Shelving', 'Office Supplies', 'Storage'),
+    ('FUR-CH-10002880', 'Global High-Back Leather Tilter, Burgundy', 'Furniture', 'Chairs'),
+    ('OFF-BI-10001249', 'Avery Heavy-Duty EZD View Binder with Locking Rings', 'Office Supplies', 'Binders');
+SQL

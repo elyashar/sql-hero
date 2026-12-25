@@ -2,6 +2,8 @@
 
 You've just received another email from Superstore's IT department.
 
+<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+
 > **From:** IT Department  
 > **Subject:** Let's get started!
 >
@@ -16,23 +18,18 @@ You've just received another email from Superstore's IT department.
 
 It's time to write our first SQL statements.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
-
 ## Understanding database users
 
 In the previous lesson, we connected to PostgreSQL using an account named `postgres`. In our installation, this account is a [**superuser**](https://www.postgresql.org/docs/17/role-attributes.html).
 
-A superuser has unrestricted administrative privileges within PostgreSQL. It can create databases, manage users, change permissions and delete data.
+> [!NOTE]
+> A **superuser** has unrestricted administrative privileges within PostgreSQL. It can create databases, manage users, change permissions and delete data.
 
-Imagine giving every employee at Superstore the keys to every office, warehouse and company vehicle. Probably not a great idea.
-
-The same applies to databases. Each user should have only the permissions required to perform their job. This is known as the **principle of least privilege**.
+Imagine giving every employee at Superstore the keys to every office, warehouse and company vehicle. Probably not a great idea. The same applies to databases. Each user should have only the permissions required to perform their job. This is known as the **principle of least privilege**.
 
 ## Understanding database ownership
 
-Every PostgreSQL database has an **owner**. The owner can make major changes to that database, including renaming or deleting it.
-
-For our learning project, we'll make `analyst` the owner of `superstore` so we can build and change its structure throughout the course. In a company, the person who analyses sales data might only need permission to read it. Database ownership would usually be a separate responsibility.
+Every PostgreSQL database has an **owner**. The owner can make major changes to that database, including renaming or deleting it. For our learning project, we'll make `analyst` the owner of `superstore` so we can build and change its structure throughout the course. In a company, the person who analyses sales data might only need permission to read it. Database ownership would usually be a separate responsibility.
 
 ```mermaid
 flowchart TD
@@ -54,6 +51,8 @@ In the Linux terminal, connect using the command we learned in the previous less
 psql -U postgres -d postgres
 ```
 
+<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+
 You should now see the `postgres=#` prompt. Enter the next commands here.
 
 ### Step 2 — Create a user
@@ -70,11 +69,8 @@ PostgreSQL should respond with:
 CREATE ROLE
 ```
 
-Wait, didn't we create a user?
-
-In PostgreSQL, a [**role**](https://www.postgresql.org/docs/17/user-manag.html) can represent an individual user or a group of users. [`CREATE USER`](https://www.postgresql.org/docs/17/sql-createuser.html) creates a role that is allowed to log in.
-
-We'll explore roles and permissions in more detail later in the course.
+> [!NOTE]
+> **Why does PostgreSQL say `CREATE ROLE`?** In PostgreSQL, a **user** is a [**role**](https://www.postgresql.org/docs/17/user-manag.html) that can log in. When we ran [`CREATE USER analyst;`](https://www.postgresql.org/docs/17/sql-createuser.html), PostgreSQL created a role called `analyst` and gave it permission to log in. We'll explore roles and permissions in more detail later in the course.
 
 ### A quick note about SQL syntax
 
@@ -89,11 +85,15 @@ Let's take apart the statement you just ran.
 
 SQL keywords are case-insensitive. Writing `create user analyst;` would have the same effect. You've already created the user, so you can leave that example on the page.
 
-Throughout this course, we'll write SQL keywords in uppercase and our own object names in lowercase. This convention makes longer statements easier to read.
+> [!TIP]
+> Throughout this course, we'll write SQL keywords in uppercase and our own object names in lowercase. This convention makes longer statements easier to read.
 
-> **Forgot the semicolon?**
->
-> If your prompt changes to `postgres-#`, psql is waiting for you to finish your statement. Type `;` and press **Enter**. You can also press **Ctrl+C** to cancel an unfinished statement.
+<p align="center"><img src="../../assets/handshake-cats.png" width="270" alt="The SQL Hero cat and a colleague shake paws to agree on naming conventions."></p>
+
+> [!WARNING]
+> **End each SQL statement with a semicolon (`;`).** If you press **Enter** without it, the prompt changes to `postgres-#` because `psql` is waiting for you to finish the statement. Type `;` and press **Enter** to run it, or press **Ctrl+C** to cancel.
+
+<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
 
 ### Step 3 — Verify the user
 
@@ -120,7 +120,8 @@ If the output fills your terminal, press `q` to return to the prompt.
 
 On a server that uses password authentication, you can set a password for the new user with the psql command `\password analyst`. It prompts you to enter a password without displaying it on the screen.
 
-You can skip this step. Our isolated learning environment is configured to trust local connections.
+> [!NOTE]
+> You can skip this step. Our isolated learning environment is configured to trust local connections.
 
 ### Step 4 — Create the database
 
@@ -174,6 +175,8 @@ ERROR:  database "superstore" already exists
 
 PostgreSQL is telling you those names are already in use. Your existing user and database are still there.
 
+<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+
 Check `\du` and `\l` before trying again. If the user exists and owns the database, you're ready to continue. If only the user exists, pick up at Step 4. There's no need to delete anything or reset your VM.
 
 ### Step 6 — Connect as the new user
@@ -216,21 +219,19 @@ You should see that you're connected to the `superstore` database as `analyst`.
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
-
-Keep the terminal open and press **Check**. The app will verify that:
+✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**. Keep the terminal open while the app verifies that:
 
 - The `analyst` user exists and can log in.
 - The `superstore` database exists and belongs to `analyst`.
 - The user can connect to `superstore` without superuser privileges.
 
+<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+
 You can press **Check** again after making a correction. The check leaves your data untouched.
 
 ## What's next?
 
-Superstore now has a database and a dedicated account for the migration. Both will be available throughout the course.
-
-Our database is still empty. Can we ask PostgreSQL a question before we've created any tables?
+Superstore now has a database and a dedicated account for the migration. Both will be available throughout the course. Our database is still **empty**. Can we ask PostgreSQL a question before we've created any tables?
 
 <p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
 

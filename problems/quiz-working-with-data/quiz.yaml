@@ -1,0 +1,140 @@
+- ask: |-
+    We'd like to add two new customers. What will PostgreSQL display if this statement succeeds?
+
+    ```sql
+    INSERT INTO customers (customer_id, name)
+    VALUES
+        ('AJ-10780', 'Anthony Jacobs'),
+        ('SV-20365', 'Seth Vernon');
+    ```
+  one_of:
+    - "`INSERT 0 1`"
+    - "`INSERT 0 2`"
+    - "`INSERT 2 0`"
+    - "`UPDATE 2`"
+  answer: "`INSERT 0 2`"
+  explanation: "We executed a single `INSERT` statement, but supplied two sets of values. The last number in the response tells us how many rows were inserted."
+
+- ask: "We've just received a new customer's ID and name. Which of the following would allow us to add the customer without assigning them a segment?"
+  any_of:
+    - "Omit `segment` from the column list and supply only the ID and name."
+    - "Supply the string `'NULL'` for the segment."
+    - "Include `segment` in the column list and supply `NULL` for it."
+    - "Use an empty string as the segment."
+  answer: ["Omit `segment` from the column list and supply only the ID and name.","Include `segment` in the column list and supply `NULL` for it."]
+  explanation: "Omitting `segment` gives us `NULL` because we haven't specified a default. We can also supply `NULL` directly. Our `CHECK` constraint rejects both the word `'NULL'` and an empty string."
+
+- ask: "Which string would you use in a SQL statement to store Jack O'Briant's name?"
+  one_of:
+    - "`'Jack O'Briant'`"
+    - "`\"Jack O'Briant\"`"
+    - "`'Jack O Briant'`"
+    - "`'Jack O''Briant'`"
+  answer: "`'Jack O''Briant'`"
+  explanation: "Two consecutive single quotation marks inside a string represent one apostrophe. Double quotation marks in PostgreSQL are used for identifiers, such as a column name."
+
+- ask: |-
+    Sales only wants to see customer names. What would the following query return?
+
+    ```sql
+    SELECT name
+    FROM customers
+    WHERE segment = 'Corporate';
+    ```
+  one_of:
+    - "All three names."
+    - "Jack O'Briant's name and segment."
+    - "Only Jack O'Briant's name."
+    - "An error because `segment` isn't in the list of selected columns."
+  answer: "Only Jack O'Briant's name."
+  explanation: "The `WHERE` clause determines which rows qualify. The list after `SELECT` determines which columns we see. We can filter by `segment` without displaying it."
+
+- ask: |-
+    We know that two customers are missing their segments. How many rows would this query return?
+
+    ```sql
+    SELECT *
+    FROM customers
+    WHERE segment = NULL;
+    ```
+  one_of:
+    - "Zero."
+    - "One."
+    - "Two."
+    - "PostgreSQL would report a syntax error."
+  answer: "Zero."
+  explanation: "Comparing a value to `NULL` using `=` gives an unknown result. The `WHERE` clause only keeps rows for which the condition is true. Use `segment IS NULL` to find Lycoris and Vivek."
+
+- ask: "Which conditions would return exactly Lycoris and Vivek from the three rows shown above?"
+  any_of:
+    - "`WHERE segment IS NOT NULL`"
+    - "`WHERE segment IS NULL`"
+    - "`WHERE customer_id = 'LS-17230'`"
+    - "`WHERE customer_id IN ('LS-17230', 'VS-21820')`"
+  answer: ["`WHERE segment IS NULL`","`WHERE customer_id IN ('LS-17230', 'VS-21820')`"]
+  explanation: "Both customers have a missing segment. We can also identify them by their IDs. If Sales assigns their segments tomorrow, the condition using their IDs will still find the same two customers."
+
+- ask: |-
+    We meant to change Vivek's segment. What would actually happen if we executed this statement?
+
+    ```sql
+    UPDATE customers
+    SET segment = 'Consumer';
+    ```
+  one_of:
+    - "Only Vivek's segment would change."
+    - "PostgreSQL would reject the statement because `WHERE` is missing."
+    - "Only the two customers with missing segments would be updated."
+    - "All three customers would belong to the Consumer segment."
+  answer: "All three customers would belong to the Consumer segment."
+  explanation: "Without a `WHERE` clause, the update applies to every row, including Jack's. The `CHECK` constraint accepts `Consumer`, so it won't catch this mistake."
+
+- ask: |-
+    We've just been asked to remove Jack's record. What would happen if we executed both statements in order?
+
+    ```sql
+    DELETE FROM customers WHERE customer_id = 'JO-15145';
+    DELETE FROM customers WHERE customer_id = 'JO-15145';
+    ```
+  one_of:
+    - "We'd see `DELETE 1` twice."
+    - "We'd see `DELETE 1` followed by `DELETE 0`."
+    - "The second statement would cause a primary key violation."
+    - "Jack's name would remain in the table with a missing customer ID."
+  answer: "We'd see `DELETE 1` followed by `DELETE 0`."
+  explanation: "The first statement removes Jack's entire row. The second statement can't find that ID, so it deletes zero rows. That's a valid result."
+
+- ask: |-
+    Who would be missing from the table after these statements finish?
+
+    ```sql
+    BEGIN;
+    DELETE FROM customers WHERE customer_id = 'LS-17230';
+    DELETE FROM customers WHERE customer_id = 'VS-21820';
+    ROLLBACK;
+    ```
+  one_of:
+    - "Only Lycoris."
+    - "Only Vivek."
+    - "Nobody."
+    - "Both Lycoris and Vivek."
+  answer: "Nobody."
+  explanation: "Both deletions were part of the same transaction. `ROLLBACK` discards all the changes made since `BEGIN`, so all three customers are still there."
+
+- ask: |-
+    A colleague runs the following statements. Which statements about the results are correct?
+
+    ```sql
+    BEGIN;
+    UPDATE customers
+    SET segment = 'Consumer'
+    WHERE segment IS NULL;
+    COMMIT;
+    ```
+  any_of:
+    - "Lycoris and Vivek now belong to the Consumer segment."
+    - "Jack still belongs to the Corporate segment."
+    - "Typing `ROLLBACK;` now would restore the two missing segments."
+    - "A new connection will see the updated segments."
+  answer: ["Lycoris and Vivek now belong to the Consumer segment.","Jack still belongs to the Corporate segment.","A new connection will see the updated segments."]
+  explanation: "Only Lycoris and Vivek matched the condition. `COMMIT` saved both changes and ended the transaction. To change their segments again, we'd have to execute another statement."

@@ -65,10 +65,10 @@ If you search for `PO-19195` throughout the worksheet, you'll find **10 rows cor
 
 Well, think about what each row represents. In the **Orders** worksheet, each row represents a product included in an order. In our `customers` table, each row represents a customer.
 
-Phillina can place as many orders as she likes, but she should only appear **once** in our `customers` table.
-
 > [!IMPORTANT]
 > A primary key must be unique within its own table. The same identifier can appear multiple times in other tables. In fact, we'll take advantage of this when we start connecting tables.
+
+Phillina can place as many orders as she likes, but she should only appear **once** in our `customers` table.
 
 ## Defining a primary key
 
@@ -82,9 +82,7 @@ CREATE TABLE customers (
 );
 ```
 
-Notice anything different? We've replaced `NOT NULL` with `PRIMARY KEY` in the `customer_id` column.
-
-That's because a primary key already guarantees that its values are unique and cannot be `NULL`.
+Notice anything different? We've replaced `NOT NULL` with `PRIMARY KEY` in the `customer_id` column. That's because a primary key already guarantees that its values are unique and cannot be `NULL`.
 
 > [!NOTE]
 > Primary keys don't have to be numbers. Our customer IDs contain letters, numbers and a hyphen, so `TEXT` is a perfectly valid choice.
@@ -119,6 +117,8 @@ Imagine Superstore launches a loyalty programme. Customers can sign up voluntari
 | ME-17320 | Maria Etezadi | `NULL` |
 
 We now have two pieces of information that should be unique. However, we've just learned that a table can only have one primary key. How do we enforce uniqueness on another column?
+
+<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
 
 That's where the [**`UNIQUE` constraint**](https://www.postgresql.org/docs/17/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE) comes into play.
 
@@ -237,7 +237,7 @@ customers
 └── segment     (TEXT)
 ```
 
-Exit psql using `\q` and choose **Check**.
+✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
 
 ## What's next?
 

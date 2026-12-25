@@ -34,6 +34,8 @@ You can also communicate with a database directly from a programming language su
 
 Imagine that Superstore's IT department has just sent you the following email.
 
+<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+
 > **From:** IT Department  
 > **Subject:** Database access
 >
@@ -98,6 +100,9 @@ Using the information from our imaginary email, we could connect with the follow
 psql -h database.superstore.example -p 5432 -U analyst -d superstore
 ```
 
+> [!WARNING]
+> ❌ Don't run this command yet. Our fictional Superstore server doesn't exist, and we haven't created our **database** or **user** either.
+
 Let's break it down.
 
 | Argument | Meaning |
@@ -110,16 +115,14 @@ Let's break it down.
 
 The client would then ask us for our password if required.
 
-> Don't run this command yet. Our fictional Superstore server doesn't exist, and we haven't created our database or user either.
-
 ## Your turn!
 
-Let's connect to our own PostgreSQL server. When PostgreSQL is first initialised, it creates:
+When the **PostgreSQL server** is first initialised, it creates:
 
 - A **default database** called `postgres` 
 - An administrator account named `postgres`
 
-We'll use these to get started.
+We'll use these to connect to our own **PostgreSQL server**. 
 
 ### Step 1 — Open the terminal
 
@@ -133,6 +136,8 @@ Type the following command and press **Enter**:
 psql -U postgres -d postgres
 ```
 
+<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+
 You should see something similar to this.
 
 ```text
@@ -143,6 +148,8 @@ postgres=#
 ```
 
 🎉 Congratulations! You're connected to PostgreSQL!
+
+<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
 
 You might have noticed that we didn't specify a **host** or **port**. That's because both the **client** and the **server** are running inside the same virtual machine, so PostgreSQL can use a **local connection**. We've also configured our **learning environment** to allow local connections without a password.
 
@@ -171,9 +178,7 @@ Type the following command.
 \l
 ```
 
-This lists the databases available on your PostgreSQL server.
-
-You should find three databases.
+This lists the databases available on your PostgreSQL server. You should find three databases:
 
 | Database | Purpose |
 |---|---|
@@ -181,9 +186,7 @@ You should find three databases.
 | `template0` | A clean template used to create databases. |
 | `template1` | The default template for new databases. |
 
-Don't worry about the templates for now.
-
-If the output fills your terminal and you see `(END)` at the bottom, press `q` to return to the prompt.
+Don't worry about the templates for now. If the output fills your terminal and you see `(END)` at the bottom, press `q` to return to the prompt.
 
 ### Step 5 — Disconnect
 

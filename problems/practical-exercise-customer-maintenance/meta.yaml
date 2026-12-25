@@ -1,0 +1,56 @@
+title: "Practical Exercise: Customer Maintenance"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -At -v ON_ERROR_STOP=1 <<'SQL'
+
+  WITH expected(customer_id, name, segment) AS (
+      VALUES
+      ('DP-13000', 'Darren Powers', 'Consumer'),
+      ('PO-19195', 'Phillina Ober', 'Home Office'),
+      ('MB-18085', 'Mick Brown', 'Consumer'),
+      ('ME-17320', 'Maria Etezadi', 'Home Office'),
+      ('JO-15145', 'Jack O''Briant', 'Corporate'),
+      ('LS-17230', 'Lycoris Saunders', 'Consumer'),
+      ('VS-21820', 'Vivek Sundaresam', 'Consumer'),
+      ('MS-17830', 'Melanie Seite', 'Consumer'),
+      ('AJ-10780', 'Anthony Jacobs', 'Corporate'),
+      ('SV-20365', 'Seth Vernon', 'Consumer'),
+      ('BD-11605', 'Brian Dahlen', 'Consumer'),
+      ('ND-18370', 'Natalie DeCherney', 'Consumer'),
+      ('MM-17920', 'Michael Moore', 'Consumer')
+  ), missing AS (
+      SELECT string_agg(e.customer_id, ', ' ORDER BY e.customer_id) AS ids
+      FROM expected e LEFT JOIN public.customers c USING (customer_id)
+      WHERE c.customer_id IS NULL
+  ), incorrect AS (
+      SELECT string_agg(e.customer_id, ', ' ORDER BY e.customer_id) AS ids
+      FROM expected e JOIN public.customers c USING (customer_id)
+      WHERE (c.name, c.segment) IS DISTINCT FROM (e.name, e.segment)
+  )
+
+  SELECT CASE
+      WHEN EXISTS (SELECT FROM public.customers WHERE customer_id = 'TEST-022')
+          THEN 'The test record TEST-022 is still there. Delete it and make sure you commit the transaction.'
+      WHEN EXISTS (SELECT FROM public.customers WHERE customer_id = 'BD-11605' AND segment IS DISTINCT FROM 'Consumer')
+          THEN 'Check the real Brian Dahlen against Row ID 22. His segment should be Consumer.'
+      WHEN missing.ids IS NOT NULL THEN 'Check for missing customers or incorrect IDs. You still need ' || missing.ids || '.'
+      WHEN incorrect.ids IS NOT NULL THEN 'Check the names and segments against the Orders worksheet for ' || incorrect.ids || '.'
+      WHEN (SELECT count(*) FROM public.customers) <> 13
+          THEN 'You should have thirteen customers. Look for an extra record from the test import.'
+      ELSE 'pass'
+  END FROM missing, incorrect;
+
+  SQL
+
+  ) || { echo 'Connect with psql -U analyst -d superstore and check that the
+  customers table is available.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All thirteen customers match the workbook. Brian has the right segment
+  and the test record is gone.'
+startingPoint: customers-first-ten

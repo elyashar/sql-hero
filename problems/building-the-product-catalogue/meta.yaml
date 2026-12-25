@@ -1,0 +1,70 @@
+title: "Building the Product Catalogue"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
+
+  SET search_path = pg_catalog, public;
+
+  SET datestyle = 'ISO, YMD';
+
+  SELECT CASE
+      WHEN EXISTS (SELECT FROM (VALUES ('product_id', 'integer', true), ('product_code', 'text', true), ('name', 'text', true), ('category', 'text', true), ('sub_category', 'text', true)) e(col, typ, required)
+          LEFT JOIN pg_attribute a ON a.attrelid='public.products'::regclass AND a.attname=e.col AND NOT a.attisdropped
+          WHERE a.atttypid IS DISTINCT FROM e.typ::regtype OR a.attnotnull IS DISTINCT FROM e.required)
+          THEN 'Check the column types and which columns allow NULL in products. Use \d products to inspect the table.'
+      WHEN NOT EXISTS (SELECT FROM pg_constraint WHERE conrelid='public.products'::regclass AND convalidated AND contype='p' AND conkey=ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid='public.products'::regclass AND attname='product_id')])
+          THEN 'Check the primary key on products (product_id).'
+      WHEN NOT EXISTS (SELECT FROM pg_constraint WHERE conrelid='public.products'::regclass AND convalidated AND contype='u' AND conkey=ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid='public.products'::regclass AND attname='product_code'),(SELECT attnum FROM pg_attribute WHERE attrelid='public.products'::regclass AND attname='name')])
+          THEN 'Check the unique constraint on products (product_code, name).'
+      WHEN NOT EXISTS (SELECT FROM pg_attribute WHERE attrelid='public.products'::regclass AND attname='product_id' AND attidentity='a')
+          THEN 'Use GENERATED ALWAYS AS IDENTITY for product_id.'
+      WHEN (SELECT count(*) FROM customers) <> 13 OR EXISTS (
+          VALUES
+      ('DP-13000', 'Darren Powers', 'Consumer'),
+      ('PO-19195', 'Phillina Ober', 'Home Office'),
+      ('MB-18085', 'Mick Brown', 'Consumer'),
+      ('ME-17320', 'Maria Etezadi', 'Home Office'),
+      ('JO-15145', 'Jack O''Briant', 'Corporate'),
+      ('LS-17230', 'Lycoris Saunders', 'Consumer'),
+      ('VS-21820', 'Vivek Sundaresam', 'Consumer'),
+      ('MS-17830', 'Melanie Seite', 'Consumer'),
+      ('AJ-10780', 'Anthony Jacobs', 'Corporate'),
+      ('SV-20365', 'Seth Vernon', 'Consumer'),
+      ('BD-11605', 'Brian Dahlen', 'Consumer'),
+      ('ND-18370', 'Natalie DeCherney', 'Consumer'),
+      ('MM-17920', 'Michael Moore', 'Consumer')
+          EXCEPT SELECT customer_id,name,segment FROM customers)
+          THEN 'Keep all thirteen customers from the previous section. Check the customer IDs, names and segments.'
+      WHEN (SELECT count(*) FROM orders) <> 3 OR EXISTS (
+          VALUES
+      ('US-2023-112326', 'PO-19195', '2023-01-04', '2023-01-08'),
+      ('US-2024-110891', 'PO-19195', '2024-11-20', '2024-11-24'),
+      ('US-2024-165512', 'VS-21820', '2024-05-24', '2024-05-26')
+          EXCEPT SELECT order_id,customer_id,order_date::text,ship_date::text FROM orders)
+          THEN 'Check the order IDs, customer IDs and dates for US-2023-112326, US-2024-110891, US-2024-165512.'
+      WHEN (SELECT count(*) FROM products) <> 5 OR EXISTS (
+          VALUES
+      ('OFF-BI-10004094', 'GBC Standard Plastic Binding Systems Combs', 'Office Supplies', 'Binders'),
+      ('OFF-LA-10003223', 'Avery 508', 'Office Supplies', 'Labels'),
+      ('OFF-ST-10002743', 'SAFCO Boltless Steel Shelving', 'Office Supplies', 'Storage'),
+      ('FUR-CH-10002880', 'Global High-Back Leather Tilter, Burgundy', 'Furniture', 'Chairs'),
+      ('OFF-BI-10001249', 'Avery Heavy-Duty EZD View Binder with Locking Rings', 'Office Supplies', 'Binders')
+          EXCEPT SELECT product_code,name,category,sub_category FROM products)
+          THEN 'Compare the product codes, names and categories with the workbook. Keep just one catalogue entry for the chair.'
+      ELSE 'pass'
+  END;
+
+  SQL
+
+  ) || { echo 'Check your connection, table names and columns. Use \dt and \d in
+  psql.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo "Five products are in the catalogue. Both customers can use the same
+  chair."
+startingPoint: three-orders
