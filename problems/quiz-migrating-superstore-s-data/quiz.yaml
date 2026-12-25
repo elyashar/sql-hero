@@ -1,0 +1,127 @@
+- ask: |-
+    The product name contains a comma. How many fields are in the data row of this CSV file?
+
+    ```csv
+    product_code,product_name
+    FUR-CH-10002880,"Global High-Back Leather Tilter, Burgundy"
+    ```
+  one_of:
+    - "One."
+    - "Two."
+    - "Three."
+    - "Four."
+  answer: "Two."
+  explanation: "The comma inside the double quotation marks belongs to the name of the chair. Only the comma following the product code separates two fields."
+
+- ask: |-
+    Which statements about the following command are correct?
+
+    ```text
+    \copy staging.people FROM 'data/people.csv' WITH (FORMAT csv, HEADER MATCH)
+    ```
+  any_of:
+    - "It creates the table if it doesn’t exist."
+    - "The `psql` client reads the file."
+    - "PostgreSQL checks the header against the column names and their order."
+    - "The header is inserted as another regional manager."
+  answer: ["The `psql` client reads the file.","PostgreSQL checks the header against the column names and their order."]
+  explanation: "The table must already exist. The client reads the file and PostgreSQL checks the header before processing the data rows."
+
+- ask: "Why did we store the Orders worksheet in `staging.orders` before migrating the data?"
+  one_of:
+    - "PostgreSQL can only import files into a schema called staging."
+    - "Staging automatically corrects any errors in our files."
+    - "A staging table must always be empty when we finish."
+    - "We wanted to inspect the individual worksheet lines without changing our existing orders."
+  answer: "We wanted to inspect the individual worksheet lines without changing our existing orders."
+  explanation: "The worksheet contains a row for each order item. In `public.orders` we keep one row per order. A separate table gave us somewhere to check and reorganise the data."
+
+- ask: |-
+    What would PostgreSQL return?
+
+    ```sql
+    SELECT '0' || '7036' AS postal_code;
+    ```
+  one_of:
+    - "`07036`"
+    - "`7036`"
+    - "`70360`"
+    - "The number `7036` plus zero."
+  answer: "`07036`"
+  explanation: "The operator `||` joins two strings. The result is a five-character string, so the leading zero is preserved."
+
+- ask: |-
+    How many rows would this query return?
+
+    ```sql
+    SELECT DISTINCT customer_id, customer_name
+    FROM staging.orders
+    WHERE order_id = 'CA-2025-121465';
+    ```
+  one_of:
+    - "One, because all four rows say Harry Olson."
+    - "Two, because we selected two columns."
+    - "Four, because each Harry has a different customer ID."
+    - "Zero, because we excluded this order from the migration."
+  answer: "Four, because each Harry has a different customer ID."
+  explanation: "The original lines are still in staging. `DISTINCT` considers the combination of both columns. The names match, but the four IDs are different."
+
+- ask: |-
+    What does this query tell us?
+
+    ```sql
+    SELECT order_id
+    FROM staging.orders
+    GROUP BY order_id
+    HAVING COUNT(DISTINCT customer_id) > 1;
+    ```
+  one_of:
+    - "Which customers placed more than one order."
+    - "Which orders have more than one customer ID."
+    - "Which orders contain more than one product."
+    - "Which customer names appear more than once."
+  answer: "Which orders have more than one customer ID."
+  explanation: "We formed one group per order and counted the different customer IDs in it. `HAVING` keeps the groups where that count exceeds one."
+
+- ask: |-
+    A customer already exists in `customers`. What would happen if we ran this statement with their ID and a different name?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('PO-19195', 'Another Name', 'Consumer')
+    ON CONFLICT (customer_id) DO NOTHING;
+    ```
+  one_of:
+    - "The existing name and segment would be overwritten."
+    - "PostgreSQL would create a second customer with a new ID."
+    - "PostgreSQL would delete the existing record."
+    - "The existing record would remain unchanged."
+  answer: "The existing record would remain unchanged."
+  explanation: "The customer ID conflicts with the primary key. `DO NOTHING` skips the attempted insert. It doesn't update the existing record."
+
+- ask: "Which pairs of columns did we compare to match a line from `staging.orders AS s` with the right catalogue entry in `products AS p`?"
+  any_of:
+    - "`s.product_code = p.product_code`"
+    - "`s.row_id = p.product_id`"
+    - "`s.product_name = p.name`"
+    - "`s.customer_id = p.product_id`"
+  answer: ["`s.product_code = p.product_code`","`s.product_name = p.name`"]
+  explanation: "Some product codes in Excel have more than one name. The combination of code and name identifies one catalogue entry, even if PostgreSQL generated different numbers on your machine."
+
+- ask: "If 296 orders were recorded as returned, why did PostgreSQL respond with `INSERT 0 295`?"
+  one_of:
+    - "One return was missing from the workbook."
+    - "We'd already recorded Anthony's return."
+    - "One return belonged to Harry Olson."
+    - "The first return was mistaken for a header."
+  answer: "We'd already recorded Anthony's return."
+  explanation: "The return for order `US-2023-108609` was already in our table. We skipped that conflict and added the remaining 295 records."
+
+- ask: "Which checks helped us verify the order item migration?"
+  any_of:
+    - "Comparing the number of eligible lines with the number of rows in `order_items`."
+    - "Checking that the number of orders equals the number of order items."
+    - "Comparing the total quantity and sales for the same set of lines."
+    - "Checking that the sales we set aside explain the difference from the full workbook total."
+  answer: ["Comparing the number of eligible lines with the number of rows in `order_items`.","Comparing the total quantity and sales for the same set of lines.","Checking that the sales we set aside explain the difference from the full workbook total."]
+  explanation: "An order can contain several items. We compared matching sets of lines and accounted for the eight lines waiting for review. Matching totals are useful checks, even though they can't prove every individual value is correct."

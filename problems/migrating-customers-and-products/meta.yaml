@@ -1,6 +1,5 @@
 title: "Migrating Customers and Products"
 kind: terminal
-draft: true
 difficulty: 2
 check: >-
   result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
