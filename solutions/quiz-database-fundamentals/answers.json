@@ -1,0 +1,31 @@
+[
+  [
+    "To reduce data duplication and improve data consistency."
+  ],
+  [
+    "Structured Query Language"
+  ],
+  [
+    "PostgreSQL",
+    "MySQL",
+    "SQLite"
+  ],
+  [
+    "A single record."
+  ],
+  [
+    "SQL is a language, and PostgreSQL is software that executes SQL instructions."
+  ],
+  [
+    "On your laptop.",
+    "Inside a Docker container.",
+    "On a cloud server.",
+    "Inside a virtual machine."
+  ],
+  [
+    "Installing, updating and removing software."
+  ],
+  [
+    "No, a single order can contain multiple products and span several rows."
+  ]
+]

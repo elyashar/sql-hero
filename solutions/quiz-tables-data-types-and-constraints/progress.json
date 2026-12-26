@@ -1,0 +1,169 @@
+{
+  "id": "quiz-tables-data-types-and-constraints",
+  "quizChecks": [
+    "b521d6215e69452495eaa8b30405d88464d7a0fe5437ca2854a24c8d0b089e55",
+    "461e425acda43e58f1fc4613659b4515e3b7830ff6bfaded9d720987d1075520",
+    "9e1dfc838f05c128cb2a5e1dc41d2ebe7a25b27f6218e79546685e5efe3265e1",
+    "b1bb00ecc66a3f9e46c97328cce09b539129df3ac7313fcb343a8db1a92d275c",
+    "4323f663dc7a5ca23255f7d75d93eb9ba40488b0174fc21202b8cd698b085080",
+    "7329ff93ddbeb10869dfb3ede1197c1404f74d7ec8f9b1d82f4a125a6997a0d8",
+    "1666bd7c881cf0f138ab3967b01deb0e9f70d55d72725cc361a2bfe80d36f1c6",
+    "e19f898f7a672f0e6ad3f333b66f1715f264fcb99b048bb61b50dcd2f4acd531",
+    "bd97382e15b9332bb37639bd2e922a1ea55fc6e3734be4cbca09b4b9ff5ab1f7",
+    "f4174b29140ca601c76b16a82678487e0d9bcbf04004c78b2b9563473dd72264"
+  ],
+  "attempts": [
+    {
+      "at": "2026-12-26T16:59:40.214Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:02:50.391Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:03:20.559Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:03:35.081Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:04:02.554Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:04:07.777Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:04:12.378Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:04:17.442Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:04:19.880Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:04:23.416Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:04:26.969Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:04:44.186Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:04:53.024Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:04:56.207Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:05:01.567Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:05:44.612Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:06:08.807Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:07:14.146Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:07:17.684Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:07:19.694Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:07:21.937Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:07:24.887Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:07:27.135Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:07:30.379Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:07:32.374Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:07:34.273Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:07:45.187Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:07:57.452Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:08:01.145Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:08:23.742Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:08:25.691Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:08:30.932Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:08:31.466Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:08:35.748Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:08:46.731Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:08:50.479Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:08:54.000Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-26T17:08:57.780Z",
+      "passed": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "quiz-choosing-the-right-data-type",
+  "attempts": [
+    {
+      "at": "2026-12-25T18:47:00.120Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-25T19:28:52.601Z",
+      "passed": true
+    }
+  ],
+  "quizChecks": [
+    "eb960e72a26d936878d7bb204ee197d1bbce6a4321d7ff19ed64173fd09164c7",
+    "e1f0f80f1b16e4f9fc945a16c3ecbf98dfeb1cea3d52136dba83681b25973eef",
+    "718475a72530bc6aad02bb7e1bf0f13eddfc684ed77f3302ffd87714cbe56f7f",
+    "9ac55da71e39fafebc321f74d90980877af141d7aa169380680f06ecde44d294",
+    "0c60744cbaeb8a901f2ce16fa14724672a8915b26f667324d9590a13ddc72f5c",
+    "dd4dadc6baffcf9bb5a1ce411f94dc0e573b31a9558e3e843be1face48180e92",
+    "3a8eb7af7438982cafeff2f2216d74c5dfd0ab25794be9367faee99f9638d633",
+    "c5b3a81b7ce6e656f110456ef5a298cd2d923bb8e95e72da8f4ed45519c949fa",
+    "c7d19be4092b7bd069be05c144218fb2db156f4927beee5d6bb40ef24f270d18",
+    "d736d870c2894c9cb6fabd23ab19a97eb6681ed85ba22bb29fd8979e0b32327a"
+  ]
+}

@@ -1,0 +1,41 @@
+[
+  [
+    "The schema."
+  ],
+  [
+    "`\\d customers`"
+  ],
+  [
+    "Superstore's customer IDs contain letters, numbers and a hyphen."
+  ],
+  [
+    "A primary key can consist of multiple columns.",
+    "A primary key uniquely identifies each row.",
+    "PostgreSQL automatically creates a unique index when defining a primary key."
+  ],
+  [
+    "Yes, provided they have different customer IDs and satisfy the remaining constraints."
+  ],
+  [
+    "`''`",
+    "`'   '` (three spaces)",
+    "`'NULL'`"
+  ],
+  [
+    "`membership_number TEXT UNIQUE`"
+  ],
+  [
+    "`'Consumer'`",
+    "`'Corporate'`",
+    "`'Home Office'`",
+    "`NULL`"
+  ],
+  [
+    "PostgreSQL would reject the statement."
+  ],
+  [
+    "`('PO-19195', 'Phillina Ober', 'Home Office')`",
+    "`('JD-15200', 'Jane Doe', NULL)`",
+    "`('HO-15231', '', 'Consumer')`"
+  ]
+]
