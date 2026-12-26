@@ -4,6 +4,14 @@ difficulty: 2
 check: >-
   result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
 
+  SELECT to_regclass('staging.orders_to_review') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Create staging.orders_to_review first.';
+
+  \else
+
   SELECT CASE
       WHEN (SELECT count(*) FROM staging.orders) <> 10194 OR (SELECT count(DISTINCT order_id) FROM staging.orders) <> 5111 OR (SELECT sum(sales) FROM staging.orders) IS DISTINCT FROM 2326534.3543
           THEN 'Check the Orders import. You need all 10,194 lines in staging.orders, including the orders under review.'
@@ -34,6 +42,8 @@ check: >-
           THEN 'Keep Anthony''s original return in public.returns.'
       ELSE 'pass'
   END;
+
+  \endif
 
   SQL
 

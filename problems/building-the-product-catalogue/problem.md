@@ -172,7 +172,7 @@ ORDER BY product_id;
 > [!NOTE]
 > Your numbers might be different. For example, an unsuccessful insert can still use up a number. That's perfectly fine! In the next lesson we'll use the IDs from **your** table.
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

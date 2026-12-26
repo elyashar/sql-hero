@@ -8,6 +8,14 @@ check: >-
 
   SET datestyle = 'ISO, YMD';
 
+  SELECT to_regclass('public.order_items') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Create the order_items table first.';
+
+  \else
+
   SELECT CASE
       WHEN EXISTS (SELECT FROM (VALUES ('row_id', 'integer', true), ('order_id', 'text', true), ('product_id', 'integer', true), ('quantity', 'integer', true), ('sales', 'numeric', true), ('discount', 'numeric', true), ('profit', 'numeric', true)) e(col, typ, required)
           LEFT JOIN pg_attribute a ON a.attrelid='public.order_items'::regclass AND a.attname=e.col AND NOT a.attisdropped
@@ -67,6 +75,8 @@ check: >-
           THEN 'Check the order lines, quantities, sales, discounts and profits. Match the generated IDs with the codes in your own products table.'
       ELSE 'pass'
   END;
+
+  \endif
 
   SQL
 

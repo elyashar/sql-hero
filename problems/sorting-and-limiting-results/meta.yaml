@@ -1,0 +1,51 @@
+title: "Sorting and Limiting Results"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
+
+  SELECT to_regclass('reports.biggest_losses') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.biggest_losses first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.biggest_losses'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('row_id', 'order_id', 'sales', 'profit')) < 4 AS columns_missing
+  \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs four columns: row_id, order_id, sales and profit.
+  Drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.biggest_losses) <> 10
+          THEN 'Your report should contain exactly ten rows. Drop the table, add LIMIT 10 and save it again.'
+      WHEN EXISTS ((SELECT row_id, order_id, sales, profit FROM reports.biggest_losses) EXCEPT (SELECT row_id, order_id, sales, profit FROM public.order_items ORDER BY profit LIMIT 10))
+          THEN 'Those aren''t the ten biggest losses. Sort by profit in ascending order so the most negative values come first.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.biggest_losses. If you need to start
+  again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All ten losses are in reports.biggest_losses, including our biggest sale
+  ever.'
+startingPoint: returns-loaded

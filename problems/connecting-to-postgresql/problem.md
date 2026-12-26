@@ -225,6 +225,8 @@ Before moving on, it's important to understand where you're typing commands.
 
 The commands beginning with a backslash (`\`) are special commands understood by `psql`. They are called [**meta-commands**](https://www.postgresql.org/docs/17/app-psql.html#APP-PSQL-META-COMMANDS), and this is **not SQL**. We'll start writing actual SQL very soon.
 
+✅ Click **Mark as done** below the lesson.
+
 ## What's next?
 
 We've successfully connected to our PostgreSQL server, but we're still using the **default values** for the administrator account and database. It's time to give **Superstore** its own home. In the next lesson, we'll create our first database and a dedicated user to work with it.

@@ -1,0 +1,95 @@
+title: "Practical Exercise: The Year-End Review"
+kind: terminal
+difficulty: 3
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
+
+  SELECT to_regclass('reports.express_december') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.express_december first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.express_december'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('order_id', 'order_date', 'ship_date', 'days_to_ship')) < 4 AS
+  columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'reports.express_december needs four columns: order_id, order_date,
+  ship_date and days_to_ship. Drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.express_december) <> 19
+          THEN 'reports.express_december should contain 19 orders. Check that your range covers the whole of December 2026 and that you kept the orders shipped in one day or less.'
+      WHEN EXISTS ((SELECT order_id, order_date, ship_date, days_to_ship FROM reports.express_december) EXCEPT (SELECT order_id, order_date, ship_date, ship_date - order_date FROM public.orders WHERE order_date BETWEEN '2026-12-01' AND '2026-12-31' AND ship_date - order_date <= 1))
+          THEN 'Check reports.express_december. Some orders are not from December 2026, took more than one day, or have the wrong number of days.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.express_december. If you need to
+  start again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
+
+  SELECT to_regclass('reports.deep_discounts_2026') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.deep_discounts_2026 first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.deep_discounts_2026'::regclass AND attnum > 0 AND NOT attisdropped
+  AND attname IN ('row_id', 'order_id', 'sales', 'discount', 'unit_price')) < 5
+  AS columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'reports.deep_discounts_2026 needs five columns: row_id, order_id,
+  sales, discount and unit_price. Drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.deep_discounts_2026) <> 17
+          THEN 'reports.deep_discounts_2026 should contain 17 order lines. Check the year in your pattern, the discount of 0.5 or more and the sales of 500 or more.'
+      WHEN EXISTS ((SELECT row_id, order_id, sales, discount, unit_price FROM reports.deep_discounts_2026) EXCEPT (SELECT row_id, order_id, sales, discount, ROUND(sales / quantity, 2) FROM public.order_items WHERE order_id LIKE '__-2026-%' AND discount >= 0.5 AND sales >= 500))
+          THEN 'Check reports.deep_discounts_2026. Divide sales by quantity and round the price per unit to two decimal places.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.deep_discounts_2026. If you need to
+  start again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'Both reports are ready for the year-end review. 19 express orders and 17
+  deep discounts.'
+startingPoint: returns-loaded

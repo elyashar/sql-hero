@@ -142,7 +142,7 @@ SELECT * FROM returns;
 
 Perfect! We've got an empty table ready for our first real return. An empty table here simply means we haven't migrated any returns yet.
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

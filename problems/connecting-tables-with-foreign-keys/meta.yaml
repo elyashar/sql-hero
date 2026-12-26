@@ -8,6 +8,14 @@ check: >-
 
   SET datestyle = 'ISO, YMD';
 
+  SELECT to_regclass('public.orders') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Create the orders table first.';
+
+  \else
+
   SELECT CASE
       WHEN EXISTS (SELECT FROM (VALUES ('order_id', 'text', true), ('customer_id', 'text', true), ('order_date', 'date', true), ('ship_date', 'date', false)) e(col, typ, required)
           LEFT JOIN pg_attribute a ON a.attrelid='public.orders'::regclass AND a.attname=e.col AND NOT a.attisdropped
@@ -44,6 +52,8 @@ check: >-
           THEN 'Check the order IDs, customer IDs and dates for US-2023-112326.'
       ELSE 'pass'
   END;
+
+  \endif
 
   SQL
 

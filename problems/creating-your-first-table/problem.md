@@ -288,7 +288,7 @@ superstore
         └── segment     (TEXT)
 ```
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**. The app will verify the table, its owner, the column names and their data types.
+✅ Exit `psql` using `\q` and click **Check** below the lesson. The app will verify the table, its owner, the column names and their data types.
 
 > [!TIP]
 > **Don't delete this table.** We'll continue working with it throughout the course.

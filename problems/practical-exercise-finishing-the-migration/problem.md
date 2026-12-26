@@ -180,7 +180,7 @@ There's our answer for Accounting! The difference is **1,081.868**. We've kept t
 
 If your totals match and you've got 296 returns, execute `COMMIT;`. Otherwise, execute `ROLLBACK;` and investigate the difference before trying again.
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 🎉 You've just migrated Superstore's workbook into PostgreSQL!
 

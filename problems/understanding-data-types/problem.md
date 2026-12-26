@@ -259,6 +259,8 @@ Before continuing, try to determine which data type would be appropriate for eac
 | `postal_code` | 02108 |
 | `returned` | FALSE |
 
+✅ Exit `psql` using `\q` and click **Mark as done** below the lesson.
+
 ## What's next?
 
 We've decided what our table will be called, which columns it will contain and what kind of information each column will store. It's finally time to create our first table!

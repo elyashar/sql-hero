@@ -261,7 +261,7 @@ Our `customers` table should now enforce the following business rules.
 | `name` | `TEXT` | Mandatory |
 | `segment` | `TEXT` | Optional, restricted to three permitted values |
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

@@ -166,7 +166,7 @@ If you've got **10,186 order items** and both lines are present, save your chang
 COMMIT;
 ```
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

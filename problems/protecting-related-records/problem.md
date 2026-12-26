@@ -129,7 +129,7 @@ Did you notice the new line at the end of our query? [`ORDER BY order_date`](htt
 
 Look at the first and last rows. Phillina's customer ID appears twice in `orders` and only once in `customers`. There's our **one-to-many relationship** in action!
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

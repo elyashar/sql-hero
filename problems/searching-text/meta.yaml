@@ -1,0 +1,49 @@
+title: "Searching Text"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
+
+  SELECT to_regclass('reports.phone_products') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.phone_products first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.phone_products'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('product_code', 'name')) < 2 AS columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs two columns: product_code and name. Drop the table
+  and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.phone_products) <> 119
+          THEN 'Your report should contain 119 products. If you have 67, remember that LIKE is case-sensitive. If you have none, check your percent signs. Drop the table and save it again.'
+      WHEN EXISTS ((SELECT product_code, name FROM reports.phone_products) EXCEPT (SELECT product_code, name FROM public.products WHERE name ILIKE '%phone%'))
+          THEN 'Some of these products do not have phone in their name. Check your pattern.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.phone_products. If you need to start
+  again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 119 products are in reports.phone_products, capital letters or not.'
+startingPoint: returns-loaded

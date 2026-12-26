@@ -8,6 +8,14 @@ check: >-
 
   SET datestyle = 'ISO, YMD';
 
+  SELECT to_regclass('public.products') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Create the products table first.';
+
+  \else
+
   SELECT CASE
       WHEN EXISTS (SELECT FROM (VALUES ('product_id', 'integer', true), ('product_code', 'text', true), ('name', 'text', true), ('category', 'text', true), ('sub_category', 'text', true)) e(col, typ, required)
           LEFT JOIN pg_attribute a ON a.attrelid='public.products'::regclass AND a.attname=e.col AND NOT a.attisdropped
@@ -54,6 +62,8 @@ check: >-
           THEN 'Compare the product codes, names and categories with the workbook. Keep just one catalogue entry for the chair.'
       ELSE 'pass'
   END;
+
+  \endif
 
   SQL
 

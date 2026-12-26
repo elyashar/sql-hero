@@ -181,7 +181,7 @@ The numbers add up! We started with **13 customers** and added **791**. We also 
 COMMIT;
 ```
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

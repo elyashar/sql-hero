@@ -281,7 +281,7 @@ The output should be:
 > [!NOTE]
 > The records might appear in a different order on your machine. SQL doesn't guarantee a particular order unless we explicitly request one using [`ORDER BY`](https://www.postgresql.org/docs/17/queries-order.html). We'll explore this later.
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 > [!IMPORTANT]
 > These four customers are now part of your Superstore database. We'll continue working with them in the following lessons.

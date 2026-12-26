@@ -157,7 +157,7 @@ We've got **5,109 orders** and neither of the orders under review slipped throug
 COMMIT;
 ```
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

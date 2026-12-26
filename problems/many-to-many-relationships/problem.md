@@ -184,7 +184,7 @@ ORDER BY order_id;
 
 One product, two orders and eleven chairs. We've stored the product details just once!
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

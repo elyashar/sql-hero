@@ -129,7 +129,7 @@ SELECT * FROM staging.orders_to_review ORDER BY order_id;
 
 We've saved the IDs of the two orders that need reviewing. All eight original lines are still in `staging.orders`. This list is a snapshot of what we found today. If someone corrects the source data in the future, we'll need to review the list again.
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

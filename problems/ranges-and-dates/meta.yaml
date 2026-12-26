@@ -1,0 +1,50 @@
+title: "Ranges and Dates"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
+
+  SELECT to_regclass('reports.slow_december') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.slow_december first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.slow_december'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('order_id', 'order_date', 'ship_date')) < 3 AS columns_missing
+  \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs three columns: order_id, order_date and ship_date.
+  Drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.slow_december) <> 20
+          THEN 'Your report should contain 20 orders. Check that your range covers the whole of December 2026 and that you kept the orders that took seven days or more. Drop the table and save it again.'
+      WHEN EXISTS ((SELECT order_id, order_date, ship_date FROM reports.slow_december) EXCEPT (SELECT order_id, order_date, ship_date FROM public.orders WHERE order_date BETWEEN '2026-12-01' AND '2026-12-31' AND ship_date - order_date >= 7))
+          THEN 'Some of these orders are not from December 2026 or took less than seven days to ship. Check both conditions.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.slow_december. If you need to start
+  again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 20 slow orders from December 2026 are in reports.slow_december.'
+startingPoint: returns-loaded

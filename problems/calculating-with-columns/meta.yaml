@@ -1,0 +1,51 @@
+title: "Calculating with Columns"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
+
+  SELECT to_regclass('reports.worst_margins') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.worst_margins first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.worst_margins'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('row_id', 'sales', 'profit', 'margin')) < 4 AS columns_missing
+  \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs four columns: row_id, sales, profit and margin. Name
+  your calculation using AS margin, then drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.worst_margins) <> 20
+          THEN 'Your report should contain 20 order lines. Check that sales is 1000 or more and that the margin is below -50. Drop the table and save it again.'
+      WHEN EXISTS ((SELECT row_id, sales, profit, margin FROM reports.worst_margins) EXCEPT (SELECT row_id, sales, profit, ROUND(profit / sales * 100, 1) FROM public.order_items WHERE sales >= 1000 AND profit / sales * 100 < -50))
+          THEN 'Check your margin. Divide profit by sales, multiply by 100 and round to one decimal place.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.worst_margins. If you need to start
+  again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 20 lines are in reports.worst_margins, each with its margin rounded
+  to one decimal place.'
+startingPoint: returns-loaded

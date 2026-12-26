@@ -158,7 +158,7 @@ Have a look at **Row ID 3572** in your [workbook](../../downloads/superstore.xls
 
 We've corrected the entries in `staging.orders`. The original workbook and the CSV files are unchanged.
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

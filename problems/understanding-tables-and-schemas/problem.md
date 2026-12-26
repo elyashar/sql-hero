@@ -241,6 +241,8 @@ public.customers
 
 This is known as a **schema-qualified table name**. We'll see it in action shortly.
 
+✅ Exit `psql` using `\q` and click **Mark as done** below the lesson.
+
 ## What's next?
 
 We've decided what our first table will be called and which columns it will contain. But there's still an important question to answer:

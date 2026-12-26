@@ -146,13 +146,13 @@ CREATE DATABASE
 
 ### Step 5 — Verify the database
 
-Remember how to list the databases on our server?
+Let's ask PostgreSQL for the name and owner of each database.
 
-```text
-\l
+```sql
+SELECT datname AS "Name", pg_get_userbyid(datdba) AS "Owner" FROM pg_database ORDER BY 1;
 ```
 
-Look at the **Name** and **Owner** columns. You should see the following entries.
+Copy it as it is for now. We'll start writing our own queries in the next lesson. You should see the following entries.
 
 ```text
     Name    |  Owner
@@ -163,6 +163,9 @@ Look at the **Name** and **Owner** columns. You should see the following entries
  template1  | postgres
 (4 rows)
 ```
+
+> [!TIP]
+> **Remember `\l`?** It's the short way to list the databases, but it shows many more columns, so the rows can wrap and become hard to read. Run `\x` first to show each column on its own line, then `\l superstore` to list only our database. Run `\x` again to go back to normal tables. If the output fills your terminal, press `q` to return to the prompt.
 
 ### What happens if I run the same command twice?
 
@@ -219,7 +222,7 @@ You should see that you're connected to the `superstore` database as `analyst`.
 
 ## Check your work
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**. Keep the terminal open while the app verifies that:
+✅ Exit `psql` using `\q` and click **Check** below the lesson. Keep the terminal open while the app verifies that:
 
 - The `analyst` user exists and can log in.
 - The `superstore` database exists and belongs to `analyst`.

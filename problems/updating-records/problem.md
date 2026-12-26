@@ -175,7 +175,7 @@ WHERE segment IS NULL;
 
 This time, **zero rows** is exactly what we were hoping for! All seven customers now have a segment assigned.
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

@@ -104,7 +104,7 @@ WHERE name IN ('Brian Dahlen', 'Natalie DeCherney', 'Michael Moore');
 
 The order of the rows may vary. You should have exactly one Brian Dahlen, and his ID should match the one in the workbook. The ten customers we started with should still be there, giving us **thirteen customers** in total.
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**. The automatic check looks at the records you've saved. Only you can tell whether you remembered to make all three changes in the same transaction!
+✅ Exit `psql` using `\q` and click **Check** below the lesson. The automatic check looks at the records you've saved. Only you can tell whether you remembered to make all three changes in the same transaction!
 
 ## What's next?
 

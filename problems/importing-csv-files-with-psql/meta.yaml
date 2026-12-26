@@ -4,6 +4,14 @@ difficulty: 2
 check: >-
   result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
 
+  SELECT count(*) > 0 AS any_missing, string_agg(t, ', ') AS missing FROM unnest(ARRAY['staging.people', 'staging.orders', 'staging.returns']) AS t WHERE to_regclass(t) IS NULL \gset
+
+  \if :any_missing
+
+  SELECT 'You still need ' || :'missing' || '. Create each table, import its worksheet and commit your transaction.';
+
+  \else
+
   SELECT CASE
       WHEN (SELECT count(*) FROM staging.orders) <> 10194 OR (SELECT count(DISTINCT order_id) FROM staging.orders) <> 5111 OR (SELECT sum(sales) FROM staging.orders) IS DISTINCT FROM 2326534.3543
           THEN 'Check the Orders import. You need all 10,194 lines in staging.orders, including the orders under review.'
@@ -25,6 +33,8 @@ check: >-
           THEN 'Keep Anthony''s original return in public.returns.'
       ELSE 'pass'
   END;
+
+  \endif
 
   SQL
 

@@ -150,7 +150,7 @@ WHERE name = 'Melanie Seite';
 
 There she is! Take a moment to compare her customer ID with **Row ID 17** in the workbook. We now have **eight customers** in our database.
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

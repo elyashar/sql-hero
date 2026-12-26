@@ -218,7 +218,7 @@ We've imported all 10,194 lines and our four original orders are still there. If
 COMMIT;
 ```
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

@@ -1,0 +1,51 @@
+title: "Combining Conditions"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1 <<'SQL'
+
+  SELECT to_regclass('reports.risky_bulk_orders') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.risky_bulk_orders first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.risky_bulk_orders'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('row_id', 'order_id', 'quantity', 'discount', 'profit')) < 5 AS
+  columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs five columns: row_id, order_id, quantity, discount
+  and profit. Drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.risky_bulk_orders) <> 8
+          THEN 'Your report should contain eight rows. If you have more than a thousand, put parentheses around the two conditions joined by OR. Drop the table and save it again.'
+      WHEN EXISTS ((SELECT row_id, order_id, quantity, discount, profit FROM reports.risky_bulk_orders) EXCEPT (SELECT row_id, order_id, quantity, discount, profit FROM public.order_items WHERE quantity >= 12 AND (discount >= 0.7 OR profit < 0)))
+          THEN 'Check your conditions. You need 12 or more units, and either a discount of 0.7 or more or a negative profit.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.risky_bulk_orders. If you need to
+  start again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All eight bulk orders are in reports.risky_bulk_orders. Your parentheses
+  are in the right place.'
+startingPoint: returns-loaded

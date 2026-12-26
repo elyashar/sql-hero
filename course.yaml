@@ -116,6 +116,19 @@ sections:
             practical-exercise-finishing-the-migration,
             quiz-migrating-superstore-s-data
           ]
+      },
+    {
+        title: Asking Questions,
+        problems:
+          [
+            sorting-and-limiting-results,
+            combining-conditions,
+            ranges-and-dates,
+            searching-text,
+            calculating-with-columns,
+            practical-exercise-the-year-end-review,
+            quiz-asking-questions
+          ]
       }
   ]
 upstream: https://github.com/Mankee-brain/sql-hero.git

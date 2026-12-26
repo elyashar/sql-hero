@@ -129,7 +129,7 @@ One order, one order item, eight units and one return. We've preserved the origi
 
 If something went wrong, execute `ROLLBACK;` and try again from **Step 3**. Otherwise, execute `COMMIT;` to save your work. The app will check the records you've saved, so don't forget this last step!
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

@@ -139,7 +139,7 @@ WHERE customer_id = 'PO-19195';
 
 Her order was shipped on **8 January 2023**. We've just retrieved the answer from our very own database! 🎉
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

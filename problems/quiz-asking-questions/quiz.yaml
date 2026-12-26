@@ -1,0 +1,154 @@
+- ask: |-
+    Which row will PostgreSQL return?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    ORDER BY sales
+    LIMIT 1;
+    ```
+  one_of:
+    - "Row 2"
+    - "Row 227"
+    - "Row 5895"
+    - "We can't tell without knowing how the rows were inserted."
+  answer: "Row 2"
+  explanation: "Unless we add `DESC`, `ORDER BY` sorts from the smallest value to the largest. The smallest sale in our table is 3.54 dollars."
+
+- ask: |-
+    Finance would like the two most profitable lines. Which rows will this query return?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    ORDER BY profit DESC
+    LIMIT 2;
+    ```
+  one_of:
+    - "Rows 227 and 1064"
+    - "Rows 227 and 5895"
+    - "Rows 5895 and 4846"
+    - "Rows 2 and 1064"
+  answer: "Rows 5895 and 4846"
+  explanation: "`DESC` puts the largest profits first. Row 227 has the largest sale, but it lost money."
+
+- ask: |-
+    What can we say about the results of this query?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    LIMIT 2;
+    ```
+  one_of:
+    - "It always returns rows 2 and 227."
+    - "It returns the two rows with the smallest row IDs."
+    - "It returns two rows, and PostgreSQL is free to choose which ones."
+    - "It fails because `LIMIT` requires `ORDER BY`."
+  answer: "It returns two rows, and PostgreSQL is free to choose which ones."
+  explanation: "`LIMIT` works without `ORDER BY`, but SQL doesn't guarantee a particular order unless we ask for one. If we need the top two of anything, we must say what \"top\" means."
+
+- ask: |-
+    How many rows will this query return?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    WHERE sales > 8000 AND discount = 0 OR profit < 0;
+    ```
+  one_of:
+    - "1"
+    - "2"
+    - "3"
+    - "4"
+  answer: "4"
+  explanation: "PostgreSQL evaluates `AND` before `OR`. Row 5895 is a large sale at full price, and rows 2, 227 and 1064 lost money. Row 2 gets in even though its sale is tiny."
+
+- ask: |-
+    We've added a pair of parentheses. How many rows will the query return now?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    WHERE sales > 8000 AND (discount = 0 OR profit < 0);
+    ```
+  one_of:
+    - "1"
+    - "2"
+    - "3"
+    - "4"
+  answer: "3"
+  explanation: "Every row must now be worth more than 8,000 dollars. Rows 227, 1064 and 5895 qualify. Row 2 is too small, and row 4846 was discounted and still made a profit."
+
+- ask: |-
+    An `orders` table contains one order for each of the following dates. Which of them will this query return?
+
+    ```sql
+    SELECT order_id
+    FROM orders
+    WHERE order_date BETWEEN '2026-12-01' AND '2026-12-31';
+    ```
+  any_of:
+    - "30 November 2026"
+    - "1 December 2026"
+    - "31 December 2026"
+    - "1 January 2027"
+  answer: ["1 December 2026","31 December 2026"]
+  explanation: "`BETWEEN` includes both ends of the range."
+
+- ask: |-
+    An order was placed on 30 December 2026 and shipped on 3 January 2027. What will PostgreSQL return for that order?
+
+    ```sql
+    SELECT ship_date - order_date AS days_to_ship
+    FROM orders;
+    ```
+  one_of:
+    - "`4`"
+    - "`-4`"
+    - "`2027-01-03`"
+    - "An error, because we can't subtract dates."
+  answer: "`4`"
+  explanation: "Subtracting one date from another gives us the number of days between them. The year changing in the middle doesn't confuse PostgreSQL."
+
+- ask: "Which of the following patterns would match a customer called `Harry Olson` when used with `LIKE`?"
+  any_of:
+    - "`'Harry%'`"
+    - "`'%Olson'`"
+    - "`'harry%'`"
+    - "`'Harry_'`"
+    - "`'%rr%'`"
+  answer: ["`'Harry%'`","`'%Olson'`","`'%rr%'`"]
+  explanation: "The percent sign stands for any number of characters. `LIKE` is case-sensitive, so `'harry%'` doesn't match. The underscore stands for exactly one character, and there are six after `Harry`."
+
+- ask: |-
+    This query fails with `column "unit_price" does not exist`. Why?
+
+    ```sql
+    SELECT row_id, sales / quantity AS unit_price
+    FROM order_items
+    WHERE unit_price > 3000;
+    ```
+  one_of:
+    - "Aliases can't contain an underscore."
+    - "PostgreSQL filters the rows before it calculates the columns in the `SELECT` clause."
+    - "We can't divide one column by another."
+    - "We need to create the column using `ALTER TABLE` first."
+  answer: "PostgreSQL filters the rows before it calculates the columns in the `SELECT` clause."
+  explanation: "When the `WHERE` clause is evaluated, the alias doesn't exist yet. We need to repeat the calculation and write `WHERE sales / quantity > 3000`. The alias would work in `ORDER BY`."
+
+- ask: |-
+    The `quantity` column is an `INTEGER`. What will PostgreSQL return?
+
+    ```sql
+    SELECT quantity / 4
+    FROM order_items
+    WHERE row_id = 227;
+    ```
+  one_of:
+    - "`1`"
+    - "`1.5`"
+    - "`2`"
+    - "`1.50`"
+  answer: "`1`"
+  explanation: "Row 227 has a quantity of 6. Dividing one integer by another gives us an integer, and PostgreSQL drops the decimals. Writing `quantity / 4.0` would return `1.5`."

@@ -220,7 +220,7 @@ WHERE customer_id IN ('MS-17830', 'AJ-10780', 'SV-20365');
 
 Melanie is still with us because we rolled back the deletion. Anthony and Seth are here because we committed both inserts. We now have **ten customers** in our database.
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 

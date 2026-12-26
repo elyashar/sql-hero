@@ -160,7 +160,7 @@ SELECT * FROM customers;
 
 Can you see the single apostrophe in Jack's surname? We explicitly supplied `NULL` for Lycoris and omitted `segment` for Vivek. In both cases, `psql` displays `[NULL]` in the **segment** column. Remember that the rows might appear in a different order on your machine.
 
-✅ Exit `psql` using `\q` and click **Check** in the terminal toolbar, next to **Start shell**.
+✅ Exit `psql` using `\q` and click **Check** below the lesson.
 
 ## What's next?
 
