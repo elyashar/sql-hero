@@ -1,0 +1,45 @@
+{
+  "id": "quiz-working-with-data",
+  "quizChecks": [
+    "e55741d6bf5bda6a4d81fd89426816b0fbc535cc0a5f1385988f127bc9a85762",
+    "413a5a7f2bd4bdd2350b72c432f7d53011a0eeced43ceff9fbb3d70d09d8a674",
+    "f3f0d4b869ce6b5d18db2ab87000e682f7a6e711456cbad2aeb38de5caafcd99",
+    "3f99b5c7cd71f1612e7f574839eede602e4f3cc50347f8e06bd0c2fd3aa56906",
+    "f1013e02418213d55eae1e89fafbd666249415e3cad71c536f748690f3ec123d",
+    "3adda6790093a4c76cf087b9a16770cdf29bce73ec56b733313b8ad136dd3966",
+    "b2edbfa6052feea75287cada816f6f66cf708a6bf37a2283517b098b9bec1b5b",
+    "7e5d6e8aa5487f9848b8636e68b88f39825d7f322c2800aeaf30ebeaec23fa70",
+    "eaf755f0cdf99de5b84da75364fd406631b9ac9161ee5e5aeb7f05bad6a9d413",
+    "6ecac5351203766e0fc6af6258a3e175f401dbe9a245c6f28ff35b60c969512c"
+  ],
+  "attempts": [
+    {
+      "at": "2026-12-27T10:33:31.996Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-27T10:34:10.307Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-27T10:36:08.316Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-27T10:38:20.935Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-27T10:38:38.216Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-27T10:39:11.498Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-27T10:39:20.309Z",
+      "passed": true
+    }
+  ]
+}

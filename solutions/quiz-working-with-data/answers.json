@@ -1,0 +1,36 @@
+[
+  [
+    "`INSERT 0 2`"
+  ],
+  [
+    "Include `segment` in the column list and supply `NULL` for it.",
+    "Omit `segment` from the column list and supply only the ID and name."
+  ],
+  [
+    "`'Jack O''Briant'`"
+  ],
+  [
+    "Only Jack O'Briant's name."
+  ],
+  [
+    "Zero."
+  ],
+  [
+    "`WHERE segment IS NULL`",
+    "`WHERE customer_id IN ('LS-17230', 'VS-21820')`"
+  ],
+  [
+    "All three customers would belong to the Consumer segment."
+  ],
+  [
+    "We'd see `DELETE 1` followed by `DELETE 0`."
+  ],
+  [
+    "Nobody."
+  ],
+  [
+    "A new connection will see the updated segments.",
+    "Lycoris and Vivek now belong to the Consumer segment.",
+    "Jack still belongs to the Corporate segment."
+  ]
+]

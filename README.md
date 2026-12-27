@@ -22,7 +22,7 @@ The course runs on PostgreSQL 17 in an isolated virtual machine. You don’t nee
 
 ## Your progress
 
-20 of 47 solved.
+28 of 47 solved.
 
 ### Getting Started with SQL
 
@@ -59,19 +59,19 @@ The course runs on PostgreSQL 17 in an isolated virtual machine. You don’t nee
 | Updating Records | Solved | 1 |
 | Deleting Records | Solved | 1 |
 | Transactions and Rollbacks | Solved | 1 |
-| Practical Exercise: Customer Maintenance | — | 0 |
-| Quiz: Working with Data | — | 0 |
+| Practical Exercise: Customer Maintenance | Solved | 1 |
+| Quiz: Working with Data | Solved | 7 |
 
 ### Building a Relational Database
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
-| One Customer, Many Orders | — | 0 |
-| Connecting Tables with Foreign Keys | — | 0 |
-| Protecting Related Records | — | 0 |
-| Building the Product Catalogue | — | 0 |
-| Many-to-Many Relationships | — | 0 |
-| Recording Returns | — | 0 |
+| One Customer, Many Orders | Solved | 1 |
+| Connecting Tables with Foreign Keys | Solved | 1 |
+| Protecting Related Records | Solved | 1 |
+| Building the Product Catalogue | Solved | 1 |
+| Many-to-Many Relationships | Solved | 1 |
+| Recording Returns | Solved | 1 |
 | Practical Exercise: A Returned Order | — | 0 |
 | Quiz: Building a Relational Database | — | 0 |
 
