@@ -1,0 +1,54 @@
+title: "Joining Two Tables"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.home_office_december') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.home_office_december first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.home_office_december'::regclass AND attnum > 0 AND NOT attisdropped
+  AND attname IN ('order_id', 'order_date', 'customer_id', 'name')) < 4 AS
+  columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs four columns: order_id, order_date, customer_id and
+  name. Drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.home_office_december) <> 35
+          THEN 'Your report should contain 35 orders. Keep the orders placed in December 2026 by customers of the Home Office segment, then drop the table and save it again.'
+      WHEN EXISTS ((SELECT order_id, order_date, customer_id, name FROM reports.home_office_december) EXCEPT (SELECT o.order_id, o.order_date, o.customer_id, c.name FROM public.orders o JOIN public.customers c ON c.customer_id = o.customer_id WHERE c.segment = 'Home Office' AND o.order_date BETWEEN '2026-12-01' AND '2026-12-31'))
+          THEN 'Those aren''t the right orders. Each row should show an order placed in December 2026 by a Home Office customer, next to the ID and the name of that customer.'
+      WHEN EXISTS ((SELECT o.order_id, o.order_date, o.customer_id, c.name FROM public.orders o JOIN public.customers c ON c.customer_id = o.customer_id WHERE c.segment = 'Home Office' AND o.order_date BETWEEN '2026-12-01' AND '2026-12-31') EXCEPT (SELECT order_id, order_date, customer_id, name FROM reports.home_office_december))
+          THEN 'Those aren''t the right orders. Each row should show an order placed in December 2026 by a Home Office customer, next to the ID and the name of that customer.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.home_office_december. If you need to
+  start again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 35 orders are in reports.home_office_december, each with the name of
+  its customer.'
+startingPoint: returns-loaded

@@ -1,0 +1,38 @@
+title: "Indexes"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  WITH first_columns AS (
+      SELECT c.relname AS tbl, a.attname AS col
+      FROM pg_index x
+      JOIN pg_class c ON c.oid = x.indrelid
+      JOIN pg_namespace n ON n.oid = c.relnamespace AND n.nspname = 'public'
+      JOIN pg_attribute a ON a.attrelid = x.indrelid AND a.attnum = x.indkey[0]
+      WHERE x.indisvalid AND x.indpred IS NULL
+  )
+
+  SELECT CASE
+      WHEN NOT EXISTS (SELECT FROM first_columns WHERE tbl = 'order_items' AND col = 'order_id')
+          THEN 'Create an index on the order_id column of order_items first.'
+      WHEN NOT EXISTS (SELECT FROM first_columns WHERE tbl = 'orders' AND col = 'customer_id')
+          THEN 'Create an index on the customer_id column of orders. Call it orders_customer_id_idx.'
+      WHEN NOT EXISTS (SELECT FROM first_columns WHERE tbl = 'order_items' AND col = 'product_id')
+          THEN 'Create an index on the product_id column of order_items. Call it order_items_product_id_idx.'
+      ELSE 'pass'
+  END;
+
+  SQL
+
+  ) || { echo 'Check that you can connect with psql -U analyst -d superstore and
+  that your tables are still there.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'Three new indexes. Looking up the lines of an order, the orders of a
+  customer or the sales of a product no longer means reading a whole table.'

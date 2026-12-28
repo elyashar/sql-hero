@@ -1,0 +1,55 @@
+title: "Shipping Addresses"
+kind: terminal
+difficulty: 3
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'public.orders'::regclass AND attnum > 0 AND NOT attisdropped
+          AND attname IN ('city', 'state_province', 'postal_code')) < 3 AS missing \gset
+  \if :missing
+
+  SELECT 'Add three columns to the orders table first: city, state_province and
+  postal_code.';
+
+  \else
+
+  SELECT CASE
+      WHEN EXISTS (SELECT FROM pg_attribute WHERE attrelid = 'public.orders'::regclass AND attname IN ('city', 'state_province', 'postal_code') AND atttypid <> 'text'::regtype)
+          THEN 'The city, state_province and postal_code columns should all be TEXT. Check them with \d orders.'
+      WHEN EXISTS (SELECT FROM staging.orders WHERE order_id IN ('CA-2023-131807', 'CA-2026-131807') AND (city <> 'Edmonton' OR postal_code <> 'T5A'))
+          THEN 'Correct the four Calgary lines of orders CA-2023-131807 and CA-2026-131807 in staging.orders. Both orders were delivered to Edmonton, postal code T5A.'
+      WHEN (SELECT count(*) FROM public.orders) <> 5111
+          THEN 'You should still have 5,111 orders. Restore the starting point of this lesson and try again.'
+      WHEN EXISTS (SELECT FROM public.orders WHERE city IS NULL OR state_province IS NULL OR postal_code IS NULL)
+          THEN 'Some orders still have an empty city, state or postal code. Fill the three columns using UPDATE ... FROM staging.orders.'
+      WHEN EXISTS (SELECT FROM public.orders WHERE order_id IN ('CA-2023-131807', 'CA-2026-131807') AND (city <> 'Edmonton' OR postal_code <> 'T5A'))
+          THEN 'Orders CA-2023-131807 and CA-2026-131807 should be going to Edmonton, postal code T5A. Fill the three columns again using UPDATE ... FROM staging.orders.'
+      WHEN EXISTS (SELECT order_id, city, state_province, postal_code FROM staging.orders
+                   EXCEPT SELECT order_id, city::text, state_province::text, postal_code::text FROM public.orders)
+          THEN 'Some orders have a different address from the worksheet. Fill the three columns again using UPDATE ... FROM staging.orders.'
+      WHEN EXISTS (SELECT FROM pg_attribute WHERE attrelid = 'public.orders'::regclass AND attname IN ('city', 'state_province', 'postal_code') AND NOT attnotnull)
+          THEN 'Every order has its address. Now add a NOT NULL constraint to city, state_province and postal_code.'
+      WHEN NOT EXISTS (SELECT FROM pg_constraint WHERE conrelid = 'public.orders'::regclass AND contype = 'f' AND convalidated
+              AND confrelid = to_regclass('public.states')
+              AND conkey = ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid = 'public.orders'::regclass AND attname = 'state_province')])
+          THEN 'The state_province column of orders needs a foreign key that references the states table. You can add it using ALTER TABLE orders ADD FOREIGN KEY (state_province) REFERENCES states (state_province);'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check that staging.orders and your orders table are still there.
+  If you need to start again, restore the starting point of this lesson.'; exit
+  1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 5,111 orders know their city, state and postal code, and every state
+  leads to a region and its manager.'

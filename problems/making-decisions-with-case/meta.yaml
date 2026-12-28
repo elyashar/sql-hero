@@ -1,0 +1,90 @@
+title: "Making Decisions with CASE"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  BEGIN READ ONLY;
+
+  SET LOCAL statement_timeout = '10s';
+
+  SELECT to_regclass('reports.workbook') IS NULL AS missing,
+         to_regclass('reports.order_results') IS NULL AS absent \gset
+  \if :missing
+
+  SELECT 'First finish Practical Exercise: Retiring the Staging Area. It creates
+  reports.workbook.';
+
+  \elif :absent
+
+  SELECT 'Save your query as the view reports.order_results in superstore, then
+  check again.';
+
+  \else
+
+  SELECT (SELECT relkind = 'v' FROM pg_class WHERE oid =
+  'reports.order_results'::regclass) AS is_view,
+         ARRAY(SELECT attname::text FROM pg_attribute WHERE attrelid = 'reports.order_results'::regclass
+               AND attnum > 0 AND NOT attisdropped ORDER BY attnum) = ARRAY['order_id', 'total_profit', 'result']::text[] AS columns_ok \gset
+  \if :is_view
+
+  \if :columns_ok
+
+  WITH expected AS (
+
+  WITH orders AS (
+      SELECT order_id, SUM(profit) AS total_profit
+      FROM reports.workbook
+      GROUP BY order_id
+  )
+
+  SELECT order_id, total_profit,
+         CASE WHEN total_profit < 0 THEN 'Loss'
+              WHEN total_profit = 0 THEN 'Break-even'
+              ELSE 'Profit' END AS result
+  FROM orders
+
+  )
+
+  SELECT CASE
+    WHEN (SELECT count(*) FROM reports.workbook) <> 10194
+      THEN 'Check reports.workbook first. You need all 10,194 lines from the end of the previous section.'
+    WHEN EXISTS (
+      (SELECT * FROM expected EXCEPT ALL SELECT * FROM reports.order_results)
+      UNION ALL
+      (SELECT * FROM reports.order_results EXCEPT ALL SELECT * FROM expected)
+    ) THEN 'Add the profit for the whole order before deciding. Keep the full amount. Check the spelling of Loss, Break-even and Profit, including capital letters.'
+    ELSE 'pass'
+  END;
+
+  \else
+
+  SELECT 'Check the column names and order. The view should return order_id,
+  total_profit, result.';
+
+  \endif
+
+  \else
+
+  SELECT 'Create reports.order_results as a regular view so the results stay up
+  to date.';
+
+  \endif
+
+  \endif
+
+  ROLLBACK;
+
+  SQL
+
+  ) || { echo 'Check that you can query reports.workbook and
+  reports.order_results as analyst. Check the data types of your result columns
+  too.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'Every order is accounted for, including all 17 that broke even.'

@@ -1,0 +1,54 @@
+title: "Measuring Returns"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.returns_by_segment') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.returns_by_segment first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.returns_by_segment'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('segment', 'orders', 'returned', 'return_rate')) < 4 AS
+  columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs four columns: segment, orders, returned and
+  return_rate. Name them using AS, then drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.returns_by_segment) <> 3
+          THEN 'Your report should contain 3 rows, one for each segment. Group your rows by segment, drop the table and save it again.'
+      WHEN EXISTS ((SELECT segment, orders, returned, return_rate FROM reports.returns_by_segment) EXCEPT (SELECT c.segment, count(*), count(r.order_id), round(100.0 * count(r.order_id) / count(*), 1) FROM public.orders o JOIN public.customers c ON c.customer_id = o.customer_id LEFT JOIN public.returns r ON r.order_id = o.order_id GROUP BY c.segment))
+          THEN 'Those figures aren''t right. Use a LEFT JOIN for the returns, count the returned orders with a column from the returns table and calculate the rate using 100.0, rounded to one decimal place.'
+      WHEN EXISTS ((SELECT c.segment, count(*), count(r.order_id), round(100.0 * count(r.order_id) / count(*), 1) FROM public.orders o JOIN public.customers c ON c.customer_id = o.customer_id LEFT JOIN public.returns r ON r.order_id = o.order_id GROUP BY c.segment) EXCEPT (SELECT segment, orders, returned, return_rate FROM reports.returns_by_segment))
+          THEN 'Those figures aren''t right. Use a LEFT JOIN for the returns, count the returned orders with a column from the returns table and calculate the rate using 100.0, rounded to one decimal place.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.returns_by_segment. The last three
+  should contain numbers. Drop the table and save it again.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All three segments are in reports.returns_by_segment. Between 5 and 6
+  percent of their orders come back.'
+startingPoint: returns-loaded

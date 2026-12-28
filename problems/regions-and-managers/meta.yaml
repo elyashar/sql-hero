@@ -1,0 +1,81 @@
+title: "Regions and Managers"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('public.regions') IS NULL AS no_regions,
+  to_regclass('public.states') IS NULL AS no_states \gset
+
+  \if :no_regions
+
+  SELECT 'Create the regions table first.';
+
+  \elif :no_states
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM pg_attribute WHERE attrelid = 'public.regions'::regclass AND attnum > 0 AND NOT attisdropped AND attname IN ('region', 'manager')) < 2
+          THEN 'The regions table needs two columns: region and manager. Drop the table and create it again.'
+      ELSE 'The regions table is there. Now create the states table.'
+  END;
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM pg_attribute WHERE attrelid = 'public.regions'::regclass AND attnum > 0 AND NOT attisdropped AND attname IN ('region', 'manager')) < 2
+          THEN 'The regions table needs two columns: region and manager. Drop both tables and create them again.'
+      WHEN (SELECT count(*) FROM pg_attribute WHERE attrelid = 'public.states'::regclass AND attnum > 0 AND NOT attisdropped AND attname IN ('state_province', 'country', 'region')) < 3
+          THEN 'The states table needs three columns: state_province, country and region. Drop the table and create it again.'
+      ELSE 'columns ok'
+  END AS verdict \gset
+
+  SELECT :'verdict' <> 'columns ok' AS failed \gset
+
+  \if :failed
+
+  SELECT :'verdict';
+
+  \else
+
+  SELECT CASE
+      WHEN NOT EXISTS (SELECT FROM pg_constraint WHERE conrelid = 'public.regions'::regclass AND contype = 'p'
+              AND conkey = ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid = 'public.regions'::regclass AND attname = 'region')])
+          THEN 'The region column should be the primary key of the regions table.'
+      WHEN (SELECT count(*) FROM public.regions) <> 4
+          OR EXISTS (SELECT region, regional_manager FROM staging.people EXCEPT SELECT region::text, manager::text FROM public.regions)
+          THEN 'The regions table should contain the four regions and their managers from staging.people.'
+      WHEN NOT EXISTS (SELECT FROM pg_constraint WHERE conrelid = 'public.states'::regclass AND contype = 'p'
+              AND conkey = ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid = 'public.states'::regclass AND attname = 'state_province')])
+          THEN 'The state_province column should be the primary key of the states table. Drop the table and create it again.'
+      WHEN EXISTS (SELECT FROM pg_attribute WHERE attrelid = 'public.states'::regclass AND attname IN ('country', 'region') AND NOT attnotnull)
+          THEN 'The country and region columns of the states table should both be NOT NULL.'
+      WHEN NOT EXISTS (SELECT FROM pg_constraint WHERE conrelid = 'public.states'::regclass AND contype = 'f' AND convalidated
+              AND confrelid = 'public.regions'::regclass
+              AND conkey = ARRAY[(SELECT attnum FROM pg_attribute WHERE attrelid = 'public.states'::regclass AND attname = 'region')])
+          THEN 'The region column of the states table needs a foreign key that references the regions table.'
+      WHEN (SELECT count(*) FROM public.states) = 0
+          THEN 'The states table is ready. Now fill it with one row for each state or province in staging.orders.'
+      WHEN (SELECT count(*) FROM public.states) <> 59
+          OR EXISTS (SELECT state_province, country, region FROM staging.orders EXCEPT SELECT state_province::text, country::text, region::text FROM public.states)
+          THEN 'The states table should contain 59 rows, one for each state or province in staging.orders, with its country and its region.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check that staging.orders and staging.people are still there. If
+  you need to start again, restore the starting point of this lesson.'; exit 1;
+  }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'Four regions with their managers, and 59 states and provinces that each
+  point at one of them.'

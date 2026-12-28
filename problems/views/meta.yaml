@@ -1,0 +1,75 @@
+title: "Views"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.orders_by_region') IS NULL AS no_first,
+  to_regclass('reports.sales_by_region') IS NULL AS no_second \gset
+
+  \if :no_first
+
+  SELECT 'Create the view reports.orders_by_region first.';
+
+  \elif :no_second
+
+  SELECT 'reports.orders_by_region is there. Now create your own view,
+  reports.sales_by_region.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT relkind FROM pg_class WHERE oid = 'reports.orders_by_region'::regclass) <> 'v'
+          THEN 'reports.orders_by_region is a table, not a view. Remove it using DROP TABLE and create it again using CREATE VIEW.'
+      WHEN (SELECT relkind FROM pg_class WHERE oid = 'reports.sales_by_region'::regclass) <> 'v'
+          THEN 'reports.sales_by_region is a table, not a view. Remove it using DROP TABLE and create it again using CREATE VIEW.'
+      WHEN (SELECT count(*) FROM pg_attribute WHERE attrelid = 'reports.orders_by_region'::regclass AND attnum > 0 AND attname IN ('region', 'manager', 'orders')) < 3
+          THEN 'reports.orders_by_region needs three columns: region, manager and orders. Drop the view and create it again.'
+      WHEN (SELECT count(*) FROM pg_attribute WHERE attrelid = 'reports.sales_by_region'::regclass AND attnum > 0 AND attname IN ('region', 'manager', 'orders', 'total_sales', 'total_profit')) < 5
+          THEN 'reports.sales_by_region needs five columns: region, manager, orders, total_sales and total_profit. Name them using AS, then drop the view and create it again.'
+      ELSE 'columns ok'
+  END AS verdict \gset
+
+  SELECT :'verdict' <> 'columns ok' AS failed \gset
+
+  \if :failed
+
+  SELECT :'verdict';
+
+  \else
+
+  SELECT CASE
+      WHEN EXISTS (SELECT FROM public.orders WHERE order_id = 'US-2027-100001')
+          THEN 'The practice order US-2027-100001 is still in your orders table. Remove it using DELETE FROM orders WHERE order_id = ''US-2027-100001'';'
+      WHEN (SELECT count(*) FROM reports.orders_by_region) <> 4
+          OR EXISTS ((SELECT region::text, manager::text, orders::numeric FROM reports.orders_by_region)
+              EXCEPT (SELECT s.region, r.manager, count(*)::numeric FROM public.orders o JOIN public.states s ON s.state_province = o.state_province JOIN public.regions r ON r.region = s.region GROUP BY s.region, r.manager))
+          THEN 'reports.orders_by_region should return one row for each region, with its manager and its number of orders. Drop the view and create it again.'
+      WHEN (SELECT count(*) FROM reports.sales_by_region) <> 4
+          THEN 'reports.sales_by_region should return 4 rows, one for each region. Group your rows by region and manager, then drop the view and create it again.'
+      WHEN EXISTS ((SELECT region::text, manager::text, orders::numeric FROM reports.sales_by_region)
+              EXCEPT (SELECT s.region, r.manager, count(*)::numeric FROM public.orders o JOIN public.states s ON s.state_province = o.state_province JOIN public.regions r ON r.region = s.region GROUP BY s.region, r.manager))
+          THEN 'Check the orders column of reports.sales_by_region. An order has several lines, so count each order only once using COUNT(DISTINCT ...).'
+      WHEN EXISTS ((SELECT region::text, total_sales::numeric, total_profit::numeric FROM reports.sales_by_region)
+              EXCEPT (SELECT s.region, round(sum(i.sales), 2), round(sum(i.profit), 2) FROM public.order_items i JOIN public.orders o ON o.order_id = i.order_id JOIN public.states s ON s.state_province = o.state_province GROUP BY s.region))
+          THEN 'Check the totals of reports.sales_by_region. Add up the sales and the profit of every order line and round both totals to two decimal places.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns of your two views. If you need to start again,
+  drop both views and create them once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'Both views are in place. They will show the right figures every Monday
+  without any help.'

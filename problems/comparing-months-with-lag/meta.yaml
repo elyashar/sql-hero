@@ -1,0 +1,91 @@
+title: "Comparing Months with LAG"
+kind: terminal
+difficulty: 3
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  BEGIN READ ONLY;
+
+  SET LOCAL statement_timeout = '10s';
+
+  SELECT to_regclass('reports.workbook') IS NULL AS missing,
+         to_regclass('reports.monthly_sales_change') IS NULL AS absent \gset
+  \if :missing
+
+  SELECT 'First finish Practical Exercise: Retiring the Staging Area. It creates
+  reports.workbook.';
+
+  \elif :absent
+
+  SELECT 'Save your query as the view reports.monthly_sales_change in
+  superstore, then check again.';
+
+  \else
+
+  SELECT (SELECT relkind = 'v' FROM pg_class WHERE oid =
+  'reports.monthly_sales_change'::regclass) AS is_view,
+         ARRAY(SELECT attname::text FROM pg_attribute WHERE attrelid = 'reports.monthly_sales_change'::regclass
+               AND attnum > 0 AND NOT attisdropped ORDER BY attnum) = ARRAY['month_start', 'sales', 'previous_sales', 'change']::text[] AS columns_ok \gset
+  \if :is_view
+
+  \if :columns_ok
+
+  WITH expected AS (
+
+  WITH monthly AS (
+      SELECT DATE_TRUNC('month', order_date)::date AS month_start, ROUND(SUM(sales), 2) AS sales
+      FROM reports.workbook
+      GROUP BY DATE_TRUNC('month', order_date)::date
+  ), compared AS (
+      SELECT *, LAG(sales) OVER (ORDER BY month_start) AS previous_sales
+      FROM monthly
+  )
+
+  SELECT month_start, sales, previous_sales, sales - previous_sales AS change
+
+  FROM compared
+
+  )
+
+  SELECT CASE
+    WHEN (SELECT count(*) FROM reports.workbook) <> 10194
+      THEN 'Check reports.workbook first. You need all 10,194 lines from the end of the previous section.'
+    WHEN EXISTS (
+      (SELECT * FROM expected EXCEPT ALL SELECT * FROM reports.monthly_sales_change)
+      UNION ALL
+      (SELECT * FROM reports.monthly_sales_change EXCEPT ALL SELECT * FROM expected)
+    ) THEN 'Use the first day of each month. Round the totals before subtracting. Keep the first month and leave its previous sales and change as NULL.'
+    ELSE 'pass'
+  END;
+
+  \else
+
+  SELECT 'Check the column names and order. The view should return month_start,
+  sales, previous_sales, change.';
+
+  \endif
+
+  \else
+
+  SELECT 'Create reports.monthly_sales_change as a regular view so the results
+  stay up to date.';
+
+  \endif
+
+  \endif
+
+  ROLLBACK;
+
+  SQL
+
+  ) || { echo 'Check that you can query reports.workbook and
+  reports.monthly_sales_change as analyst. Check the data types of your result
+  columns too.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 48 months agree, including each January and its previous December.'

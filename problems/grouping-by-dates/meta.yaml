@@ -1,0 +1,52 @@
+title: "Grouping by Dates"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.orders_by_month_2026') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.orders_by_month_2026 first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.orders_by_month_2026'::regclass AND attnum > 0 AND NOT attisdropped
+  AND attname IN ('month', 'orders', 'customers')) < 3 AS columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs three columns: month, orders and customers. Name
+  them using AS, then drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.orders_by_month_2026) <> 12
+          THEN 'Your report should contain 12 rows, one for each month of 2026. Group your orders by the month of their order date, drop the table and save it again.'
+      WHEN EXISTS ((SELECT month, orders, customers FROM reports.orders_by_month_2026) EXCEPT (SELECT EXTRACT(MONTH FROM order_date), count(*), count(DISTINCT customer_id) FROM public.orders WHERE order_date BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1))
+          THEN 'Those numbers aren''t right. Only count the orders placed in 2026, and use COUNT(DISTINCT customer_id) for the customers.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'The month column should contain the numbers 1 to 12. Use
+  EXTRACT(MONTH FROM order_date), then drop the table and save it again.'; exit
+  1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 12 months of 2026 are in reports.orders_by_month_2026. November was
+  the busiest.'
+startingPoint: returns-loaded

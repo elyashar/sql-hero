@@ -1,0 +1,90 @@
+title: "Common Table Expressions"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  BEGIN READ ONLY;
+
+  SET LOCAL statement_timeout = '10s';
+
+  SELECT to_regclass('reports.workbook') IS NULL AS missing,
+         to_regclass('reports.category_benchmarks') IS NULL AS absent \gset
+  \if :missing
+
+  SELECT 'First finish Practical Exercise: Retiring the Staging Area. It creates
+  reports.workbook.';
+
+  \elif :absent
+
+  SELECT 'Save your query as the view reports.category_benchmarks in superstore,
+  then check again.';
+
+  \else
+
+  SELECT (SELECT relkind = 'v' FROM pg_class WHERE oid =
+  'reports.category_benchmarks'::regclass) AS is_view,
+         ARRAY(SELECT attname::text FROM pg_attribute WHERE attrelid = 'reports.category_benchmarks'::regclass
+               AND attnum > 0 AND NOT attisdropped ORDER BY attnum) = ARRAY['category', 'products', 'average_units']::text[] AS columns_ok \gset
+  \if :is_view
+
+  \if :columns_ok
+
+  WITH expected AS (
+
+  WITH product_totals AS (
+      SELECT category, product_code, product_name, SUM(quantity) AS units
+      FROM reports.workbook
+      GROUP BY category, product_code, product_name
+  )
+
+  SELECT category, COUNT(*) AS products, ROUND(AVG(units), 2) AS average_units
+
+  FROM product_totals
+
+  GROUP BY category
+
+  )
+
+  SELECT CASE
+    WHEN (SELECT count(*) FROM reports.workbook) <> 10194
+      THEN 'Check reports.workbook first. You need all 10,194 lines from the end of the previous section.'
+    WHEN EXISTS (
+      (SELECT * FROM expected EXCEPT ALL SELECT * FROM reports.category_benchmarks)
+      UNION ALL
+      (SELECT * FROM reports.category_benchmarks EXCEPT ALL SELECT * FROM expected)
+    ) THEN 'Group by category, product code and name first. Count those products and average their total quantities within each category. Round the average to two places.'
+    ELSE 'pass'
+  END;
+
+  \else
+
+  SELECT 'Check the column names and order. The view should return category,
+  products, average_units.';
+
+  \endif
+
+  \else
+
+  SELECT 'Create reports.category_benchmarks as a regular view so the results
+  stay up to date.';
+
+  \endif
+
+  \endif
+
+  ROLLBACK;
+
+  SQL
+
+  ) || { echo 'Check that you can query reports.workbook and
+  reports.category_benchmarks as analyst. Check the data types of your result
+  columns too.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All three averages agree with the 1,894 products sold.'

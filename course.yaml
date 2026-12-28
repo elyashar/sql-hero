@@ -129,6 +129,61 @@ sections:
             practical-exercise-the-year-end-review,
             quiz-asking-questions
           ]
+      },
+    {
+        title: Summarising Data,
+        problems:
+          [
+            counting-rows,
+            totals-and-averages,
+            grouping-rows,
+            filtering-groups,
+            grouping-by-dates,
+            practical-exercise-the-board-meeting,
+            quiz-summarising-data
+          ]
+      },
+    {
+        title: Joining Tables,
+        problems:
+          [
+            joining-two-tables,
+            joining-several-tables,
+            summarising-joined-tables,
+            rows-without-a-match,
+            measuring-returns,
+            practical-exercise-the-action-plan,
+            quiz-joining-tables
+          ]
+      },
+    {
+        title: Evolving the Database,
+        problems:
+          [
+            closing-the-harry-olson-case,
+            adding-a-column,
+            regions-and-managers,
+            shipping-addresses,
+            views,
+            indexes,
+            practical-exercise-retiring-the-staging-area,
+            quiz-evolving-the-database
+          ]
+      },
+    {
+        title: Answering Tougher Questions,
+        problems:
+          [
+            subqueries-and-the-average-order,
+            common-table-expressions,
+            window-functions,
+            ranking-customers,
+            comparing-months-with-lag,
+            making-decisions-with-case,
+            final-project-one-last-email,
+            quiz-answering-tougher-questions,
+            you-re-a-sql-hero
+          ]
       }
   ]
 upstream: https://github.com/Mankee-brain/sql-hero.git

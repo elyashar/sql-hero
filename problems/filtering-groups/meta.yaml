@@ -1,0 +1,52 @@
+title: "Filtering Groups"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.costly_orders') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.costly_orders first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.costly_orders'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('order_id', 'lines', 'total_sales', 'total_profit')) < 4 AS
+  columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs four columns: order_id, lines, total_sales and
+  total_profit. Name them using AS, then drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.costly_orders) <> 24
+          THEN 'Your report should contain 24 orders. Group your order items by order_id and keep the groups whose total profit is below -1000 using HAVING.'
+      WHEN EXISTS ((SELECT order_id, lines, total_sales, total_profit FROM reports.costly_orders) EXCEPT (SELECT order_id, count(*), round(sum(sales), 2), round(sum(profit), 2) FROM public.order_items GROUP BY order_id HAVING sum(profit) < -1000))
+          THEN 'Check your totals. They should cover every line of each order and be rounded to two decimal places. Filter your groups with HAVING, not with WHERE.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.costly_orders. If you need to start
+  again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 24 costly orders are in reports.costly_orders, each with its
+  totals.'
+startingPoint: returns-loaded

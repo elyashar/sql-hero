@@ -1,0 +1,52 @@
+title: "Totals and Averages"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.sales_2026') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.sales_2026 first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.sales_2026'::regclass AND attnum > 0 AND NOT attisdropped AND attname
+  IN ('lines', 'total_sales', 'total_profit', 'average_sale')) < 4 AS
+  columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs four columns: lines, total_sales, total_profit and
+  average_sale. Name them using AS, then drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.sales_2026) <> 1
+          THEN 'Your report should contain a single row with four figures. Drop the table and save it again.'
+      WHEN EXISTS ((SELECT lines, total_sales, total_profit, average_sale FROM reports.sales_2026) EXCEPT (SELECT count(*), round(sum(sales), 2), round(sum(profit), 2), round(avg(sales), 2) FROM public.order_items WHERE order_id LIKE '__-2026-%'))
+          THEN 'Those aren''t the figures for 2026. Find the lines using the pattern ''%-2026-%'' and round the three amounts to two decimal places.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.sales_2026. If you need to start
+  again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All four figures for 2026 are in reports.sales_2026. The money slide is
+  ready.'
+startingPoint: returns-loaded

@@ -1,0 +1,101 @@
+title: "Practical Exercise: The Action Plan"
+kind: terminal
+difficulty: 3
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.best_customers_2026') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.best_customers_2026 first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.best_customers_2026'::regclass AND attnum > 0 AND NOT attisdropped
+  AND attname IN ('customer_id', 'name', 'segment', 'orders', 'total_sales')) <
+  5 AS columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'reports.best_customers_2026 needs five columns: customer_id, name,
+  segment, orders and total_sales. Drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.best_customers_2026) <> 22
+          THEN 'reports.best_customers_2026 should contain 22 customers. Only add up the orders placed in 2026 and keep the customers whose total sales are above 5000.'
+      WHEN EXISTS ((SELECT customer_id, name, segment, orders, total_sales FROM reports.best_customers_2026) EXCEPT (SELECT c.customer_id, c.name, c.segment, count(DISTINCT o.order_id), round(sum(i.sales), 2) FROM public.orders o JOIN public.customers c ON c.customer_id = o.customer_id JOIN public.order_items i ON i.order_id = o.order_id WHERE o.order_date BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY c.customer_id, c.name, c.segment HAVING sum(i.sales) > 5000))
+          THEN 'Check reports.best_customers_2026. Count each order only once using COUNT(DISTINCT ...) and round the total sales to two decimal places.'
+      WHEN EXISTS ((SELECT c.customer_id, c.name, c.segment, count(DISTINCT o.order_id), round(sum(i.sales), 2) FROM public.orders o JOIN public.customers c ON c.customer_id = o.customer_id JOIN public.order_items i ON i.order_id = o.order_id WHERE o.order_date BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY c.customer_id, c.name, c.segment HAVING sum(i.sales) > 5000) EXCEPT (SELECT customer_id, name, segment, orders, total_sales FROM reports.best_customers_2026))
+          THEN 'Check reports.best_customers_2026. Count each order only once using COUNT(DISTINCT ...) and round the total sales to two decimal places.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.best_customers_2026. If you need to
+  start again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.frequent_returners') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.frequent_returners first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.frequent_returners'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('customer_id', 'name', 'orders', 'returned', 'return_rate')) < 5
+  AS columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'reports.frequent_returners needs five columns: customer_id, name,
+  orders, returned and return_rate. Drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.frequent_returners) <> 6
+          THEN 'reports.frequent_returners should contain 6 customers. Use a LEFT JOIN for the returns and keep the customers with three or more returned orders.'
+      WHEN EXISTS ((SELECT customer_id, name, orders, returned, return_rate FROM reports.frequent_returners) EXCEPT (SELECT c.customer_id, c.name, count(*), count(r.order_id), round(100.0 * count(r.order_id) / count(*), 1) FROM public.orders o JOIN public.customers c ON c.customer_id = o.customer_id LEFT JOIN public.returns r ON r.order_id = o.order_id GROUP BY c.customer_id, c.name HAVING count(r.order_id) >= 3))
+          THEN 'Check reports.frequent_returners. Use a LEFT JOIN so that every order of each customer is counted, count the returned ones and calculate the rate using 100.0, rounded to one decimal place.'
+      WHEN EXISTS ((SELECT c.customer_id, c.name, count(*), count(r.order_id), round(100.0 * count(r.order_id) / count(*), 1) FROM public.orders o JOIN public.customers c ON c.customer_id = o.customer_id LEFT JOIN public.returns r ON r.order_id = o.order_id GROUP BY c.customer_id, c.name HAVING count(r.order_id) >= 3) EXCEPT (SELECT customer_id, name, orders, returned, return_rate FROM reports.frequent_returners))
+          THEN 'Check reports.frequent_returners. Use a LEFT JOIN so that every order of each customer is counted, count the returned ones and calculate the rate using 100.0, rounded to one decimal place.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.frequent_returners. If you need to
+  start again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'Both reports are ready. 22 customers will get a gift and 6 will get a
+  phone call.'
+startingPoint: returns-loaded

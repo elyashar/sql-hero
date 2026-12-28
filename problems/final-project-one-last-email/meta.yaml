@@ -1,0 +1,102 @@
+title: "Final Project: One Last Email"
+kind: terminal
+difficulty: 4
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  BEGIN READ ONLY;
+
+  SET LOCAL statement_timeout = '10s';
+
+  SELECT to_regclass('reports.workbook') IS NULL AS missing,
+         to_regclass('reports.regional_months') IS NULL AS absent \gset
+  \if :missing
+
+  SELECT 'First finish Practical Exercise: Retiring the Staging Area. It creates
+  reports.workbook.';
+
+  \elif :absent
+
+  SELECT 'Save your query as the view reports.regional_months in superstore,
+  then check again.';
+
+  \else
+
+  SELECT (SELECT relkind = 'v' FROM pg_class WHERE oid =
+  'reports.regional_months'::regclass) AS is_view,
+         ARRAY(SELECT attname::text FROM pg_attribute WHERE attrelid = 'reports.regional_months'::regclass
+               AND attnum > 0 AND NOT attisdropped ORDER BY attnum) = ARRAY['region', 'manager', 'month_start', 'sales', 'previous_sales', 'sales_change', 'profit', 'result', 'place']::text[] AS columns_ok \gset
+  \if :is_view
+
+  \if :columns_ok
+
+  WITH expected AS (
+
+  WITH monthly AS (
+      SELECT region, DATE_TRUNC('month', order_date)::date AS month_start,
+             ROUND(SUM(sales), 2) AS sales, ROUND(SUM(profit), 2) AS profit
+      FROM reports.workbook
+      GROUP BY region, DATE_TRUNC('month', order_date)::date
+  ), compared AS (
+      SELECT *, LAG(sales) OVER (PARTITION BY region ORDER BY month_start) AS previous_sales
+      FROM monthly
+  ), changes AS (
+      SELECT *, sales - previous_sales AS sales_change
+      FROM compared
+      WHERE month_start >= DATE '2026-01-01' AND month_start < DATE '2027-01-01'
+  )
+
+  SELECT c.region, r.manager, c.month_start, c.sales, c.previous_sales,
+  c.sales_change, c.profit,
+         CASE WHEN c.profit < 0 THEN 'Loss'
+              WHEN c.profit = 0 THEN 'Break-even'
+              ELSE 'Profit' END AS result,
+         ROW_NUMBER() OVER (PARTITION BY c.region ORDER BY c.sales_change DESC, c.month_start) AS place
+  FROM changes c JOIN regions r ON r.region = c.region
+
+  )
+
+  SELECT CASE
+    WHEN (SELECT count(*) FROM reports.workbook) <> 10194
+      THEN 'Check reports.workbook first. You need all 10,194 lines from the end of the previous section.'
+    WHEN EXISTS (
+      (SELECT * FROM expected EXCEPT ALL SELECT * FROM reports.regional_months)
+      UNION ALL
+      (SELECT * FROM reports.regional_months EXCEPT ALL SELECT * FROM expected)
+    ) THEN 'Check January against the previous December in the same region. Round monthly totals to cents. Rank just the 2026 changes in each region, largest first, then earliest month. Check the manager and profit label too.'
+    ELSE 'pass'
+  END;
+
+  \else
+
+  SELECT 'Check the column names and order. The view should return region,
+  manager, month_start, sales, previous_sales, sales_change, profit, result,
+  place.';
+
+  \endif
+
+  \else
+
+  SELECT 'Create reports.regional_months as a regular view so the results stay
+  up to date.';
+
+  \endif
+
+  \endif
+
+  ROLLBACK;
+
+  SQL
+
+  ) || { echo 'Check that you can query reports.workbook and
+  reports.regional_months as analyst. Check the data types of your result
+  columns too.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 48 comparisons match. Fred Suzuki needs to see November in the
+  South!'

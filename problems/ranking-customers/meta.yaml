@@ -1,0 +1,94 @@
+title: "Ranking Customers"
+kind: terminal
+difficulty: 3
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  BEGIN READ ONLY;
+
+  SET LOCAL statement_timeout = '10s';
+
+  SELECT to_regclass('reports.workbook') IS NULL AS missing,
+         to_regclass('reports.regional_top_three') IS NULL AS absent \gset
+  \if :missing
+
+  SELECT 'First finish Practical Exercise: Retiring the Staging Area. It creates
+  reports.workbook.';
+
+  \elif :absent
+
+  SELECT 'Save your query as the view reports.regional_top_three in superstore,
+  then check again.';
+
+  \else
+
+  SELECT (SELECT relkind = 'v' FROM pg_class WHERE oid =
+  'reports.regional_top_three'::regclass) AS is_view,
+         ARRAY(SELECT attname::text FROM pg_attribute WHERE attrelid = 'reports.regional_top_three'::regclass
+               AND attnum > 0 AND NOT attisdropped ORDER BY attnum) = ARRAY['region', 'place', 'customer_id', 'customer_name', 'total_sales']::text[] AS columns_ok \gset
+  \if :is_view
+
+  \if :columns_ok
+
+  WITH expected AS (
+
+  WITH customer_totals AS (
+      SELECT region, customer_id, customer_name, SUM(sales) AS total_sales
+      FROM reports.workbook
+      GROUP BY region, customer_id, customer_name
+  ), ranked AS (
+      SELECT *, ROW_NUMBER() OVER (PARTITION BY region ORDER BY total_sales DESC, customer_id) AS place
+      FROM customer_totals
+  )
+
+  SELECT region, place, customer_id, customer_name, ROUND(total_sales, 2) AS
+  total_sales
+
+  FROM ranked
+
+  WHERE place <= 3
+
+  )
+
+  SELECT CASE
+    WHEN (SELECT count(*) FROM reports.workbook) <> 10194
+      THEN 'Check reports.workbook first. You need all 10,194 lines from the end of the previous section.'
+    WHEN EXISTS (
+      (SELECT * FROM expected EXCEPT ALL SELECT * FROM reports.regional_top_three)
+      UNION ALL
+      (SELECT * FROM reports.regional_top_three EXCEPT ALL SELECT * FROM expected)
+    ) THEN 'Total sales by delivery region and customer ID. Number the customers within each region by the unrounded total descending, then ID ascending. Show sales to two places.'
+    ELSE 'pass'
+  END;
+
+  \else
+
+  SELECT 'Check the column names and order. The view should return region,
+  place, customer_id, customer_name, total_sales.';
+
+  \endif
+
+  \else
+
+  SELECT 'Create reports.regional_top_three as a regular view so the results
+  stay up to date.';
+
+  \endif
+
+  \endif
+
+  ROLLBACK;
+
+  SQL
+
+  ) || { echo 'Check that you can query reports.workbook and
+  reports.regional_top_three as analyst. Check the data types of your result
+  columns too.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All four regions have their own top three customers.'

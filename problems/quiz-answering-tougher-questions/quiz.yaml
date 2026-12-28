@@ -1,0 +1,164 @@
+- ask: |-
+    How many rows does this query return?
+
+    ```sql
+    SELECT region, month_start
+    FROM monthly
+    WHERE sales > (SELECT AVG(sales) FROM monthly);
+    ```
+  one_of:
+    - "1"
+    - "2"
+    - "3"
+    - "4"
+  answer: "2"
+  explanation: "The six amounts add up to $900. Dividing by six gives $150. Only $200 and $180 beat that figure. Both $150 rows are equal to the average."
+
+- ask: |-
+    What happens when we run this query?
+
+    ```sql
+    SELECT region
+    FROM monthly
+    WHERE sales > (
+        SELECT sales FROM monthly WHERE region = 'East'
+    );
+    ```
+  one_of:
+    - "We get the rows with sales above $100."
+    - "We get the rows with sales above $150."
+    - "PostgreSQL reports an error."
+    - "PostgreSQL adds the three amounts together."
+  answer: "PostgreSQL reports an error."
+  explanation: "The subquery returns three rows. A scalar subquery on the right of `>` can return at most one. If we meant the average for East, we could ask for `AVG(sales)` inside the parentheses."
+
+- ask: |-
+    Which statements about `totals` are true?
+
+    ```sql
+    WITH totals AS (
+        SELECT region, SUM(sales) AS amount
+        FROM monthly
+        GROUP BY region
+    )
+    SELECT * FROM totals;
+    ```
+  any_of:
+    - "The result contains two rows."
+    - "It creates a permanent table called `totals`."
+    - "The amount for West is $500."
+    - "We can query this CTE again in a separate statement."
+  answer: ["The result contains two rows.","The amount for West is $500."]
+  explanation: "The CTE groups the rows by region. East has $400 and West has $500. The name `totals` belongs to this statement and disappears when it finishes."
+
+- ask: |-
+    What will we see for East in January 2026?
+
+    ```sql
+    SELECT region, month_start, sales,
+           SUM(sales) OVER (PARTITION BY region) AS total
+    FROM monthly;
+    ```
+  one_of:
+    - "`sales = 150` and `total = 900`"
+    - "A single row for East with `sales = 400`"
+    - "`sales = 150` and `total = 150`"
+    - "`sales = 150` and `total = 400`"
+  answer: "`sales = 150` and `total = 400`"
+  explanation: "The window includes all three East rows. Their sales total $400. Each row keeps its own monthly amount, so January still shows $150."
+
+- ask: |-
+    Which month gets position 1 in East?
+
+    ```sql
+    SELECT region, month_start,
+           ROW_NUMBER() OVER (
+               PARTITION BY region
+               ORDER BY sales DESC, month_start
+           ) AS position
+    FROM monthly;
+    ```
+  one_of:
+    - "December 2025"
+    - "January 2026"
+    - "February 2026"
+    - "January and February both get position 1."
+  answer: "January 2026"
+  explanation: "January and February tie at $150. The second sort column puts the earlier date first. `ROW_NUMBER()` gives each row a different number within its region."
+
+- ask: |-
+    We replace the numbering expression with the one below. Which statements are true?
+
+    ```sql
+    SELECT region, month_start,
+           RANK() OVER (
+               PARTITION BY region ORDER BY sales DESC
+           ) AS place
+    FROM monthly;
+    ```
+  any_of:
+    - "January and February share first place in East."
+    - "December comes second in East."
+    - "December comes first in West."
+    - "Exactly two rows have `place = 1` across the whole table."
+  answer: ["January and February share first place in East.","December comes first in West."]
+  explanation: "East has two first places, so December comes third. West's highest sales were in December. Across both regions we have three rows in first place."
+
+- ask: |-
+    What does `previous_sales` contain for West in January 2026?
+
+    ```sql
+    SELECT region, month_start,
+           LAG(sales) OVER (
+               PARTITION BY region ORDER BY month_start
+           ) AS previous_sales
+    FROM monthly
+    WHERE month_start >= DATE '2026-01-01';
+    ```
+  one_of:
+    - "`200`"
+    - "`120`"
+    - "`0`"
+    - "`NULL`"
+  answer: "`NULL`"
+  explanation: "The filter removes December before the window function runs. January is now the first row in each region. To include December in the calculation, put `LAG` in a CTE and filter in the outer query."
+
+- ask: |-
+    We want the change from the previous month for each region, including January. Which choices help us do that?
+  any_of:
+    - "Use `PARTITION BY region` inside `OVER`."
+    - "Use `ORDER BY sales DESC` inside `OVER`."
+    - "Keep December until we've calculated `LAG` in date order."
+    - "Subtract the previous month's sales from the current month's sales."
+  answer: ["Use `PARTITION BY region` inside `OVER`.","Keep December until we've calculated `LAG` in date order.","Subtract the previous month's sales from the current month's sales."]
+  explanation: "Each region needs its own timeline. Sorting by date gives January access to December. Subtracting the previous amount gives a positive change when sales rise."
+
+- ask: |-
+    Which label does East get in February 2026?
+
+    ```sql
+    SELECT region, month_start,
+           CASE
+               WHEN profit >= 0 THEN 'Profit'
+               WHEN profit = 0 THEN 'Break-even'
+               ELSE 'Loss'
+           END AS result
+    FROM monthly;
+    ```
+  one_of:
+    - "`Profit`"
+    - "`Break-even`"
+    - "`Loss`"
+    - "`NULL`"
+  answer: "`Profit`"
+  explanation: "February's profit was zero. The first condition is already true, so the second one never gets a chance. Changing `>=` to `>` would give us the intended label."
+
+- ask: |-
+    The directors want the biggest monthly increase in sales in 2026 that coincided with a loss. Which row should we send them?
+  one_of:
+    - "West in February, up $60"
+    - "East in February, unchanged"
+    - "East in January, up $50"
+    - "West in January, down $80"
+  answer: "East in January, up $50"
+  explanation: "West's sales rose by $60 in February, but West made a profit. East's sales went from $100 to $150 in January and its profit was −$5. That's the only increase that came with a loss."

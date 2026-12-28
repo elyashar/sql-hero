@@ -1,0 +1,55 @@
+title: "Summarising Joined Tables"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.profit_by_sub_category') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.profit_by_sub_category first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.profit_by_sub_category'::regclass AND attnum > 0 AND NOT attisdropped
+  AND attname IN ('category', 'sub_category', 'lines', 'total_sales',
+  'total_profit')) < 5 AS columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs five columns: category, sub_category, lines,
+  total_sales and total_profit. Name them using AS, then drop the table and save
+  it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.profit_by_sub_category) <> 17
+          THEN 'Your report should contain 17 rows, one for each sub-category. Group your rows by category and sub-category, drop the table and save it again.'
+      WHEN EXISTS ((SELECT category, sub_category, lines, total_sales, total_profit FROM reports.profit_by_sub_category) EXCEPT (SELECT p.category, p.sub_category, count(*), round(sum(i.sales), 2), round(sum(i.profit), 2) FROM public.order_items i JOIN public.products p ON p.product_id = i.product_id GROUP BY p.category, p.sub_category))
+          THEN 'Check your totals. Count the order lines of each sub-category and round the total sales and the total profit to two decimal places.'
+      WHEN EXISTS ((SELECT p.category, p.sub_category, count(*), round(sum(i.sales), 2), round(sum(i.profit), 2) FROM public.order_items i JOIN public.products p ON p.product_id = i.product_id GROUP BY p.category, p.sub_category) EXCEPT (SELECT category, sub_category, lines, total_sales, total_profit FROM reports.profit_by_sub_category))
+          THEN 'Check your totals. Count the order lines of each sub-category and round the total sales and the total profit to two decimal places.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.profit_by_sub_category. If you need
+  to start again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 17 sub-categories are in reports.profit_by_sub_category. Tables are
+  the ones losing the most.'
+startingPoint: returns-loaded

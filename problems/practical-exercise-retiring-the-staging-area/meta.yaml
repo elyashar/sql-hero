@@ -1,0 +1,81 @@
+title: "Practical Exercise: Retiring the Staging Area"
+kind: terminal
+difficulty: 3
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.workbook') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Create the view reports.workbook first. It should read from your own
+  tables, not from staging.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT relkind FROM pg_class WHERE oid = 'reports.workbook'::regclass) <> 'v'
+          THEN 'reports.workbook is a table, not a view. Remove it using DROP TABLE and create it again using CREATE VIEW.'
+      WHEN EXISTS (SELECT FROM pg_rewrite w JOIN pg_depend d ON d.objid = w.oid JOIN pg_class c ON c.oid = d.refobjid JOIN pg_namespace n ON n.oid = c.relnamespace
+                   WHERE w.ev_class = 'reports.workbook'::regclass AND n.nspname = 'staging')
+          THEN 'reports.workbook reads from staging. Drop the view and build it again using your own tables only: order_items, orders, customers, states and products.'
+      WHEN (SELECT array_agg(attname::text ORDER BY attnum) FROM pg_attribute WHERE attrelid = 'reports.workbook'::regclass AND attnum > 0)
+          IS DISTINCT FROM ARRAY['row_id', 'order_id', 'order_date', 'ship_date', 'ship_mode', 'customer_id', 'customer_name', 'segment', 'country', 'city', 'state_province', 'postal_code', 'region', 'product_code', 'category', 'sub_category', 'product_name', 'sales', 'quantity', 'discount', 'profit']
+          THEN 'reports.workbook needs the 21 columns of the worksheet, with the same names and in the same order. Compare \d reports.workbook with the list in Step 4, then drop the view and create it again.'
+      ELSE 'columns ok'
+  END AS verdict \gset
+
+  SELECT :'verdict' <> 'columns ok' AS failed \gset
+
+  \if :failed
+
+  SELECT :'verdict';
+
+  \else
+
+  CREATE TEMP VIEW expected AS
+
+  SELECT i.row_id, o.order_id, o.order_date, o.ship_date, o.ship_mode,
+  c.customer_id, c.name AS customer_name, c.segment,
+         s.country, o.city, o.state_province, o.postal_code, s.region, p.product_code, p.category, p.sub_category, p.name AS product_name,
+         i.sales, i.quantity, i.discount, i.profit
+  FROM public.order_items i
+
+  JOIN public.orders o ON o.order_id = i.order_id
+
+  JOIN public.customers c ON c.customer_id = o.customer_id
+
+  JOIN public.states s ON s.state_province = o.state_province
+
+  JOIN public.products p ON p.product_id = i.product_id;
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.workbook) <> 10194
+          THEN 'reports.workbook should return 10,194 rows, one for each order line. Start from order_items and join the other four tables to it.'
+      WHEN EXISTS (SELECT * FROM reports.workbook EXCEPT SELECT * FROM expected)
+          OR EXISTS (SELECT * FROM expected EXCEPT SELECT * FROM reports.workbook)
+          THEN 'Some columns of reports.workbook contain the wrong values. Check where each column comes from using the table in Step 3, then drop the view and create it again.'
+      WHEN (SELECT md5(string_agg(t::text, '|' ORDER BY row_id)) FROM expected t) <> 'a4e30d2ced19a5dc8578e2d9e6f671ff'
+          THEN 'Your tables no longer contain the same data as the workbook. Restore the starting point of this lesson and try again.'
+      WHEN to_regnamespace('staging') IS NOT NULL
+          THEN 'Your view rebuilds the worksheet from your own tables. Once your comparisons return no rows, remove the staging schema and everything inside it.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns of reports.workbook. Each of them should come
+  straight from one of your tables, without any changes.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'reports.workbook rebuilds all 10,194 lines of the worksheet from your
+  own tables, and the staging area is gone.'

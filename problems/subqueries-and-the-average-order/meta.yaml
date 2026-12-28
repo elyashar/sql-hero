@@ -1,0 +1,86 @@
+title: "Subqueries and the Average Order"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  BEGIN READ ONLY;
+
+  SET LOCAL statement_timeout = '10s';
+
+  SELECT to_regclass('reports.workbook') IS NULL AS missing,
+         to_regclass('reports.large_orders') IS NULL AS absent \gset
+  \if :missing
+
+  SELECT 'First finish Practical Exercise: Retiring the Staging Area. It creates
+  reports.workbook.';
+
+  \elif :absent
+
+  SELECT 'Save your query as the view reports.large_orders in superstore, then
+  check again.';
+
+  \else
+
+  SELECT (SELECT relkind = 'v' FROM pg_class WHERE oid =
+  'reports.large_orders'::regclass) AS is_view,
+         ARRAY(SELECT attname::text FROM pg_attribute WHERE attrelid = 'reports.large_orders'::regclass
+               AND attnum > 0 AND NOT attisdropped ORDER BY attnum) = ARRAY['order_id', 'order_total']::text[] AS columns_ok \gset
+  \if :is_view
+
+  \if :columns_ok
+
+  WITH expected AS (
+
+  WITH totals AS (
+      SELECT order_id, SUM(sales) AS order_total
+      FROM reports.workbook GROUP BY order_id
+  )
+
+  SELECT order_id, order_total FROM totals WHERE order_total > (SELECT
+  AVG(order_total) FROM totals)
+
+  )
+
+  SELECT CASE
+    WHEN (SELECT count(*) FROM reports.workbook) <> 10194
+      THEN 'Check reports.workbook first. You need all 10,194 lines from the end of the previous section.'
+    WHEN EXISTS (
+      (SELECT * FROM expected EXCEPT ALL SELECT * FROM reports.large_orders)
+      UNION ALL
+      (SELECT * FROM reports.large_orders EXCEPT ALL SELECT * FROM expected)
+    ) THEN 'Add up all the lines of each order before taking the average. Keep only the orders strictly above the unrounded average.'
+    ELSE 'pass'
+  END;
+
+  \else
+
+  SELECT 'Check the column names and order. The view should return order_id,
+  order_total.';
+
+  \endif
+
+  \else
+
+  SELECT 'Create reports.large_orders as a regular view so the results stay up
+  to date.';
+
+  \endif
+
+  \endif
+
+  ROLLBACK;
+
+  SQL
+
+  ) || { echo 'Check that you can query reports.workbook and
+  reports.large_orders as analyst. Check the data types of your result columns
+  too.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 1,412 orders are above the average order value.'

@@ -1,0 +1,94 @@
+title: "Window Functions"
+kind: terminal
+difficulty: 3
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  BEGIN READ ONLY;
+
+  SET LOCAL statement_timeout = '10s';
+
+  SELECT to_regclass('reports.workbook') IS NULL AS missing,
+         to_regclass('reports.above_average_products') IS NULL AS absent \gset
+  \if :missing
+
+  SELECT 'First finish Practical Exercise: Retiring the Staging Area. It creates
+  reports.workbook.';
+
+  \elif :absent
+
+  SELECT 'Save your query as the view reports.above_average_products in
+  superstore, then check again.';
+
+  \else
+
+  SELECT (SELECT relkind = 'v' FROM pg_class WHERE oid =
+  'reports.above_average_products'::regclass) AS is_view,
+         ARRAY(SELECT attname::text FROM pg_attribute WHERE attrelid = 'reports.above_average_products'::regclass
+               AND attnum > 0 AND NOT attisdropped ORDER BY attnum) = ARRAY['category', 'product_code', 'product_name', 'units', 'average_units']::text[] AS columns_ok \gset
+  \if :is_view
+
+  \if :columns_ok
+
+  WITH expected AS (
+
+  WITH product_totals AS (
+      SELECT category, product_code, product_name, SUM(quantity) AS units
+      FROM reports.workbook
+      GROUP BY category, product_code, product_name
+  ), compared AS (
+      SELECT *, AVG(units) OVER (PARTITION BY category) AS average_units
+      FROM product_totals
+  )
+
+  SELECT category, product_code, product_name, units, ROUND(average_units, 2) AS
+  average_units
+
+  FROM compared
+
+  WHERE units > average_units
+
+  )
+
+  SELECT CASE
+    WHEN (SELECT count(*) FROM reports.workbook) <> 10194
+      THEN 'Check reports.workbook first. You need all 10,194 lines from the end of the previous section.'
+    WHEN EXISTS (
+      (SELECT * FROM expected EXCEPT ALL SELECT * FROM reports.above_average_products)
+      UNION ALL
+      (SELECT * FROM reports.above_average_products EXCEPT ALL SELECT * FROM expected)
+    ) THEN 'Keep the code and name together. Calculate the average over the entire category, compare before rounding and display the average to two places.'
+    ELSE 'pass'
+  END;
+
+  \else
+
+  SELECT 'Check the column names and order. The view should return category,
+  product_code, product_name, units, average_units.';
+
+  \endif
+
+  \else
+
+  SELECT 'Create reports.above_average_products as a regular view so the results
+  stay up to date.';
+
+  \endif
+
+  \endif
+
+  ROLLBACK;
+
+  SQL
+
+  ) || { echo 'Check that you can query reports.workbook and
+  reports.above_average_products as analyst. Check the data types of your result
+  columns too.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 840 products beat their own category average.'

@@ -1,0 +1,55 @@
+title: "Joining Several Tables"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.worst_lines') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.worst_lines first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.worst_lines'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('order_date', 'customer', 'product', 'quantity', 'profit')) < 5 AS
+  columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs five columns: order_date, customer, product,
+  quantity and profit. Name them using AS, then drop the table and save it
+  again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.worst_lines) <> 22
+          THEN 'Your report should contain 22 order lines. Keep the lines whose profit is below -1000, then drop the table and save it again.'
+      WHEN EXISTS ((SELECT order_date, customer, product, quantity, profit FROM reports.worst_lines) EXCEPT (SELECT o.order_date, c.name, p.name, i.quantity, round(i.profit, 2) FROM public.order_items i JOIN public.orders o ON o.order_id = i.order_id JOIN public.customers c ON c.customer_id = o.customer_id JOIN public.products p ON p.product_id = i.product_id WHERE i.profit < -1000))
+          THEN 'Check your columns. customer and product should contain names, and the profit should be rounded to two decimal places.'
+      WHEN EXISTS ((SELECT o.order_date, c.name, p.name, i.quantity, round(i.profit, 2) FROM public.order_items i JOIN public.orders o ON o.order_id = i.order_id JOIN public.customers c ON c.customer_id = o.customer_id JOIN public.products p ON p.product_id = i.product_id WHERE i.profit < -1000) EXCEPT (SELECT order_date, customer, product, quantity, profit FROM reports.worst_lines))
+          THEN 'Check your columns. customer and product should contain names, and the profit should be rounded to two decimal places.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.worst_lines. customer and product
+  should contain names, not IDs. Drop the table and save it again.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 22 lines are in reports.worst_lines, with the customer and the
+  product behind each of them.'
+startingPoint: returns-loaded

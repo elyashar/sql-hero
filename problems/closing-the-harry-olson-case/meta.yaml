@@ -1,0 +1,45 @@
+title: "Closing the Harry Olson Case"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM public.orders WHERE order_id IN ('CA-2025-121465', 'CA-2026-130494')) <> 2
+          THEN 'Add both orders under review to the orders table, then COMMIT your transaction.'
+      WHEN EXISTS (SELECT FROM public.orders WHERE order_id IN ('CA-2025-121465', 'CA-2026-130494') AND customer_id <> 'HO-15231')
+          THEN 'Both orders were placed by customer HO-15231. Check the customer ID of the two orders you added.'
+      WHEN (SELECT count(*) FROM public.orders) <> 5111 OR EXISTS (
+          SELECT order_id, order_date, ship_date FROM staging.orders
+          EXCEPT SELECT order_id, order_date, ship_date FROM public.orders)
+          THEN 'The orders table should contain 5,111 orders, with the dates from the worksheet. Check the two orders you added.'
+      WHEN (SELECT count(*) FROM public.order_items WHERE order_id IN ('CA-2025-121465', 'CA-2026-130494')) = 0
+          THEN 'The two orders are in. Now add their eight lines to order_items, then COMMIT your transaction.'
+      WHEN (SELECT count(*) FROM public.order_items) <> 10194 OR EXISTS (
+          SELECT s.row_id, s.order_id, s.product_code, s.product_name, s.quantity, s.sales, s.discount, s.profit FROM staging.orders s
+          EXCEPT SELECT i.row_id, i.order_id, p.product_code, p.name, i.quantity, i.sales, i.discount, i.profit
+                 FROM public.order_items i JOIN public.products p ON p.product_id = i.product_id)
+          THEN 'order_items should contain the 10,194 lines of the worksheet. Check the eight lines you added, and match each product using its code and its name.'
+      WHEN EXISTS (SELECT FROM public.customers WHERE customer_id IN ('HO-15232', 'HO-15233', 'HO-15234'))
+          THEN 'Delete the three customers who never placed an order: HO-15232, HO-15233 and HO-15234.'
+      WHEN (SELECT count(*) FROM public.customers) <> 801
+          OR EXISTS (SELECT customer_id FROM public.orders EXCEPT SELECT customer_id FROM public.customers)
+          THEN 'You should have 801 customers left. Only the three customers without orders should be deleted.'
+      ELSE 'pass'
+  END;
+
+  SQL
+
+  ) || { echo 'Check that staging.orders and your five tables are still there.
+  If you need to start again, restore the starting point of this lesson.'; exit
+  1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'Case closed. Both orders belong to HO-15231, all 10,194 lines are in and
+  801 real customers remain.'
+startingPoint: returns-loaded

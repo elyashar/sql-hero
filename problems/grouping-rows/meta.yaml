@@ -1,0 +1,52 @@
+title: "Grouping Rows"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.profit_by_discount') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.profit_by_discount first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.profit_by_discount'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('discount', 'lines', 'total_sales', 'total_profit')) < 4 AS
+  columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs four columns: discount, lines, total_sales and
+  total_profit. Name them using AS, then drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.profit_by_discount) <> 12
+          THEN 'Your report should contain 12 rows, one for each discount. Group your order items by discount, drop the table and save it again.'
+      WHEN EXISTS ((SELECT discount, lines, total_sales, total_profit FROM reports.profit_by_discount) EXCEPT (SELECT discount, count(*), round(sum(sales), 2), round(sum(profit), 2) FROM public.order_items GROUP BY discount))
+          THEN 'Check your totals. Count the lines sold with each discount and round the total sales and the total profit to two decimal places.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.profit_by_discount. If you need to
+  start again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 12 discounts are in reports.profit_by_discount, each with its lines,
+  sales and profit.'
+startingPoint: returns-loaded

@@ -1,0 +1,95 @@
+title: "Adding a Column"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT NOT EXISTS (SELECT FROM pg_attribute WHERE attrelid =
+  'public.orders'::regclass AND attname = 'ship_mode' AND NOT attisdropped) AS
+  missing \gset
+
+  \if :missing
+
+  SELECT 'Add a column called ship_mode to the orders table first.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT atttypid FROM pg_attribute WHERE attrelid = 'public.orders'::regclass AND attname = 'ship_mode') <> 'text'::regtype
+          THEN 'The ship_mode column should be TEXT. Check it with \d orders.'
+      WHEN (SELECT count(*) FROM public.orders) <> 5111
+          THEN 'You should still have 5,111 orders. Restore the starting point of this lesson and try again.'
+      WHEN EXISTS (SELECT FROM public.orders WHERE ship_mode IS NULL)
+          THEN 'Some orders still have an empty ship_mode. Fill the column using UPDATE ... FROM staging.orders.'
+      WHEN EXISTS (SELECT order_id, ship_mode FROM staging.orders EXCEPT SELECT order_id, ship_mode::text FROM public.orders)
+          THEN 'Some orders have a different shipping mode from the worksheet. Fill the column again using UPDATE ... FROM staging.orders.'
+      WHEN NOT (SELECT attnotnull FROM pg_attribute WHERE attrelid = 'public.orders'::regclass AND attname = 'ship_mode')
+          THEN 'Every order has its shipping mode. Now add a NOT NULL constraint to ship_mode.'
+      WHEN NOT EXISTS (
+          SELECT FROM pg_constraint k JOIN pg_attribute a ON a.attrelid = k.conrelid AND a.attname = 'ship_mode'
+          WHERE k.conrelid = 'public.orders'::regclass AND k.contype = 'c' AND k.convalidated AND a.attnum = ANY (k.conkey))
+          THEN 'Add a CHECK constraint to ship_mode that only accepts the four shipping modes.'
+      ELSE 'structure ok'
+  END AS verdict \gset
+
+  SELECT :'verdict' <> 'structure ok' AS failed \gset
+
+  \if :failed
+
+  SELECT :'verdict';
+
+  \else
+
+  -- Try the rules on an empty temporary copy. The orders themselves are left
+  alone.
+
+  BEGIN;
+
+  CREATE TEMP TABLE trial (LIKE public.orders INCLUDING CONSTRAINTS);
+
+  CREATE TEMP TABLE verdict (said text);
+
+  DO $grader$
+
+  DECLARE
+    sample text;
+  BEGIN
+    FOREACH sample IN ARRAY ARRAY['Standard Class', 'Second Class', 'First Class', 'Same Day'] LOOP
+      BEGIN
+        INSERT INTO trial (order_id, customer_id, order_date, ship_mode) VALUES ('T-' || sample, 'PO-19195', '2026-01-01', sample);
+      EXCEPTION WHEN check_violation THEN
+        INSERT INTO verdict VALUES ('Your CHECK constraint should accept ' || sample || '. Drop it using ALTER TABLE orders DROP CONSTRAINT and add it again.');
+      END;
+    END LOOP;
+    FOREACH sample IN ARRAY ARRAY['Teleport', 'standard class', 'Third Class', '', 'Standard', 'Same Day '] LOOP
+      BEGIN
+        INSERT INTO trial (order_id, customer_id, order_date, ship_mode) VALUES ('F-' || sample, 'PO-19195', '2026-01-01', sample);
+        INSERT INTO verdict VALUES ('Your CHECK constraint accepted ' || quote_literal(sample) || ' as a shipping mode. Drop it using ALTER TABLE orders DROP CONSTRAINT and add it again.');
+      EXCEPTION WHEN check_violation THEN
+        NULL;
+      END;
+    END LOOP;
+  END $grader$;
+
+  SELECT coalesce((SELECT said FROM verdict LIMIT 1), 'pass');
+
+  ROLLBACK;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check that staging.orders and your orders table are still there.
+  If you need to start again, restore the starting point of this lesson.'; exit
+  1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'Every order has its shipping mode, and the column only accepts the four
+  modes Superstore uses.'

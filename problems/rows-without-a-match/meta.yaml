@@ -1,0 +1,54 @@
+title: "Rows Without a Match"
+kind: terminal
+difficulty: 2
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.inactive_customers_2026') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.inactive_customers_2026 first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.inactive_customers_2026'::regclass AND attnum > 0 AND NOT
+  attisdropped AND attname IN ('customer_id', 'name', 'segment')) < 3 AS
+  columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'Your report needs three columns: customer_id, name and segment. Drop
+  the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.inactive_customers_2026) <> 104
+          THEN 'Your report should contain 104 customers. Use a LEFT JOIN, write the dates of 2026 in ON and keep the customers whose order_id IS NULL.'
+      WHEN EXISTS ((SELECT customer_id, name, segment FROM reports.inactive_customers_2026) EXCEPT (SELECT c.customer_id, c.name, c.segment FROM public.customers c WHERE NOT EXISTS (SELECT 1 FROM public.orders o WHERE o.customer_id = c.customer_id AND o.order_date BETWEEN '2026-01-01' AND '2026-12-31')))
+          THEN 'Those aren''t the right customers. Your report should list the customers without any order in 2026, with their customer ID, name and segment.'
+      WHEN EXISTS ((SELECT c.customer_id, c.name, c.segment FROM public.customers c WHERE NOT EXISTS (SELECT 1 FROM public.orders o WHERE o.customer_id = c.customer_id AND o.order_date BETWEEN '2026-01-01' AND '2026-12-31')) EXCEPT (SELECT customer_id, name, segment FROM reports.inactive_customers_2026))
+          THEN 'Those aren''t the right customers. Your report should list the customers without any order in 2026, with their customer ID, name and segment.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.inactive_customers_2026. If you need
+  to start again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'All 104 customers are in reports.inactive_customers_2026. Sales can send
+  out its vouchers.'
+startingPoint: returns-loaded

@@ -1,0 +1,97 @@
+title: "Practical Exercise: The Board Meeting"
+kind: terminal
+difficulty: 3
+check: >-
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.loyal_customers_2026') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.loyal_customers_2026 first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.loyal_customers_2026'::regclass AND attnum > 0 AND NOT attisdropped
+  AND attname IN ('customer_id', 'orders', 'first_order', 'last_order')) < 4 AS
+  columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'reports.loyal_customers_2026 needs four columns: customer_id, orders,
+  first_order and last_order. Drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.loyal_customers_2026) <> 15
+          THEN 'reports.loyal_customers_2026 should contain 15 customers. Only count the orders placed in 2026 and keep the customers with six or more.'
+      WHEN EXISTS ((SELECT customer_id, orders, first_order, last_order FROM reports.loyal_customers_2026) EXCEPT (SELECT customer_id, count(*), min(order_date), max(order_date) FROM public.orders WHERE order_date BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY customer_id HAVING count(*) >= 6))
+          THEN 'Check reports.loyal_customers_2026. The first and the last order should be the earliest and the latest order date of each customer in 2026.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.loyal_customers_2026. If you need to
+  start again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  result=$(psql -X -w -U analyst -d superstore -qAt -v ON_ERROR_STOP=1
+  2>/dev/null <<'SQL'
+
+  SELECT to_regclass('reports.problem_products') IS NULL AS missing \gset
+
+  \if :missing
+
+  SELECT 'Save your report as reports.problem_products first.';
+
+  \else
+
+  SELECT (SELECT count(*) FROM pg_attribute WHERE attrelid =
+  'reports.problem_products'::regclass AND attnum > 0 AND NOT attisdropped AND
+  attname IN ('product_id', 'lines', 'units', 'total_profit')) < 4 AS
+  columns_missing \gset
+
+  \if :columns_missing
+
+  SELECT 'reports.problem_products needs four columns: product_id, lines, units
+  and total_profit. Drop the table and save it again.';
+
+  \else
+
+  SELECT CASE
+      WHEN (SELECT count(*) FROM reports.problem_products) <> 12
+          THEN 'reports.problem_products should contain 12 products. Group your order items by product_id and keep the groups whose total profit is below -1000.'
+      WHEN EXISTS ((SELECT product_id, lines, units, total_profit FROM reports.problem_products) EXCEPT (SELECT product_id, count(*), sum(quantity), round(sum(profit), 2) FROM public.order_items GROUP BY product_id HAVING sum(profit) < -1000))
+          THEN 'Check reports.problem_products. Count the lines, add up the quantity for the units and round the total profit to two decimal places.'
+      ELSE 'pass'
+  END;
+
+  \endif
+
+  \endif
+
+  SQL
+
+  ) || { echo 'Check the columns in reports.problem_products. If you need to
+  start again, drop the table and save your report once more.'; exit 1; }
+
+  if [ "$result" != pass ]; then
+    echo "$result"
+    exit 1
+  fi
+
+  echo 'Both reports are ready for the board meeting. 15 loyal customers and 12
+  problem products.'
+startingPoint: returns-loaded
