@@ -22,7 +22,7 @@ The course runs on PostgreSQL 17 in an isolated virtual machine. You don’t nee
 
 ## Your progress
 
-28 of 47 solved.
+28 of 78 solved.
 
 ### Getting Started with SQL
 
@@ -100,3 +100,54 @@ The course runs on PostgreSQL 17 in an isolated virtual machine. You don’t nee
 | Calculating with Columns | — | 0 |
 | Practical Exercise: The Year-End Review | — | 0 |
 | Quiz: Asking Questions | — | 0 |
+
+### Summarising Data
+
+| Exercise | Result | Attempts |
+| --- | --- | --- |
+| Counting Rows | — | 0 |
+| Totals and Averages | — | 0 |
+| Grouping Rows | — | 0 |
+| Filtering Groups | — | 0 |
+| Grouping by Dates | — | 0 |
+| Practical Exercise: The Board Meeting | — | 0 |
+| Quiz: Summarising Data | — | 0 |
+
+### Joining Tables
+
+| Exercise | Result | Attempts |
+| --- | --- | --- |
+| Joining Two Tables | — | 0 |
+| Joining Several Tables | — | 0 |
+| Summarising Joined Tables | — | 0 |
+| Rows Without a Match | — | 0 |
+| Measuring Returns | — | 0 |
+| Practical Exercise: The Action Plan | — | 0 |
+| Quiz: Joining Tables | — | 0 |
+
+### Evolving the Database
+
+| Exercise | Result | Attempts |
+| --- | --- | --- |
+| Closing the Harry Olson Case | — | 0 |
+| Adding a Column | — | 0 |
+| Regions and Managers | — | 0 |
+| Shipping Addresses | — | 0 |
+| Views | — | 0 |
+| Indexes | — | 0 |
+| Practical Exercise: Retiring the Staging Area | — | 0 |
+| Quiz: Evolving the Database | — | 0 |
+
+### Answering Tougher Questions
+
+| Exercise | Result | Attempts |
+| --- | --- | --- |
+| Subqueries and the Average Order | — | 0 |
+| Common Table Expressions | — | 0 |
+| Window Functions | — | 0 |
+| Ranking Customers | — | 0 |
+| Comparing Months with LAG | — | 0 |
+| Making Decisions with CASE | — | 0 |
+| Final Project: One Last Email | — | 0 |
+| Quiz: Answering Tougher Questions | — | 0 |
+| You're a SQL Hero! | — | 0 |
