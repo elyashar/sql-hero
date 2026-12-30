@@ -1,0 +1,263 @@
+- ask: |-
+    What does each of these statements store?
+
+    ```sql
+    CREATE TABLE reports.regions_photo AS
+    SELECT ...;
+
+    CREATE VIEW reports.orders_by_region AS
+    SELECT ...;
+    ```
+  one_of:
+    - "`CREATE TABLE AS` stores the rows the query returned. `CREATE VIEW` stores the query itself."
+    - "`CREATE TABLE AS` stores the query itself. `CREATE VIEW` stores the rows the query returned."
+    - "Both store the rows the query returned."
+    - "Both store the query itself."
+  answer: "`CREATE TABLE AS` stores the rows the query returned. `CREATE VIEW` stores the query itself."
+
+- ask: |-
+    When does PostgreSQL run the query we saved in a view?
+  one_of:
+    - "Once, when we create the view."
+    - "Every time we select from the view, using the data as it is right now."
+    - "Once a day, at midnight."
+    - "Only when we ask it to refresh the view."
+  answer: "Every time we select from the view, using the data as it is right now."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer | state
+    ----------+----------+-------
+     O1       | Ana      | Texas
+     O2       | Ben      | Texas
+     O3       | Cleo     | Ohio
+    ```
+
+    We run these three statements. What do the table and the view contain afterwards?
+
+    ```sql
+    CREATE TABLE report_table AS
+    SELECT COUNT(*) AS orders FROM orders;
+
+    CREATE VIEW report_view AS
+    SELECT COUNT(*) AS orders FROM orders;
+
+    INSERT INTO orders (order_id, customer, state)
+    VALUES ('O4', 'Dan', 'Ohio');
+    ```
+  one_of:
+    - "Both say 3."
+    - "Both say 4."
+    - "`report_table` says 3 and `report_view` says 4."
+    - "`report_table` says 4 and `report_view` says 3."
+  answer: "`report_table` says 3 and `report_view` says 4."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer | state
+    ----------+----------+-------
+     O1       | Ana      | Texas
+     O2       | Ben      | Texas
+     O3       | Cleo     | Ohio
+    ```
+
+    A view called `report_view` counts our orders, and it says 3. We run these statements. What does the view say afterwards?
+
+    ```sql
+    BEGIN;
+
+    INSERT INTO orders (order_id, customer, state)
+    VALUES ('O4', 'Dan', 'Ohio');
+
+    ROLLBACK;
+    ```
+  one_of:
+    - "`3`. The practice order is gone, and the view follows the data."
+    - "`4`. A view remembers every row it has counted."
+    - "`0`. `ROLLBACK` empties the view."
+    - "Nothing. `ROLLBACK` removes the view."
+  answer: "`3`. The practice order is gone, and the view follows the data."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer | state
+    ----------+----------+-------
+     O1       | Ana      | Texas
+     O2       | Ben      | Texas
+     O3       | Cleo     | Ohio
+    ```
+
+    How does PostgreSQL answer each of these statements?
+
+    ```sql
+    CREATE TABLE report_table AS
+    SELECT state, COUNT(*) AS orders FROM orders GROUP BY state;
+
+    CREATE VIEW report_view AS
+    SELECT state, COUNT(*) AS orders FROM orders GROUP BY state;
+    ```
+  one_of:
+    - "`SELECT 2` and `SELECT 2`."
+    - "`CREATE TABLE` and `SELECT 2`."
+    - "`SELECT 3` and `CREATE VIEW`."
+    - "`SELECT 2` and `CREATE VIEW`. The view hasn't copied anything, so there's nothing to count."
+  answer: "`SELECT 2` and `CREATE VIEW`. The view hasn't copied anything, so there's nothing to count."
+
+- ask: |-
+    How do we read the contents of a view?
+  one_of:
+    - "With `EXPLAIN`."
+    - "With `SELECT`, exactly as if it were a table."
+    - "With a special statement called `SHOW VIEW`."
+    - "We can't. A view can only be created and dropped."
+  answer: "With `SELECT`, exactly as if it were a table."
+
+- ask: |-
+    The `reports` schema already exists. What happens when we run this statement?
+
+    ```sql
+    CREATE SCHEMA IF NOT EXISTS reports;
+    ```
+  one_of:
+    - "It fails with an error, because the schema already exists."
+    - "The schema is removed and created again, empty."
+    - "Nothing breaks. PostgreSQL skips it, and we don't get an error."
+    - "A second schema with the same name is created."
+  answer: "Nothing breaks. PostgreSQL skips it, and we don't get an error."
+
+- ask: |-
+    `EXCEPT` sits between two queries. What does it return?
+  one_of:
+    - "The rows that appear in the results of both queries."
+    - "The rows of both queries, one after the other."
+    - "The rows of the second query that don't appear in the results of the first."
+    - "The rows of the first query that don't appear in the results of the second."
+  answer: "The rows of the first query that don't appear in the results of the second."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer | state
+    ----------+----------+-------
+     O1       | Ana      | Texas
+     O2       | Ben      | Texas
+     O3       | Cleo     | Ohio
+    ```
+
+    **states**
+
+    ```text
+     state_province | region
+    ----------------+---------
+     Ohio           | East
+     Texas          | Central
+     Utah           | West
+    ```
+
+    What does this query return?
+
+    ```sql
+    SELECT state_province FROM states
+    EXCEPT
+    SELECT state FROM orders;
+    ```
+  one_of:
+    - "Ohio and Texas"
+    - "Utah"
+    - "Ohio, Texas and Utah"
+    - "No rows"
+  answer: "Utah"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer | state
+    ----------+----------+-------
+     O1       | Ana      | Texas
+     O2       | Ben      | Texas
+     O3       | Cleo     | Ohio
+    ```
+
+    **states**
+
+    ```text
+     state_province | region
+    ----------------+---------
+     Ohio           | East
+     Texas          | Central
+     Utah           | West
+    ```
+
+    We've swapped the two queries. What does this one return?
+
+    ```sql
+    SELECT state FROM orders
+    EXCEPT
+    SELECT state_province FROM states;
+    ```
+  one_of:
+    - "Ohio and Texas"
+    - "Utah"
+    - "Ohio, Texas and Utah"
+    - "No rows"
+  answer: "No rows"
+
+- ask: |-
+    An `EXCEPT` returns no rows. What does that mean?
+  one_of:
+    - "The first query has nothing that the second one lacks."
+    - "Both tables are empty."
+    - "The two queries have nothing in common."
+    - "One of the two queries has a mistake."
+  answer: "The first query has nothing that the second one lacks."
+
+- ask: |-
+    This query fails. Why?
+
+    ```sql
+    SELECT state_province, region FROM states
+    EXCEPT
+    SELECT state FROM orders;
+    ```
+  one_of:
+    - "`EXCEPT` can only compare two queries on the same table."
+    - "The columns `state_province` and `state` don't have the same name."
+    - "`EXCEPT` compares whole rows, so both queries must return the same number of columns."
+    - "`EXCEPT` needs a `WHERE` clause."
+  answer: "`EXCEPT` compares whole rows, so both queries must return the same number of columns."
+
+- ask: |-
+    Which `psql` command lists our views?
+  one_of:
+    - "`\\dt`"
+    - "`\\dv`"
+    - "`\\dn`"
+    - "`\\du`"
+  answer: "`\\dv`"
+
+- ask: |-
+    We remove a view using `DROP VIEW`. What happens to the rows it showed?
+  one_of:
+    - "Nothing. A view doesn't hold any data, and the rows stay safely in their tables."
+    - "They're deleted from their tables."
+    - "They're moved to the `reports` schema."
+    - "They're copied into a new table."
+  answer: "Nothing. A view doesn't hold any data, and the rows stay safely in their tables."

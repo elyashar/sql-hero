@@ -2,7 +2,7 @@
 
 We've spent quite some time planning our database, understanding schemas and exploring data types. It's finally time to start building something! 🎉
 
-<p align="center"><img src="../../assets/create-table-cat.png" width="320" alt="The SQL Hero cat wears a hard hat and hammers the last nail into a wooden table with three columns on top."></p>
+<p align="center"><img src="../../assets/create-table-cat.webp" width="320" alt="The tabby builds a table with three columns."></p>
 
 Remember the `customers` table we designed?
 
@@ -84,7 +84,7 @@ Open your Linux terminal and connect to PostgreSQL using the account we created 
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 If you're already connected, you can verify your connection with:
 
@@ -114,7 +114,7 @@ CREATE TABLE
 
 Congratulations! You've just created your first database table. 🥳
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ### Wait, why did my prompt change?
 
@@ -275,7 +275,7 @@ PostgreSQL has detected that the table already exists and skipped its creation.
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 Before continuing, make sure your database contains the following structure.
 
@@ -301,6 +301,6 @@ We've successfully created our first table. However, our current design has a fe
 - Could two customers share the same customer ID?
 - Could we create a completely empty customer record?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 At the moment, PostgreSQL would allow all three! In the next lesson, we'll learn how to prevent some of these situations using **constraints**.

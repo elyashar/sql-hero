@@ -2,7 +2,7 @@
 
 Logistics has read our figures, and they've got a follow-up. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Logistics Department\
 > **Subject:** Re: How do we ship?
@@ -23,7 +23,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ```sql
 SELECT * FROM staging.people
@@ -61,7 +61,7 @@ Naperville, Illinois. That's in the Central region, which makes Roxanne Rodrigue
 
 We added a column to `orders` in the previous lesson. It's tempting to add another one called `region` and call it a day.
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Let's ask ourselves a question first. **Why** is Phillina's order in the Central region?
 
@@ -101,7 +101,7 @@ FROM staging.orders;
 
 There are only **59** states and provinces, and we'd be writing their regions on **5,111** orders. Texas alone would have its region repeated 487 times. If Superstore moved Texas to the South region one day, we'd have to correct all 487 orders and hope we hadn't missed any.
 
-<p align="center"><img src="../../assets/data-duplication.png" width="270" alt="The SQL Hero cat looks dizzy. Two rows say Phillina, but the third says Philina with one l."></p>
+<p align="center"><img src="../../assets/data-duplication.webp" width="270" alt="The same customer appears three times. Two cards say Phillina and one says Philina with a single l."></p>
 
 We've been here before! The category of a product used to be repeated on every line of the worksheet, until we gave products a table of their own. The rule we followed then still holds.
 
@@ -171,7 +171,7 @@ ORDER BY region;
 
 The regions are ready. The states are yours.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 ### Step 1 — Create the states table
 
@@ -210,7 +210,7 @@ ERROR:  insert or update on table "states" violates foreign key constraint "stat
 DETAIL:  Key (region)=(Underwater) is not present in table "regions".
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 No such region! Did you get a similar error? If PostgreSQL answered with `INSERT 0 1` instead, your `region` column is missing its foreign key. Remove the table using `DROP TABLE states;` and go back to Step 1.
 
@@ -270,7 +270,7 @@ Six of our ten provinces are Chuck's as well. No wonder he never answers his ema
 \d states
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
                  Table "public.states"
@@ -307,12 +307,12 @@ WHERE state_province = 'Texas';
 
 🎉 Two new tables, and every fact in them is stored exactly once!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ## What's next?
 
 We can travel from a state to its region, and from a region to its manager. There's still a gap in the road, though. Our **orders** don't know which state they were sent to.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 The worksheet knows the city, the state and the postal code of every order. In the next lesson, we'll bring that address into `orders`, and Logistics will finally get its answer.

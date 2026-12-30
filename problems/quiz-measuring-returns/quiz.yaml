@@ -1,0 +1,381 @@
+- ask: |-
+    An order has zero or one record in `returns`. We'd like to list every order and see whether it came back. Which join do we need?
+  one_of:
+    - "A plain `JOIN` between `orders` and `returns`. It keeps every order, returned or not."
+    - "A `LEFT JOIN` from `returns` to `orders`. It keeps every order, returned or not."
+    - "A `LEFT JOIN` from `orders` to `returns`. It keeps every order, returned or not."
+    - "None. The `orders` table already says which orders came back."
+  answer: "A `LEFT JOIN` from `orders` to `returns`. It keeps every order, returned or not."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | order_date
+    ----------+------------
+     O1       | 2025-03-01
+     O2       | 2026-05-10
+     O3       | 2025-11-20
+    ```
+
+    **returns**
+
+    ```text
+     order_id
+    ----------
+     O2
+    ```
+
+    What does this query show in the `returned_order` column for the order `O1`?
+
+    ```sql
+    SELECT o.order_id, r.order_id AS returned_order
+    FROM orders AS o
+    LEFT JOIN returns AS r ON o.order_id = r.order_id;
+    ```
+  one_of:
+    - "`O1`"
+    - "`O2`"
+    - "`NULL`, because `O1` has no record in `returns`."
+    - "Nothing. `O1` doesn't appear in the results."
+  answer: "`NULL`, because `O1` has no record in `returns`."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | order_date
+    ----------+------------
+     O1       | 2025-03-01
+     O2       | 2026-05-10
+     O3       | 2025-11-20
+    ```
+
+    **returns**
+
+    ```text
+     order_id
+    ----------
+     O2
+    ```
+
+    When we only care about the orders that came back, a plain `JOIN` does the filtering for us. Which orders does this query return?
+
+    ```sql
+    SELECT o.order_id
+    FROM orders AS o
+    JOIN returns AS r ON o.order_id = r.order_id;
+    ```
+  any_of:
+    - "`O1`"
+    - "`O2`"
+    - "`O3`"
+  answer: ["`O2`"]
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | order_date
+    ----------+------------
+     O1       | 2025-03-01
+     O2       | 2026-05-10
+     O3       | 2025-11-20
+    ```
+
+    **returns**
+
+    ```text
+     order_id
+    ----------
+     O2
+    ```
+
+    What does this query return?
+
+    ```sql
+    SELECT COUNT(*) AS orders,
+           COUNT(r.order_id) AS returned
+    FROM orders AS o
+    LEFT JOIN returns AS r ON o.order_id = r.order_id;
+    ```
+  one_of:
+    - "`1` and `1`"
+    - "`3` and `1`"
+    - "`3` and `3`"
+    - "`3` and `0`"
+  answer: "`3` and `1`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | order_date
+    ----------+------------
+     O1       | 2025-03-01
+     O2       | 2026-05-10
+     O3       | 2025-11-20
+    ```
+
+    **returns**
+
+    ```text
+     order_id
+    ----------
+     O2
+    ```
+
+    One of our three orders was returned. What does this query return?
+
+    ```sql
+    SELECT COUNT(r.order_id) / COUNT(*) AS return_rate
+    FROM orders AS o
+    LEFT JOIN returns AS r ON o.order_id = r.order_id;
+    ```
+  one_of:
+    - "`0`"
+    - "`0.33`"
+    - "`33.3`"
+    - "`1`"
+  answer: "`0`"
+
+- ask: |-
+    We divide the number of returned orders by the number of orders, `COUNT(r.order_id) / COUNT(*)`, and PostgreSQL answers `0`, without an error. Why?
+  one_of:
+    - "`COUNT` can't be used in a division."
+    - "None of our orders were returned."
+    - "A `LEFT JOIN` turns every count into zero."
+    - "Both counts are integers, so PostgreSQL throws the decimals away."
+  answer: "Both counts are integers, so PostgreSQL throws the decimals away."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | order_date
+    ----------+------------
+     O1       | 2025-03-01
+     O2       | 2026-05-10
+     O3       | 2025-11-20
+    ```
+
+    **returns**
+
+    ```text
+     order_id
+    ----------
+     O2
+    ```
+
+    We multiply by `100.0` before dividing and round to one decimal place. What does this query return?
+
+    ```sql
+    SELECT ROUND(100.0 * COUNT(r.order_id) / COUNT(*), 1) AS return_rate
+    FROM orders AS o
+    LEFT JOIN returns AS r ON o.order_id = r.order_id;
+    ```
+  one_of:
+    - "`0`"
+    - "`0.3`"
+    - "`33`"
+    - "`33.3`"
+  answer: "`33.3`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | order_date
+    ----------+------------
+     O1       | 2025-03-01
+     O2       | 2026-05-10
+     O3       | 2025-11-20
+    ```
+
+    **returns**
+
+    ```text
+     order_id
+    ----------
+     O2
+    ```
+
+    This time we've written `100` instead of `100.0`, so every number is still an integer. What does this query return?
+
+    ```sql
+    SELECT 100 * COUNT(r.order_id) / COUNT(*) AS return_rate
+    FROM orders AS o
+    LEFT JOIN returns AS r ON o.order_id = r.order_id;
+    ```
+  one_of:
+    - "`0`"
+    - "`33`"
+    - "`33.3`"
+    - "`100`"
+  answer: "`33`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | order_date
+    ----------+------------
+     O1       | 2025-03-01
+     O2       | 2026-05-10
+     O3       | 2025-11-20
+    ```
+
+    **returns**
+
+    ```text
+     order_id
+    ----------
+     O2
+    ```
+
+    Here we multiply by `100.0` after dividing. What does this query return?
+
+    ```sql
+    SELECT COUNT(r.order_id) / COUNT(*) * 100.0 AS return_rate
+    FROM orders AS o
+    LEFT JOIN returns AS r ON o.order_id = r.order_id;
+    ```
+  one_of:
+    - "`0.0`"
+    - "`33.3`"
+    - "`33`"
+    - "`100.0`"
+  answer: "`0.0`"
+
+- ask: |-
+    This query uses both kinds of join. Why?
+
+    ```sql
+    SELECT o.order_id, r.order_id AS returned_order
+    FROM orders AS o
+    JOIN customers AS c ON o.customer_id = c.customer_id
+    LEFT JOIN returns AS r ON o.order_id = r.order_id
+    WHERE c.name = 'Ana';
+    ```
+  one_of:
+    - "Every order has a customer, so a plain `JOIN` loses nothing. Not every order has a return, so that one has to be a `LEFT JOIN`."
+    - "A query can't use the same kind of join twice."
+    - "The second join of a query always has to be a `LEFT JOIN`."
+    - "`returns` has only one column, and a plain `JOIN` needs at least two."
+  answer: "Every order has a customer, so a plain `JOIN` loses nothing. Not every order has a return, so that one has to be a `LEFT JOIN`."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | order_date
+    ----------+------------
+     O1       | 2025-03-01
+     O2       | 2026-05-10
+     O3       | 2025-11-20
+    ```
+
+    **returns**
+
+    ```text
+     order_id
+    ----------
+     O2
+    ```
+
+    What does this query show for 2025?
+
+    ```sql
+    SELECT EXTRACT(YEAR FROM o.order_date) AS year,
+           COUNT(*) AS orders,
+           COUNT(r.order_id) AS returned,
+           ROUND(100.0 * COUNT(r.order_id) / COUNT(*), 1) AS return_rate
+    FROM orders AS o
+    LEFT JOIN returns AS r ON o.order_id = r.order_id
+    GROUP BY EXTRACT(YEAR FROM o.order_date);
+    ```
+  one_of:
+    - "2 orders, 1 returned and a rate of `50.0`."
+    - "3 orders, 1 returned and a rate of `33.3`."
+    - "2 orders, 0 returned and a rate of `0.0`."
+    - "Nothing. 2025 doesn't appear, because none of its orders came back."
+  answer: "2 orders, 0 returned and a rate of `0.0`."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **order_items**
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | O1       |   100
+          2 | O1       |    50
+          3 | O2       |    30
+          4 | O3       |    20
+    ```
+
+    **returns**
+
+    ```text
+     order_id
+    ----------
+     O2
+    ```
+
+    How much were the returned orders worth? What does this query return?
+
+    ```sql
+    SELECT SUM(i.sales) AS sales
+    FROM returns AS r
+    JOIN order_items AS i ON r.order_id = i.order_id;
+    ```
+  one_of:
+    - "`30`"
+    - "`150`"
+    - "`170`"
+    - "`200`"
+  answer: "`30`"
+
+- ask: |-
+    A report about returns should count our 5,109 orders. It only counts 296, which is the number of rows in `returns`. What's the most likely mistake?
+  one_of:
+    - "It divides two integers."
+    - "It uses a plain `JOIN` for `returns`, so the orders that weren't returned have been left out."
+    - "It uses `COUNT(*)` instead of `SUM`."
+    - "It's missing an `ORDER BY`."
+  answer: "It uses a plain `JOIN` for `returns`, so the orders that weren't returned have been left out."
+
+- ask: |-
+    Customer Service handles twice as many returns as in 2023.
+
+    ```text
+     year | orders | returned | return_rate
+    ------+--------+----------+-------------
+     2023 |    995 |       53 |         5.3
+     2026 |   1722 |      105 |         6.1
+    ```
+
+    Are our returns getting much worse?
+  one_of:
+    - "Yes. Twice as many returns means that the rate has doubled."
+    - "Not much. We're also selling a lot more, and the rate has only gone from 5.3% to 6.1%."
+    - "No. The rate has gone down."
+    - "We can't tell without the names of the customers."
+  answer: "Not much. We're also selling a lot more, and the rate has only gone from 5.3% to 6.1%."

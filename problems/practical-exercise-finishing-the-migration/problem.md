@@ -2,7 +2,7 @@
 
 You've just received an email from Superstore's Accounting department.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Accounting Department\
 > **Subject:** Do the figures add up?
@@ -23,7 +23,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ### Step 1 — Check the returns
 
@@ -34,7 +34,7 @@ Write two queries before inserting anything.
 - How many rows in `staging.returns` have `'Yes'` in the `returned` column?
 - Are there any order IDs in `staging.returns` that don't exist in `public.orders`?
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Compare your queries with the ones below.
 
@@ -94,7 +94,7 @@ SELECT COUNT(*) FROM public.returns;
 
 Counting rows is a good start. But if we'd accidentally imported a sale worth `100` as `10`, would the number of rows tell us anything was wrong?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Let's use [`SUM`](https://www.postgresql.org/docs/17/functions-aggregate.html) to add up the values in a column. First, we'll calculate the figures we expect from the workbook, leaving out the two orders under review.
 
@@ -115,7 +115,7 @@ WHERE order_id NOT IN (
 
 Now it's your turn. Write a query that calculates the same three figures using `order_items`. Do we need to exclude Harry's orders again?
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 ## Check your work
 
@@ -124,7 +124,7 @@ SELECT COUNT(*) AS lines, SUM(quantity) AS units, SUM(sales) AS sales
 FROM order_items;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  lines | units |    sales
@@ -184,10 +184,10 @@ If your totals match and you've got 296 returns, execute `COMMIT;`. Otherwise, e
 
 🎉 You've just migrated Superstore's workbook into PostgreSQL!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ## What's next?
 
 All three worksheets are available in `staging`, including the regional managers and shipping details. Our five tables in `public` now contain **804 customers**, **1,894 catalogue entries**, **5,109 orders**, **10,186 order items** and **296 returns**. The two orders awaiting confirmation are still in staging.
 
-We've spent quite some time getting information **into** our database. After a quick quiz, we'll start finding out what we can get **out of it**!
+We've spent quite some time getting information **into** our database. It's time to find out what we can get **out of it**!

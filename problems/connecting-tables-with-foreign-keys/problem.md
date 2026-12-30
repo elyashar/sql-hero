@@ -8,7 +8,7 @@ In the previous lesson, we decided that every order should tell us who placed it
 
 We've already stored `PO-19195` in our `customers` table. How do we tell PostgreSQL that the value we put in `orders.customer_id` has to exist in `customers.customer_id`?
 
-<p align="center"><img src="../../assets/primary-key-cat.png" width="230" alt="The SQL Hero cat raises a giant golden key like a sword."></p>
+<p align="center"><img src="../../assets/primary-key-cat.webp" width="230" alt="The tabby carries a large key in its mouth."></p>
 
 ## What's a foreign key?
 
@@ -33,7 +33,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Before creating any orders, let's make sure we can find Phillina.
 
@@ -54,7 +54,7 @@ WHERE customer_id = 'PO-19195';
 
 We're going to use four columns. We already know the order date when a customer places an order, but we might have to wait a few days to find out when it ships. Which of our columns should allow `NULL`?
 
-<p align="center"><img src="../../assets/blueprint-cat.png" width="300" alt="The SQL Hero cat sketches three connected database tables on a blueprint."></p>
+<p align="center"><img src="../../assets/blueprint-cat.webp" width="300" alt="The tabby studies a blueprint of three connected tables."></p>
 
 Execute the following statement.
 
@@ -113,7 +113,7 @@ INSERT 0 1
 
 Just once! All three products were purchased in the same order. We'll store the individual products a little later.
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 > [!TIP]
 > We're writing [dates](https://www.postgresql.org/docs/17/datatype-datetime.html#DATATYPE-DATETIME-INPUT-DATES) using the `YYYY-MM-DD` format. Is `04/01/2023` the fourth of January or the first of April? That depends on who's reading it. Writing `2023-01-04` avoids the confusion.
@@ -128,7 +128,7 @@ FROM orders
 WHERE customer_id = 'PO-19195';
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
     order_id    | order_date | ship_date
@@ -145,6 +145,6 @@ Her order was shipped on **8 January 2023**. We've just retrieved the answer fro
 
 What would happen if we tried to insert an order for a customer who doesn't exist? And could we delete Phillina now that one of our orders depends on her?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Let's put our foreign key to the test!

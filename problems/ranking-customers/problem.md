@@ -1,6 +1,6 @@
 # Ranking Customers
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Sales Department\
 > **Subject:** A small thank you
@@ -17,7 +17,7 @@
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ```sql
 SELECT region, ROUND(SUM(sales), 2) AS total_sales
@@ -125,7 +125,7 @@ For Superstore, we'll use `customer_id` in ascending order to settle ties. Remem
 
 ## Your turn!
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat points at the screen, inviting you to have a go."></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Create a view called `reports.regional_top_three`. Give each manager **exactly three** customers, ranked by their total sales in that region.
 
@@ -135,7 +135,7 @@ Create a view called `reports.regional_top_three`. Give each manager **exactly t
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks the boxes on a checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```sql
 SELECT region, COUNT(*) AS gifts

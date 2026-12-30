@@ -9,7 +9,7 @@ In the previous lesson, we designed our first table, `customers`, and decided wh
 
 But how does PostgreSQL know what kind of information we're going to store in each column? Should a **customer ID** be a number? Can a customer's name contain numbers? Can we store a date in a column intended for prices? That's where [**data types**](https://www.postgresql.org/docs/17/datatype.html) come into play.
 
-<p align="center"><img src="../../assets/data-types-cat.png" width="390" alt="The puzzled SQL Hero cat considers six PostgreSQL data types — TEXT, INTEGER, NUMERIC, DATE, TIME and BOOLEAN."></p>
+<p align="center"><img src="../../assets/data-types-cat.webp" width="390" alt="The tabby considers six data types — TEXT, INTEGER, NUMERIC, DATE, TIME and BOOLEAN."></p>
 
 ## What's a data type?
 

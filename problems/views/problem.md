@@ -2,7 +2,7 @@
 
 Logistics loved the orders per region. In fact, they loved them so much that they want them again. And again. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Logistics Department\
 > **Subject:** Every Monday, please
@@ -23,7 +23,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's make sure we've got a schema for our reports. `IF NOT EXISTS` lets us run this statement even if the schema is already there.
 
@@ -65,7 +65,7 @@ Why have we called it a **photo**? Because `CREATE TABLE AS` runs our query once
 
 Remember the list of 104 inactive customers we prepared for Sales? Since then, we've discovered that three of them never existed and that a fourth one placed an order in March 2026. The table we saved doesn't know any of that.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## A report that stays up to date
 
@@ -165,7 +165,7 @@ WHERE region = 'Central';
 
 **1,180!** 🎉 Nobody told the view about Phillina's order. It didn't need telling. Every time we select from a view, PostgreSQL runs the query we saved, using the data as it is **right now**.
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 Now let's make the practice order disappear.
 
@@ -274,7 +274,7 @@ PostgreSQL has tidied up our query a little, but it's the one we wrote.
 
 Logistics will get its orders every Monday. Management would like something similar, with money in it.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Create a **view** called `reports.sales_by_region` that returns one row for each region, with the following columns.
 
@@ -298,7 +298,7 @@ SELECT * FROM reports.sales_by_region
 ORDER BY total_sales DESC;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  region  |      manager      | orders | total_sales | total_profit
@@ -320,12 +320,12 @@ Now list your views one more time using `\dv reports.*`. You should see two of t
 
 🎉 Your reports no longer need you. They'll still be right next Monday, and the Monday after that!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ## What's next?
 
 A view runs its query every single time somebody asks. That's fine today, with five thousand orders. What will happen when Superstore has five million?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Finding one order among millions sounds like a lot of work. In the next lesson, we'll see how PostgreSQL looks for rows, and how an **index** helps it find them without reading the whole table.

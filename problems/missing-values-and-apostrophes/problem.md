@@ -18,7 +18,7 @@ Open your Linux terminal and connect to your **Superstore** database.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ### Step 2 — Insert a name containing an apostrophe
 
@@ -42,7 +42,7 @@ To include an apostrophe in a [string](https://www.postgresql.org/docs/17/sql-sy
 > [!WARNING]
 > **Forgot to double the apostrophe?** If you type `'Sarah O'Connor'`, the quote after the `O` ends the string too soon. The last quote then starts a new string! If your prompt changes to `superstore'>`, `psql` is waiting for you to close it. Press **Ctrl+C** to cancel the unfinished statement and try again.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 Let's do the same with Jack's surname and add him to our `customers` table.
 
@@ -66,7 +66,7 @@ The next two customers we haven't added yet are **Lycoris Saunders** and **Vivek
 
 Both belong to the **Consumer** segment. Now imagine you've just received the following email from Superstore's Sales department.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Sales Department\
 > **Subject:** Hold on a second!
@@ -96,7 +96,7 @@ Do we have to explicitly write `NULL` every time we're missing a piece of inform
 
 Try adding **Vivek Sundaresam** yourself. Include only `customer_id` and `name` in the list of columns. How many values will you need to supply?
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Your statement should look like this. If you've already inserted Vivek, skip this command.
 
@@ -127,7 +127,7 @@ DETAIL:  Failing row contains (TEST-001, null, null).
 
 Remember the [`NOT NULL` constraint](https://www.postgresql.org/docs/17/ddl-constraints.html#DDL-CONSTRAINTS-NOT-NULL) we added to `name`? PostgreSQL tried to use `NULL` for both missing columns. That's fine for `segment`, but every customer **must have a name**, so PostgreSQL rejected the entire row.
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 ## Check your work
 
@@ -143,7 +143,7 @@ Now let's take a look at our seven customers.
 SELECT * FROM customers;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  customer_id |       name       |   segment
@@ -166,6 +166,6 @@ Can you see the single apostrophe in Jack's surname? We explicitly supplied `NUL
 
 Imagine someone from Sales asks you for a list of customers whose segment is still missing. With only seven customers, we can easily spot Lycoris and Vivek. What if we had **70,000** customers?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 How could we ask PostgreSQL to return **only** the customers whose segment is missing?

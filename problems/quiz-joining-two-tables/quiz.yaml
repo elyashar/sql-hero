@@ -1,0 +1,328 @@
+- ask: |-
+    What does a `JOIN` do?
+  one_of:
+    - "It combines the rows of two tables, placing the rows that match side by side."
+    - "It copies the rows of one table into another."
+    - "It adds a new column to a table."
+    - "It sorts two tables in the same order."
+  answer: "It combines the rows of two tables, placing the rows that match side by side."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    What does the `ON` clause decide in this query?
+
+    ```sql
+    SELECT o.order_id, c.name
+    FROM orders AS o
+    JOIN customers AS c ON o.customer_id = c.customer_id;
+    ```
+  one_of:
+    - "Which columns appear in the results."
+    - "Which rows are placed side by side: each order goes next to the customer with the same customer ID."
+    - "In which order the rows are returned."
+    - "Which of the two tables is saved."
+  answer: "Which rows are placed side by side: each order goes next to the customer with the same customer ID."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT o.order_id, c.name
+    FROM orders AS o
+    JOIN customers AS c ON o.customer_id = c.customer_id;
+    ```
+  one_of:
+    - "`2`"
+    - "`3`"
+    - "`4`"
+    - "`9`"
+  answer: "`3`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    Which name does this query show next to the order `O3`?
+
+    ```sql
+    SELECT o.order_id, c.name
+    FROM orders AS o
+    JOIN customers AS c ON o.customer_id = c.customer_id;
+    ```
+  one_of:
+    - "Ana"
+    - "Ben"
+    - "Cleo"
+    - "None. `O3` doesn't appear in the results."
+  answer: "Ben"
+
+- ask: |-
+    In a query that joins two tables, what does `orders.order_date` mean?
+  one_of:
+    - "The `orders` column of the `order_date` table."
+    - "A new column made by joining `orders` and `order_date`."
+    - "The `order_date` column of the `orders` table."
+    - "The date on which the `orders` table was created."
+  answer: "The `order_date` column of the `orders` table."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name |  segment
+    -------------+------+-----------
+     C1          | Ana  | Consumer
+     C2          | Ben  | Corporate
+     C3          | Cleo | Consumer
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id | order_date
+    ----------+-------------+------------
+     O1       | C1          | 2025-03-01
+     O2       | C1          | 2026-05-10
+     O3       | C2          | 2025-11-20
+    ```
+
+    A join places both rows side by side, as if they were one wide row. How many columns does this query return?
+
+    ```sql
+    SELECT *
+    FROM orders
+    JOIN customers ON orders.customer_id = customers.customer_id;
+    ```
+  one_of:
+    - "`3`"
+    - "`5`"
+    - "`6`"
+    - "`9`"
+  answer: "`6`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    This query fails. Why?
+
+    ```sql
+    SELECT order_id, customer_id, name
+    FROM orders
+    JOIN customers ON orders.customer_id = customers.customer_id;
+    ```
+  one_of:
+    - "We can't join tables without giving them an alias."
+    - "`name` must be written as `customers.name`."
+    - "A `JOIN` needs a `WHERE` clause."
+    - "`customer_id` exists in both tables, and PostgreSQL doesn't know which one we mean."
+  answer: "`customer_id` exists in both tables, and PostgreSQL doesn't know which one we mean."
+
+- ask: |-
+    PostgreSQL only insists on the table's name when a column exists in both tables. Why is it a good idea to write it in front of every column anyway?
+  one_of:
+    - "Anyone reading the query knows where each column comes from, and the query keeps working if somebody adds a column with the same name to the other table."
+    - "The query runs faster."
+    - "PostgreSQL returns the columns in alphabetical order otherwise."
+    - "Without it, the join returns every row twice."
+  answer: "Anyone reading the query knows where each column comes from, and the query keeps working if somebody adds a column with the same name to the other table."
+
+- ask: |-
+    What are `o` and `c` in this query?
+
+    ```sql
+    SELECT o.order_id, c.name
+    FROM orders AS o
+    JOIN customers AS c ON o.customer_id = c.customer_id;
+    ```
+  one_of:
+    - "Aliases: short names for our tables that only exist for the duration of this query."
+    - "Two new tables that PostgreSQL creates and keeps."
+    - "The first letters of two columns."
+    - "Two schemas."
+  answer: "Aliases: short names for our tables that only exist for the duration of this query."
+
+- ask: |-
+    Once two tables are joined, which columns can we use in `WHERE` and in `ORDER BY`?
+  one_of:
+    - "The columns of either table."
+    - "Only the columns of the table written after `FROM`."
+    - "Only the columns of the table written after `JOIN`."
+    - "Only the columns that appear in `ON`."
+  answer: "The columns of either table."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    We don't need to know Ana's customer ID to find her orders. Which orders does this query return?
+
+    ```sql
+    SELECT o.order_id, c.name
+    FROM orders AS o
+    JOIN customers AS c ON o.customer_id = c.customer_id
+    WHERE c.name = 'Ana';
+    ```
+  any_of:
+    - "`O1`"
+    - "`O2`"
+    - "`O3`"
+  answer: ["`O1`","`O2`"]
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name |  segment
+    -------------+------+-----------
+     C1          | Ana  | Consumer
+     C2          | Ben  | Corporate
+     C3          | Cleo | Consumer
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id | order_date
+    ----------+-------------+------------
+     O1       | C1          | 2025-03-01
+     O2       | C1          | 2026-05-10
+     O3       | C2          | 2025-11-20
+    ```
+
+    This query has one condition for each table. Which orders does it return?
+
+    ```sql
+    SELECT o.order_id, c.name
+    FROM orders AS o
+    JOIN customers AS c ON o.customer_id = c.customer_id
+    WHERE c.segment = 'Consumer'
+      AND o.order_date >= '2026-01-01';
+    ```
+  any_of:
+    - "`O1`"
+    - "`O2`"
+    - "`O3`"
+  answer: ["`O2`"]
+
+- ask: |-
+    In `orders`, `customer_id` is `NOT NULL` and has a foreign key that points to `customers`. What does that guarantee when we join both tables?
+  one_of:
+    - "Every order finds a customer to be matched with."
+    - "Every customer has at least one order."
+    - "No two orders belong to the same customer."
+    - "The results come out sorted by customer ID."
+  answer: "Every order finds a customer to be matched with."
+
+- ask: |-
+    `customer_id` is the primary key of `customers`. What does that guarantee when we join `orders` to `customers`?
+  one_of:
+    - "Every customer appears exactly once in the results."
+    - "Every customer has placed an order."
+    - "The join only returns the first order of each customer."
+    - "An order can't be matched with two customers, because no two customers share an ID."
+  answer: "An order can't be matched with two customers, because no two customers share an ID."

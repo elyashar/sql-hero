@@ -10,7 +10,7 @@ Did you find any orders marked as `No`? There are **296 rows** in the **Returns*
 
 Here's a question. If we covered the **Returned** column with a piece of paper, would we lose any information?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 We'd still have a list of all the orders recorded as returned. In our first diagram, we included a `returned` column of type `BOOLEAN`. Now that we've inspected the worksheet, we can simplify our design. We'll record a return by adding the order's ID to a table called `returns`.
 
@@ -32,7 +32,7 @@ erDiagram
 
 This is an **optional one-to-one relationship**. Notice the little circle and the single vertical line next to `returns`. What do you think those two labels, **PK** and **FK**, are doing next to the very same column?
 
-<p align="center"><img src="../../assets/primary-key-cat.png" width="230" alt="The SQL Hero cat raises a giant golden key like a sword."></p>
+<p align="center"><img src="../../assets/primary-key-cat.webp" width="230" alt="The tabby carries a large key in its mouth."></p>
 
 ## Your turn!
 
@@ -44,7 +44,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ```sql
 CREATE TABLE returns (
@@ -110,7 +110,7 @@ ERROR:  duplicate key value violates unique constraint "returns_pkey"
 DETAIL:  Key (order_id)=(US-2023-112326) already exists.
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 Which constraint stopped us? The order exists, so the foreign key is perfectly happy. It's the **primary key** that prevents the second record from being inserted.
 
@@ -132,7 +132,7 @@ ROLLBACK
 SELECT * FROM returns;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  order_id
@@ -148,6 +148,6 @@ Perfect! We've got an empty table ready for our first real return. An empty tabl
 
 We've created all five tables from our original diagram. Could you take a real order from the workbook, find its customer, add its products and record its return?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Superstore's IT department has just the order for you!

@@ -1,0 +1,265 @@
+- ask: |-
+    Imagine a table called `lines` with the three lines of two orders.
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | O1       |    40
+          2 | O1       |    60
+          3 | O2       |   200
+    ```
+
+    What does this query return?
+
+    ```sql
+    SELECT AVG(sales) AS average
+    FROM lines;
+    ```
+  one_of:
+    - "`100`"
+    - "`150`"
+    - "`200`"
+    - "`300`"
+  answer: "`100`"
+
+- ask: |-
+    Imagine a table called `lines` with the three lines of two orders.
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | O1       |    40
+          2 | O1       |    60
+          3 | O2       |   200
+    ```
+
+    We wanted the average value of an order, and `AVG(sales)` says 100. What has it calculated?
+
+    ```sql
+    SELECT AVG(sales) AS average
+    FROM lines;
+    ```
+  one_of:
+    - "The average value of an order. Both orders are worth 100."
+    - "The average value of an order line. Order `O1` is one order worth 100, but its two lines were counted separately."
+    - "The value of the smallest order."
+    - "The total sales divided by the number of orders."
+  answer: "The average value of an order line. Order `O1` is one order worth 100, but its two lines were counted separately."
+
+- ask: |-
+    Imagine a table called `lines` with the three lines of two orders.
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | O1       |    40
+          2 | O1       |    60
+          3 | O2       |   200
+    ```
+
+    We add up the sales of each order in a view, and then calculate the average again. What does the last query return?
+
+    ```sql
+    CREATE OR REPLACE VIEW order_totals AS
+    SELECT order_id, SUM(sales) AS order_total
+    FROM lines
+    GROUP BY order_id;
+
+    SELECT COUNT(*) AS orders, AVG(order_total) AS average
+    FROM order_totals;
+    ```
+  one_of:
+    - "`3` and `100`"
+    - "`2` and `100`"
+    - "`2` and `150`"
+    - "`2` and `300`"
+  answer: "`2` and `150`"
+
+- ask: |-
+    A view called `order_totals` already exists. What does `OR REPLACE` let us do?
+
+    ```sql
+    CREATE OR REPLACE VIEW order_totals AS
+    SELECT order_id, SUM(sales) AS order_total
+    FROM lines
+    GROUP BY order_id;
+    ```
+  one_of:
+    - "Replace the rows of the `lines` table."
+    - "Create a second view with the same name."
+    - "Turn the view into a table."
+    - "Run the statement again to correct the view. Without it, PostgreSQL would say that `order_totals` already exists."
+  answer: "Run the statement again to correct the view. Without it, PostgreSQL would say that `order_totals` already exists."
+
+- ask: |-
+    What is a subquery?
+  one_of:
+    - "A query written between parentheses inside another query."
+    - "A query that has been saved as a view."
+    - "A query that returns no rows."
+    - "A query that runs after the statement has finished."
+  answer: "A query written between parentheses inside another query."
+
+- ask: |-
+    Imagine a view called `order_totals` with one row per order.
+
+    ```text
+     order_id | order_total
+    ----------+-------------
+     O1       |         100
+     O2       |         200
+     O3       |         150
+     O4       |          90
+    ```
+
+    How many orders were worth more than `O1`? What does this query return?
+
+    ```sql
+    SELECT COUNT(*) AS orders
+    FROM order_totals
+    WHERE order_total > (
+        SELECT order_total
+        FROM order_totals
+        WHERE order_id = 'O1'
+    );
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`2`"
+
+- ask: |-
+    Imagine a view called `order_totals` with one row per order.
+
+    ```text
+     order_id | order_total
+    ----------+-------------
+     O1       |         100
+     O2       |         200
+     O3       |         150
+     O4       |          90
+    ```
+
+    The average of these four orders is 135. Which orders does this query return?
+
+    ```sql
+    SELECT order_id
+    FROM order_totals
+    WHERE order_total > (
+        SELECT AVG(order_total) FROM order_totals
+    );
+    ```
+  any_of:
+    - "`O1`"
+    - "`O2`"
+    - "`O3`"
+    - "`O4`"
+  answer: ["`O2`","`O3`"]
+
+- ask: |-
+    We could look up the average ourselves and type it into the `WHERE` clause, as in `WHERE order_total > 455.20`. Why is a subquery better?
+  one_of:
+    - "PostgreSQL doesn't accept numbers with decimals in `WHERE`."
+    - "A subquery makes the query shorter."
+    - "The subquery calculates the average again every time, so it's still right when Superstore receives another order."
+    - "A number typed by hand can't be compared using `>`."
+  answer: "The subquery calculates the average again every time, so it's still right when Superstore receives another order."
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    The six amounts add up to 900, so their average is 150. How many rows does this query return?
+
+    ```sql
+    SELECT region, month_start
+    FROM monthly
+    WHERE sales > (SELECT AVG(sales) FROM monthly);
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`2`"
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    `>` expects a single value on its right. What happens when we run this query?
+
+    ```sql
+    SELECT region
+    FROM monthly
+    WHERE sales > (
+        SELECT sales FROM monthly WHERE region = 'East'
+    );
+    ```
+  one_of:
+    - "We get the rows with sales above 100."
+    - "We get the rows with sales above 150."
+    - "PostgreSQL adds the three amounts together."
+    - "PostgreSQL reports an error, because the subquery returns three rows."
+  answer: "PostgreSQL reports an error, because the subquery returns three rows."
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    No region is called North, so this subquery returns no rows and its value is `NULL`. How many rows does the query return?
+
+    ```sql
+    SELECT region
+    FROM monthly
+    WHERE sales > (
+        SELECT sales FROM monthly WHERE region = 'North'
+    );
+    ```
+  one_of:
+    - "`0`"
+    - "`1`"
+    - "`3`"
+    - "`6`"
+  answer: "`0`"
+
+- ask: |-
+    Which of these accepts a subquery that returns many rows?
+  one_of:
+    - "`>`"
+    - "`=`"
+    - "`IN`"
+    - "`<`"
+  answer: "`IN`"

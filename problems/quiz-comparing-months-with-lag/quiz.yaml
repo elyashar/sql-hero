@@ -1,0 +1,266 @@
+- ask: |-
+    An order was placed on `2023-01-04`. What does this expression return for it?
+
+    ```sql
+    DATE_TRUNC('month', order_date)::date
+    ```
+  one_of:
+    - "`2023-01-01`"
+    - "`2023-01-04`"
+    - "`1`"
+    - "`2023-01-31`"
+  answer: "`2023-01-01`"
+
+- ask: |-
+    `DATE_TRUNC('month', order_date)` returns midnight on the first day of the month. What does `::date` do after it?
+  one_of:
+    - "It converts the result to text."
+    - "It converts the result to a date, so we can leave out the time."
+    - "It adds one day."
+    - "It names the column `date`."
+  answer: "It converts the result to a date, so we can leave out the time."
+
+- ask: |-
+    Imagine a table called `orders` with these three orders.
+
+    ```text
+     order_id | order_date
+    ----------+------------
+     O1       | 2025-01-10
+     O2       | 2025-01-25
+     O3       | 2026-01-05
+    ```
+
+    `EXTRACT(MONTH FROM order_date)` would return `1` for all three orders. How many rows does this query return?
+
+    ```sql
+    SELECT DATE_TRUNC('month', order_date)::date AS month_start,
+           COUNT(*) AS orders
+    FROM orders
+    GROUP BY DATE_TRUNC('month', order_date)::date;
+    ```
+  one_of:
+    - "`1`. Every order was placed in January."
+    - "`2`. January 2025 and January 2026 are different dates."
+    - "`3`, one for each order."
+    - "`12`"
+  answer: "`2`. January 2025 and January 2026 are different dates."
+
+- ask: |-
+    What does `LAG(sales) OVER (ORDER BY month_start)` return on each row?
+  one_of:
+    - "The sales of the next row, with the rows in date order."
+    - "The sales of the first row."
+    - "The sales of the previous row, with the rows in date order."
+    - "The total sales so far."
+  answer: "The sales of the previous row, with the rows in date order."
+
+- ask: |-
+    Imagine a table called `monthly` with three months of sales.
+
+    ```text
+     month_start | sales
+    -------------+-------
+     2025-12-01  |   200
+     2026-01-01  |   120
+     2026-02-01  |   180
+    ```
+
+    What does `previous_sales` contain on the row for January 2026?
+
+    ```sql
+    SELECT month_start, sales,
+           LAG(sales) OVER (ORDER BY month_start) AS previous_sales
+    FROM monthly;
+    ```
+  one_of:
+    - "`200`"
+    - "`120`"
+    - "`180`"
+    - "`NULL`"
+  answer: "`200`"
+
+- ask: |-
+    Imagine a table called `monthly` with three months of sales.
+
+    ```text
+     month_start | sales
+    -------------+-------
+     2025-12-01  |   200
+     2026-01-01  |   120
+     2026-02-01  |   180
+    ```
+
+    What does `previous_sales` contain on the row for December 2025?
+
+    ```sql
+    SELECT month_start, sales,
+           LAG(sales) OVER (ORDER BY month_start) AS previous_sales
+    FROM monthly;
+    ```
+  one_of:
+    - "`200`"
+    - "`0`"
+    - "`NULL`. There's no earlier row to look at."
+    - "`120`"
+  answer: "`NULL`. There's no earlier row to look at."
+
+- ask: |-
+    Imagine a table called `monthly` with three months of sales.
+
+    ```text
+     month_start | sales
+    -------------+-------
+     2025-12-01  |   200
+     2026-01-01  |   120
+     2026-02-01  |   180
+    ```
+
+    We subtract the previous month's sales from the current month's sales. What does `change` contain on the row for January 2026?
+
+    ```sql
+    WITH compared AS (
+        SELECT month_start, sales,
+               LAG(sales) OVER (ORDER BY month_start) AS previous_sales
+        FROM monthly
+    )
+    SELECT month_start, sales, previous_sales,
+           sales - previous_sales AS change
+    FROM compared;
+    ```
+  one_of:
+    - "`80`"
+    - "`-80`"
+    - "`60`"
+    - "`320`"
+  answer: "`-80`"
+
+- ask: |-
+    The first month of a report has no previous month, so its `change` is `NULL`. Why don't we show a zero instead?
+  one_of:
+    - "PostgreSQL can't store a zero in a column with decimals."
+    - "A zero would make the query fail."
+    - "`NULL` and zero mean the same thing."
+    - "A change of zero would mean that sales stayed exactly the same. We simply don't know how much they changed."
+  answer: "A change of zero would mean that sales stayed exactly the same. We simply don't know how much they changed."
+
+- ask: |-
+    Why do we need `ORDER BY month_start` inside `OVER` when we use `LAG`?
+  one_of:
+    - "It makes the query run faster."
+    - "It removes the months without sales."
+    - "It rounds the result."
+    - "Otherwise PostgreSQL wouldn't know which month comes first, and \"the previous row\" wouldn't mean anything."
+  answer: "Otherwise PostgreSQL wouldn't know which month comes first, and \"the previous row\" wouldn't mean anything."
+
+- ask: |-
+    Imagine a table called `monthly` in which January 2026 is missing.
+
+    ```text
+     month_start | sales
+    -------------+-------
+     2025-12-01  |   200
+     2026-02-01  |   180
+    ```
+
+    `LAG` looks at the previous row, not at the previous month. What does `previous_sales` contain on the row for February 2026?
+
+    ```sql
+    SELECT month_start, sales,
+           LAG(sales) OVER (ORDER BY month_start) AS previous_sales
+    FROM monthly;
+    ```
+  one_of:
+    - "`200`. February is compared with December."
+    - "`NULL`, because January is missing."
+    - "`0`"
+    - "`180`"
+  answer: "`200`. February is compared with December."
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    What does `previous_sales` contain for West in January 2026?
+
+    ```sql
+    SELECT region, month_start,
+           LAG(sales) OVER (
+               PARTITION BY region ORDER BY month_start
+           ) AS previous_sales
+    FROM monthly
+    WHERE month_start >= DATE '2026-01-01';
+    ```
+  one_of:
+    - "`200`"
+    - "`120`"
+    - "`0`"
+    - "`NULL`"
+  answer: "`NULL`"
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    This time `LAG` is calculated in a CTE, and the outer query filters the finished result. What does `previous_sales` contain for West in January 2026?
+
+    ```sql
+    WITH compared AS (
+        SELECT region, month_start, sales,
+               LAG(sales) OVER (
+                   PARTITION BY region ORDER BY month_start
+               ) AS previous_sales
+        FROM monthly
+    )
+    SELECT region, month_start, previous_sales
+    FROM compared
+    WHERE month_start >= DATE '2026-01-01';
+    ```
+  one_of:
+    - "`200`"
+    - "`120`"
+    - "`0`"
+    - "`NULL`"
+  answer: "`200`"
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    We want the change from the previous month for each region, including January. Which choices help us do that?
+  any_of:
+    - "Use `PARTITION BY region` inside `OVER`."
+    - "Use `ORDER BY sales DESC` inside `OVER`."
+    - "Keep December until we've calculated `LAG` in date order."
+    - "Subtract the previous month's sales from the current month's sales."
+  answer: ["Use `PARTITION BY region` inside `OVER`.","Keep December until we've calculated `LAG` in date order.","Subtract the previous month's sales from the current month's sales."]

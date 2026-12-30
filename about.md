@@ -1,6 +1,6 @@
 # SQL Hero
 
-![SQL Hero — A caped cat wields the primary key against a spreadsheet monster.](assets/sql-hero.png)
+![SQL Hero — The Primary Key. An orange tabby carries a key across the rooftops towards a database.](assets/sql-hero.webp)
 
 Learn SQL by helping Superstore move its data from Excel to PostgreSQL.
 

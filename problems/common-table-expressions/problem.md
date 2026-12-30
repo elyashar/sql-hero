@@ -10,7 +10,7 @@ Let's calculate a separate average for each category. Before we do that, let's s
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ```sql
 WITH order_totals AS (
@@ -37,7 +37,7 @@ Notice where the semicolon goes. This is **one SQL statement**. Once it's finish
 
 Remember those product codes we found in Excel that belonged to more than one product? Let's have a look at one of them.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat examines a clue with a magnifying glass."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 ```sql
 SELECT product_name, SUM(quantity) AS units
@@ -88,7 +88,7 @@ Each row represents one product. If a customer ordered five notebooks, that purc
 
 ### Step 2 — Calculate the averages
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat points at the screen, inviting you to have a go."></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Keep the CTE and replace the final `SELECT` query, including its `ORDER BY` and `LIMIT` clauses. Group the products by `category` and return these three columns in order.
 
@@ -106,7 +106,7 @@ Put `CREATE OR REPLACE VIEW reports.category_benchmarks AS` **before** `WITH`. A
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks the boxes on a checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```sql
 SELECT *

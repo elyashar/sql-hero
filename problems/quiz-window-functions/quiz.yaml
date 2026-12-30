@@ -1,0 +1,244 @@
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    How many rows does each of these queries return?
+
+    ```sql
+    SELECT region, SUM(sales) AS total
+    FROM monthly
+    GROUP BY region;
+
+    SELECT region, month_start, sales,
+           SUM(sales) OVER (PARTITION BY region) AS total
+    FROM monthly;
+    ```
+  one_of:
+    - "`2` and `6`. `GROUP BY` leaves one row per region, and the window function keeps every row."
+    - "`2` and `2`."
+    - "`6` and `6`."
+    - "`6` and `2`. The window function leaves one row per region."
+  answer: "`2` and `6`. `GROUP BY` leaves one row per region, and the window function keeps every row."
+
+- ask: |-
+    What does a window function such as `SUM(sales) OVER ()` give us that `GROUP BY` doesn't?
+  one_of:
+    - "A total that's saved in the table."
+    - "The total and the individual rows at the same time."
+    - "A faster way of adding up numbers."
+    - "A total without `NULL`s."
+  answer: "The total and the individual rows at the same time."
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    `OVER ()` tells PostgreSQL to do the calculation across all the rows of the query. What does the `total` column show on the row for West in January 2026?
+
+    ```sql
+    SELECT region, month_start, sales,
+           SUM(sales) OVER () AS total
+    FROM monthly;
+    ```
+  one_of:
+    - "`120`"
+    - "`500`"
+    - "`900`"
+    - "`270`"
+  answer: "`900`"
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    This time the query has a `WHERE` clause. What does the `total` column show on each of its rows?
+
+    ```sql
+    SELECT region, month_start, sales,
+           SUM(sales) OVER () AS total
+    FROM monthly
+    WHERE region = 'West';
+    ```
+  one_of:
+    - "`900`, the total of the whole table."
+    - "`500`, the total of the rows left by `WHERE`."
+    - "`400`, the total of the rows removed by `WHERE`."
+    - "The sales of each row."
+  answer: "`500`, the total of the rows left by `WHERE`."
+
+- ask: |-
+    What does `PARTITION BY region` do inside `OVER`?
+  one_of:
+    - "It sorts the results by region."
+    - "It removes the repeated regions."
+    - "It returns one row per region."
+    - "It puts the rows with the same region together for the calculation, so each row gets its own region's result."
+  answer: "It puts the rows with the same region together for the calculation, so each row gets its own region's result."
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    What will we see for East in January 2026?
+
+    ```sql
+    SELECT region, month_start, sales,
+           SUM(sales) OVER (PARTITION BY region) AS total
+    FROM monthly;
+    ```
+  one_of:
+    - "`sales = 150` and `total = 900`"
+    - "A single row for East with `sales = 400`"
+    - "`sales = 150` and `total = 150`"
+    - "`sales = 150` and `total = 400`"
+  answer: "`sales = 150` and `total = 400`"
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    The `LIMIT` only affects how many rows we see. What does this query return?
+
+    ```sql
+    SELECT region, month_start, sales,
+           SUM(sales) OVER (PARTITION BY region) AS total
+    FROM monthly
+    ORDER BY month_start, region
+    LIMIT 1;
+    ```
+  one_of:
+    - "East in December 2025, with `sales = 100` and `total = 400`"
+    - "East in December 2025, with `sales = 100` and `total = 100`"
+    - "East in December 2025, with `sales = 100` and `total = 900`"
+    - "One row for each region"
+  answer: "East in December 2025, with `sales = 100` and `total = 400`"
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    East's three months have an average of 133.33. What does the `average` column show for East in this query?
+
+    ```sql
+    SELECT region, month_start, sales,
+           AVG(sales) OVER (PARTITION BY region) AS average
+    FROM monthly
+    WHERE month_start >= '2026-01-01';
+    ```
+  one_of:
+    - "`133.33`. The window always uses the whole table."
+    - "`150`. `WHERE` removed December before the average was calculated."
+    - "`100`, the sales of December."
+    - "`NULL`"
+  answer: "`150`. `WHERE` removed December before the average was calculated."
+
+- ask: |-
+    In a `SELECT` that has a `WHERE` clause and a window function, which one does PostgreSQL apply first?
+  one_of:
+    - "The window function. `WHERE` filters its results afterwards."
+    - "Whichever is written first."
+    - "`WHERE`. The window function only sees the rows that are left."
+    - "Both at the same time."
+  answer: "`WHERE`. The window function only sees the rows that are left."
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    East's average is 133.33 and West's is 166.67. The CTE calculates them first, and the outer query filters afterwards. How many rows does this query return?
+
+    ```sql
+    WITH compared AS (
+        SELECT *,
+               AVG(sales) OVER (PARTITION BY region) AS average
+        FROM monthly
+    )
+    SELECT region, month_start, sales
+    FROM compared
+    WHERE sales > average;
+    ```
+  one_of:
+    - "`2`"
+    - "`3`"
+    - "`4`"
+    - "`6`"
+  answer: "`4`"
+
+- ask: |-
+    How do we write two CTEs in the same statement?
+  one_of:
+    - "We write `WITH` once and separate the two CTEs with a comma."
+    - "We write `WITH` in front of each of them."
+    - "We separate them with a semicolon."
+    - "We can't. A statement can only have one CTE."
+  answer: "We write `WITH` once and separate the two CTEs with a comma."

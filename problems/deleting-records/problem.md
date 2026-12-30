@@ -8,7 +8,7 @@ Open the **Orders** worksheet in your [Superstore Excel workbook](../../download
 
 Now imagine a colleague has been testing the migration using Melanie's details. Just as you're about to add her to the database, you receive the following email.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** IT Department\
 > **Subject:** Please remove my test customer
@@ -27,7 +27,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's recreate the situation described in the email. We'll add Melanie's real record and our colleague's test record in a single statement. The second row is **made up for this exercise**.
 
@@ -58,7 +58,7 @@ WHERE name = 'Melanie Seite';
 (2 rows)
 ```
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Same name, same segment, two different customer IDs. What would happen if we used this very same `WHERE` clause to delete the test record? 😱
 
@@ -76,7 +76,7 @@ Notice that we don't need to specify any column names after `DELETE`. When we de
 > [!WARNING]
 > Without a `WHERE` clause, `DELETE` removes **every row** from the table. The table itself, along with its columns and constraints, would still exist. It would just be empty!
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Your turn!
 
@@ -103,7 +103,7 @@ Perfect! We've found exactly one record and its ID matches the one our colleague
 
 Can you turn the previous query into a `DELETE` statement? Keep the `WHERE` clause exactly as it is.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Here's what your statement should look like. If you've already deleted the test record, skip this command.
 
@@ -139,7 +139,7 @@ FROM customers
 WHERE name = 'Melanie Seite';
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  customer_id |     name      | segment
@@ -156,6 +156,6 @@ There she is! Take a moment to compare her customer ID with **Row ID 17** in the
 
 What if we'd accidentally deleted Melanie's real record? Could we press **Ctrl+Z** and get it back? 🤔
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 In the next lesson, we'll learn how to inspect the results of a change **before** deciding whether to keep it.

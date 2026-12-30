@@ -2,7 +2,7 @@
 
 Remember the **32 product codes** we found with more than one product name? We decided to keep the original information until we could investigate further. This time, Superstore has given us a rule we can use to correct a problem ourselves.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Shipping Department\
 > **Subject:** We're missing a few zeros!
@@ -23,7 +23,7 @@ Let's connect to Superstore and compare two entries from our staging table.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ```sql
 SELECT row_id, city, postal_code
@@ -60,7 +60,7 @@ WHERE country = 'United States'
 (1 row)
 ```
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 That's **438 rows**. Does that mean we've found 438 different postal codes? Remember that several customers can live in the same area and a single order can appear on several rows.
 
@@ -109,7 +109,7 @@ UPDATE 438
 > [!WARNING]
 > The **438** in the response should match the number of rows you found before the update. If the numbers don't match, execute `ROLLBACK;` and check your condition before trying again.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Check your work
 
@@ -139,7 +139,7 @@ WHERE country = 'United States'
   AND LENGTH(postal_code) = 4;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  count
@@ -164,4 +164,4 @@ We've corrected the entries in `staging.orders`. The original workbook and the C
 
 What if the workbook told us that **four different customers placed the very same order**? Would we be able to fix that with an `UPDATE` statement as well?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>

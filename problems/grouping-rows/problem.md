@@ -2,7 +2,7 @@
 
 Our numbers have caused quite a stir on the Finance floor. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Finance Department\
 > **Subject:** Do our discounts pay off?
@@ -17,7 +17,7 @@ Our numbers have caused quite a stir on the Finance floor. 📩
 
 Superstore offers twelve different discounts. With what we know so far, that's twelve queries, each with a different `WHERE` clause.
 
-<p align="center"><img src="../../assets/endless-inserts-cat.png" width="350" alt="The SQL Hero cat has grown a long white beard while typing one INSERT statement after another."></p>
+<p align="center"><img src="../../assets/endless-inserts-cat.webp" width="350" alt="The tabby falls asleep at the keyboard after typing INSERT over and over."></p>
 
 There must be a better way!
 
@@ -29,13 +29,13 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's start with something smaller. Our customers belong to one of three segments. How many customers are there in each?
 
 Imagine printing every customer on a sheet of paper and sorting the sheets into **three piles**, one for each segment. Once the piles are ready, we'd only need to count the sheets in each of them.
 
-<p align="center"><img src="../../assets/segments-cat.png" width="360" alt="The exhausted SQL Hero cat slumps over three piles of paperwork labelled Consumer, Corporate and Home Office."></p>
+<p align="center"><img src="../../assets/segments-cat.webp" width="360" alt="The tabby rests on three stacks of records labelled Consumer, Corporate and Home Office."></p>
 
 That's exactly what `GROUP BY` does.
 
@@ -132,7 +132,7 @@ LINE 1: SELECT category, sub_category, COUNT(*) AS products
                          ^
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 That's the error we ran into at the end of the previous lesson, and now it makes sense. We've asked for one row per category, but the **Furniture** pile contains bookcases, chairs, furnishings and tables. Which sub-category should PostgreSQL show?
 
@@ -184,7 +184,7 @@ Do you remember the order in which PostgreSQL processes a query? `GROUP BY` has 
 
 Time to answer Finance. For every discount, they'd like the number of order lines, the total sales and the total profit.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Write a query that groups our order items by `discount`. Round both amounts to **two decimal places** and name your columns as follows.
 
@@ -206,7 +206,7 @@ Once you're happy with your results, save them as `reports.profit_by_discount` u
 SELECT * FROM reports.profit_by_discount ORDER BY discount;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  discount | lines | total_sales | total_profit
@@ -236,6 +236,6 @@ If your table doesn't look right, remove it with `DROP TABLE reports.profit_by_d
 
 Finance now knows **which discounts** are costing us money. Their next question is easy to guess. Which **orders** are responsible for the biggest losses?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 We know how to calculate the total profit of every order. But how do we keep only the orders that lost more than 1,000 dollars? `WHERE` removes rows **before** the groups are made, when there are no totals to look at yet. We'll need a new clause for that.

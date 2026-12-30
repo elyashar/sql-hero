@@ -2,7 +2,7 @@
 
 Do you remember the five Harry Olsons we discovered when discussing primary keys? Well, Harry's back! 😅
 
-<p align="center"><img src="../../assets/five-harry-olsons.png" width="310" alt="The SQL Hero cat stares in disbelief at five rows that all say Harry Olson."></p>
+<p align="center"><img src="../../assets/five-harry-olsons.webp" width="310" alt="The tabby finds five rows with the same name, Harry Olson."></p>
 
 We know that Superstore can have several customers with the same name. But each order in our database must belong to exactly **one customer**. Let's find out whether the workbook agrees with us.
 
@@ -14,7 +14,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 We counted **10,194 rows** in `staging.orders`. How many different order IDs do those rows represent? We can ask PostgreSQL to count each ID just once using [`DISTINCT`](https://www.postgresql.org/docs/17/sql-expressions.html#SYNTAX-AGGREGATES).
 
@@ -35,7 +35,7 @@ That's **5,111 order IDs**. Now we'd like to ask a slightly different question. 
 
 Imagine putting all the rows for one order on a pile, then repeating the process for every other order. We'd end up with 5,111 piles of paper. Fortunately, PostgreSQL can do the sorting out for us!
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Execute the following query. We'll take it apart in a minute.
 
@@ -87,13 +87,13 @@ Same order, same name, **four different customer IDs**. If we'd counted distinct
 > [!WARNING]
 > Choosing the first customer ID would give us a perfectly valid foreign key. It might also give us the wrong customer. The workbook alone doesn't tell us which Harry placed the order.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Your turn!
 
 Try retrieving the rows belonging to `CA-2026-130494`. Which customer IDs do you see?
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 You should find the same four IDs on **Row IDs 7192 to 7195**. Let's put both orders aside until Superstore can confirm who placed them. We'll save the results of our query in a new table using [`CREATE TABLE AS`](https://www.postgresql.org/docs/17/sql-createtableas.html).
 
@@ -117,7 +117,7 @@ What does `SELECT 2` mean? PostgreSQL created our table and populated it with th
 SELECT * FROM staging.orders_to_review ORDER BY order_id;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
     order_id
@@ -135,4 +135,4 @@ We've saved the IDs of the two orders that need reviewing. All eight original li
 
 We've already added thirteen customers to Superstore. How do we insert the remaining customers without running into a primary key violation every time we come across someone we already know?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>

@@ -7,7 +7,7 @@ Our **PostgreSQL server** is up and running inside our **virtual machine**, but:
 
 We need a **database client**!
 
-<p align="center"><img src="../../assets/client-to-server.png" width="420" alt="The SQL Hero cat plugs a cable from a laptop running psql into the PostgreSQL server."></p>
+<p align="center"><img src="../../assets/client-to-server.webp" width="420" alt="The tabby connects a computer running psql to a PostgreSQL server."></p>
 
 ## Clients and servers
 
@@ -34,7 +34,7 @@ You can also communicate with a database directly from a programming language su
 
 Imagine that Superstore's IT department has just sent you the following email.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** IT Department  
 > **Subject:** Database access
@@ -136,7 +136,7 @@ Type the following command and press **Enter**:
 psql -U postgres -d postgres
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 You should see something similar to this.
 
@@ -149,7 +149,7 @@ postgres=#
 
 🎉 Congratulations! You're connected to PostgreSQL!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 You might have noticed that we didn't specify a **host** or **port**. That's because both the **client** and the **server** are running inside the same virtual machine, so PostgreSQL can use a **local connection**. We've also configured our **learning environment** to allow local connections without a password.
 

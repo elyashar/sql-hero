@@ -2,7 +2,7 @@
 
 1,722 orders from 700 customers. The opening slide is ready, and you know what comes after **how many**, don't you? 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Finance Department\
 > **Subject:** The money slide
@@ -25,7 +25,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 We met `SUM` briefly at the end of the migration, when we made sure that not a single cent had gone missing. It's an aggregate function, just like `COUNT`. Instead of counting the rows, it **adds up** the values of a column.
 
@@ -60,7 +60,7 @@ We've placed one function inside another. PostgreSQL works from the **inside out
 > [!WARNING]
 > Don't do it the other way round! `SUM(ROUND(sales, 2))` rounds every sale before adding it, and 10,186 tiny differences add up. We'd end up with 2,325,452.66 instead of 2,325,452.49. Add first, round last.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## The typical sale
 
@@ -144,7 +144,7 @@ WHERE discount = 0;
 
 Wait a minute. Our full-price sales made a profit of **326,447 dollars**, but our total profit is only 291,966. Where did the rest go?
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Let's look at the other end of the scale, the lines sold with a discount of 50% or more.
 
@@ -181,7 +181,7 @@ But first, they'd like their slide.
 
 Write a query that returns **one row** with the four figures. Once you're happy with it, save the result as `reports.sales_2026` using `CREATE TABLE AS`.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 > [!TIP]
 > There's no date in `order_items`. Remember how we found the lines from 2026 in the year-end review? The year is hiding in the middle of every order ID, so `order_id LIKE '%-2026-%'` will do the trick. And if you don't have a `reports` schema yet, create it first using `CREATE SCHEMA reports;`.
@@ -192,7 +192,7 @@ Write a query that returns **one row** with the four figures. Once you're happy 
 SELECT * FROM reports.sales_2026;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  lines | total_sales | total_profit | average_sale
@@ -220,7 +220,7 @@ LINE 1: SELECT discount, SUM(profit)
                ^
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 PostgreSQL is confused, and it has a point. `SUM(profit)` is **one** value, while `discount` has 10,186 of them. Which one should it show next to the total?
 

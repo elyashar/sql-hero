@@ -1,0 +1,289 @@
+- ask: |-
+    What does `GROUP BY segment` do in this query?
+
+    ```sql
+    SELECT segment, COUNT(*) AS customers
+    FROM customers
+    GROUP BY segment;
+    ```
+  one_of:
+    - "It sorts the customers by segment."
+    - "It puts the rows with the same segment in the same group, and we get one row per group."
+    - "It only keeps the customers that have a segment."
+    - "It deletes the repeated segments from the table."
+  answer: "It puts the rows with the same segment in the same group, and we get one row per group."
+
+- ask: |-
+    Imagine `customers` only contained these five rows.
+
+    ```text
+     customer_id |       name       |   segment
+    -------------+------------------+-------------
+     DP-13000    | Darren Powers    | Consumer
+     PO-19195    | Phillina Ober    | Home Office
+     MB-18085    | Mick Brown       | Consumer
+     ME-17320    | Maria Etezadi    | Home Office
+     VS-21820    | Vivek Sundaresam | Consumer
+    ```
+
+    What does this query return?
+
+    ```sql
+    SELECT segment, COUNT(*) AS customers
+    FROM customers
+    GROUP BY segment;
+    ```
+  one_of:
+    - "One row, with the number 5."
+    - "Two rows: `Consumer` with 3 and `Home Office` with 2."
+    - "Three rows, one for each possible segment."
+    - "Five rows, one for each customer."
+  answer: "Two rows: `Consumer` with 3 and `Home Office` with 2."
+
+- ask: |-
+    How many rows does a query with an aggregate function return?
+  one_of:
+    - "Without `GROUP BY`, one row for the whole table. With `GROUP BY`, one row per group."
+    - "Always one row."
+    - "Always one row for each row of the table."
+    - "Without `GROUP BY`, one row per group. With `GROUP BY`, one row for the whole table."
+  answer: "Without `GROUP BY`, one row for the whole table. With `GROUP BY`, one row per group."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | CA-1     |   100
+          2 | CA-1     |    50
+          3 | CA-2     |   200
+          4 | CA-3     |    30
+          5 | CA-3     |    20
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT order_id, SUM(sales) AS total_sales
+    FROM order_items
+    GROUP BY order_id;
+    ```
+  one_of:
+    - "`1`"
+    - "`3`"
+    - "`5`"
+    - "It fails, because `order_id` isn't inside an aggregate function."
+  answer: "`3`"
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | CA-1     |   100
+          2 | CA-1     |    50
+          3 | CA-2     |   200
+          4 | CA-3     |    30
+          5 | CA-3     |    20
+    ```
+
+    What total does this query show for the order `CA-1`?
+
+    ```sql
+    SELECT order_id, SUM(sales) AS total_sales
+    FROM order_items
+    GROUP BY order_id;
+    ```
+  one_of:
+    - "`50`"
+    - "`100`"
+    - "`150`"
+    - "`400`"
+  answer: "`150`"
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id | quantity
+    --------+----------+----------
+          1 | CA-1     |        2
+          2 | CA-1     |        1
+          3 | CA-2     |        5
+          4 | CA-3     |        1
+          5 | CA-3     |        3
+    ```
+
+    What does this query show for the order `CA-3`?
+
+    ```sql
+    SELECT order_id,
+           COUNT(*) AS lines,
+           SUM(quantity) AS units
+    FROM order_items
+    GROUP BY order_id;
+    ```
+  one_of:
+    - "2 lines and 4 units."
+    - "4 lines and 2 units."
+    - "1 line and 3 units."
+    - "5 lines and 12 units."
+  answer: "2 lines and 4 units."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | CA-1     |   100
+          2 | CA-1     |    50
+          3 | CA-2     |   200
+          4 | CA-3     |    30
+          5 | CA-3     |    20
+    ```
+
+    We can sort the groups by the result of an aggregate function. Which order does this query return?
+
+    ```sql
+    SELECT order_id, SUM(sales) AS total_sales
+    FROM order_items
+    GROUP BY order_id
+    ORDER BY total_sales DESC
+    LIMIT 1;
+    ```
+  one_of:
+    - "`CA-1`"
+    - "`CA-2`"
+    - "`CA-3`"
+    - "All three."
+  answer: "`CA-2`"
+
+- ask: |-
+    Imagine `products` only contained these five rows.
+
+    ```text
+     product_id |  category  | sub_category
+    ------------+------------+--------------
+              1 | Furniture  | Chairs
+              2 | Furniture  | Chairs
+              3 | Furniture  | Tables
+              4 | Technology | Phones
+              5 | Technology | Phones
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT category, COUNT(*) AS products
+    FROM products
+    GROUP BY category;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`2`"
+
+- ask: |-
+    Imagine `products` only contained these five rows.
+
+    ```text
+     product_id |  category  | sub_category
+    ------------+------------+--------------
+              1 | Furniture  | Chairs
+              2 | Furniture  | Chairs
+              3 | Furniture  | Tables
+              4 | Technology | Phones
+              5 | Technology | Phones
+    ```
+
+    This time we group by two columns, so PostgreSQL makes a group for each combination it finds. How many rows does the query return?
+
+    ```sql
+    SELECT category, sub_category, COUNT(*) AS products
+    FROM products
+    GROUP BY category, sub_category;
+    ```
+  one_of:
+    - "`2`"
+    - "`3`"
+    - "`5`"
+    - "`6`"
+  answer: "`3`"
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id | sales | discount
+    --------+----------+-------+----------
+          1 | CA-1     |   100 |        0
+          2 | CA-1     |    50 |      0.2
+          3 | CA-2     |   200 |      0.2
+          4 | CA-3     |    30 |        0
+          5 | CA-3     |    20 |      0.5
+    ```
+
+    We've added a `WHERE` clause. What total does this query show for the order `CA-1`?
+
+    ```sql
+    SELECT order_id, SUM(sales) AS total_sales
+    FROM order_items
+    WHERE discount > 0
+    GROUP BY order_id;
+    ```
+  one_of:
+    - "`150`"
+    - "`100`"
+    - "`50`"
+    - "The order `CA-1` doesn't appear in the result."
+  answer: "`50`"
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id | sales | discount
+    --------+----------+-------+----------
+          1 | CA-1     |   100 |        0
+          2 | CA-1     |    50 |      0.2
+          3 | CA-2     |   200 |      0.2
+          4 | CA-3     |    30 |        0
+          5 | CA-3     |    20 |      0.5
+    ```
+
+    This query fails. Why?
+
+    ```sql
+    SELECT order_id, discount, SUM(sales)
+    FROM order_items
+    GROUP BY order_id;
+    ```
+  one_of:
+    - "Because `SUM` needs an alias."
+    - "Because we can't use `GROUP BY` without `HAVING`."
+    - "Because `order_id` is a text column, and we can only group by numbers."
+    - "Because `discount` isn't in `GROUP BY` and isn't inside an aggregate function."
+  answer: "Because `discount` isn't in `GROUP BY` and isn't inside an aggregate function."
+
+- ask: |-
+    When we use `GROUP BY`, what must be true of every column in the SELECT list?
+  one_of:
+    - "It must be a number."
+    - "It must have an alias."
+    - "It must also appear in `ORDER BY`."
+    - "It must either appear in `GROUP BY` or be used inside an aggregate function."
+  answer: "It must either appear in `GROUP BY` or be used inside an aggregate function."
+
+- ask: |-
+    In which order does PostgreSQL process these clauses?
+  one_of:
+    - "`FROM`, `WHERE`, `GROUP BY`, `SELECT`, `ORDER BY`, `LIMIT`."
+    - "`SELECT`, `FROM`, `WHERE`, `GROUP BY`, `ORDER BY`, `LIMIT`."
+    - "`FROM`, `GROUP BY`, `WHERE`, `SELECT`, `ORDER BY`, `LIMIT`."
+    - "`FROM`, `WHERE`, `SELECT`, `GROUP BY`, `LIMIT`, `ORDER BY`."
+  answer: "`FROM`, `WHERE`, `GROUP BY`, `SELECT`, `ORDER BY`, `LIMIT`."

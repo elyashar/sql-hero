@@ -9,7 +9,7 @@ In the previous lesson, we made sure that every customer has an identifier and a
 
 Both customers have an identifier and a name, so neither of our `NOT NULL` constraints would be violated.
 
-<p align="center"><img src="../../assets/primary-key-cat.png" width="230" alt="The SQL Hero cat raises a giant golden key like a sword."></p>
+<p align="center"><img src="../../assets/primary-key-cat.webp" width="230" alt="The tabby carries a large key in its mouth."></p>
 
 Now imagine we receive an order from customer `DP-13000`. Who placed it? Darren or Phillina? 🤔 We need a way to guarantee that every customer has a **unique identifier**.
 
@@ -27,7 +27,7 @@ Good question! Open the **Orders** worksheet in your Superstore workbook and sea
 
 Wait a minute! Five Harry Olsons? 😱
 
-<p align="center"><img src="../../assets/five-harry-olsons.png" width="310" alt="The SQL Hero cat stares in disbelief at five rows that all say Harry Olson."></p>
+<p align="center"><img src="../../assets/five-harry-olsons.webp" width="310" alt="The tabby finds five rows with the same name, Harry Olson."></p>
 
 Perhaps they're different people who happen to share the same name. Perhaps someone accidentally registered the same customer multiple times. We'd have to investigate further to find out. Either way, we can't reliably identify a customer using their name alone. Besides, people can change their names!
 
@@ -61,7 +61,7 @@ Remember Phillina Ober's order from our very first lesson?
 
 If you search for `PO-19195` throughout the worksheet, you'll find **10 rows corresponding to 5 different orders**. Doesn't that contradict what we've just learned?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Well, think about what each row represents. In the **Orders** worksheet, each row represents a product included in an order. In our `customers` table, each row represents a customer.
 
@@ -118,7 +118,7 @@ Imagine Superstore launches a loyalty programme. Customers can sign up voluntari
 
 We now have two pieces of information that should be unique. However, we've just learned that a table can only have one primary key. How do we enforce uniqueness on another column?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 That's where the [**`UNIQUE` constraint**](https://www.postgresql.org/docs/17/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE) comes into play.
 
@@ -155,7 +155,7 @@ We won't be implementing the loyalty programme just yet. Let's get back to our a
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ### Step 2 — Inspect the customers table
 
@@ -226,7 +226,7 @@ When we create a **primary key**, PostgreSQL automatically creates a **unique in
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 Your `customers` table should now have the following structure.
 
@@ -249,6 +249,6 @@ We've made sure that every customer has a unique identifier and a name. But ther
 
 What prevents someone from accidentally entering `Comsumer`, `Home Ofice` or even `Banana`? 🍌
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 In the next lesson, we'll discover the **`CHECK` constraint**.

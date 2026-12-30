@@ -9,7 +9,7 @@ We sold 27 DMI bookcases and 15 Sauder bookcases. We also know that the average 
 
 There's a little problem. When we used `GROUP BY category` in the previous lesson, all 383 Furniture products disappeared into a single row. How do we keep them?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 ## Keeping the individual rows
 
@@ -17,7 +17,7 @@ There's a little problem. When we used `GROUP BY category` in the previous lesso
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's use a much smaller example first. Remember the three items in Phillina's order? Try this.
 
@@ -94,7 +94,7 @@ ORDER BY units DESC;
 
 Why did we leave the `WHERE` clause until the end? Try moving it inside `compared`, immediately after `FROM product_totals`. What average do you get?
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat points at the screen, inviting you to have a go."></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 **21.00**! We've accidentally thrown away the other 381 Furniture products before calculating the average. PostgreSQL applies `WHERE` before calculating window functions in the same `SELECT`. The extra CTE lets us calculate the average first and filter the result afterwards.
 
@@ -108,7 +108,7 @@ Sales would like a list of **all the products that sold more units than the aver
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks the boxes on a checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```sql
 SELECT category, COUNT(*) AS products

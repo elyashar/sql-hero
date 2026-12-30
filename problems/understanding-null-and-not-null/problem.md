@@ -21,7 +21,7 @@ Everything looks good, right? Well, imagine Superstore receives the following cu
 
 Something's missing. We don't know the name of the third customer, and we don't know which segment Jane Doe belongs to! 😱 How do we represent missing information in a relational database?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 ## What's NULL?
 
@@ -65,7 +65,7 @@ Connect to your Superstore database.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Execute the following query.
 
@@ -150,7 +150,7 @@ A [**constraint**](https://www.postgresql.org/docs/17/ddl-constraints.html) is a
 - A product's price cannot be negative.
 - An order must contain at least one product.
 
-<p align="center"><img src="../../assets/constraints-cat.png" width="340" alt="The SQL Hero cat accepts Ana and stops a customer record with a NULL name."></p>
+<p align="center"><img src="../../assets/constraints-cat.webp" width="340" alt="A check mark accepts Ana as a name. A cross rejects NULL."></p>
 
 PostgreSQL provides several types of constraints that help us enforce rules like these. Let's start with one of the simplest.
 
@@ -235,7 +235,7 @@ From now on, PostgreSQL will reject any attempt to store a null value in either 
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 Your table should now have the following structure.
 
@@ -252,6 +252,6 @@ customers
 
 We've made sure that every customer has an identifier and a name. But what prevents us from accidentally assigning the same identifier to two different customers?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Absolutely nothing. Yet! In the next lesson, we'll discover **primary keys** and **unique constraints**.

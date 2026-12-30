@@ -2,7 +2,7 @@
 
 Finance has been reading our reports again. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Finance Department\
 > **Subject:** What on earth did we sell?
@@ -25,7 +25,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 The recipe is the same as in the previous lesson. Only the tables and the key are different.
 
@@ -52,7 +52,7 @@ ORDER BY i.row_id;
 
 A lamp, a wall clock, some highlighters, staples, paper, a printer... and a **videoconferencing unit** sold at half price. 😱 That's 22,638 dollars in sales and a loss of 1,811 dollars on a single line.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Mystery solved! And we didn't need to look up a single product ID.
 
@@ -60,7 +60,7 @@ Mystery solved! And we didn't need to look up a single product ID.
 
 Four of our tables describe a sale, and each of them points to the next one.
 
-<p align="center"><img src="../../assets/phillinas-order.png" width="470" alt="Follow the line from customers to orders to order_items. Phillina has one order with three items, and the SQL Hero cat celebrates."></p>
+<p align="center"><img src="../../assets/phillinas-order.webp" width="470" alt="One customer, Phillina, places one order containing three items. The line connects customers, orders and order_items."></p>
 
 We drew this picture when we designed our database. Let's add the catalogue to it.
 
@@ -186,7 +186,7 @@ ORDER BY o.order_date, p.name;
 
 Much better!
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 > [!WARNING]
 > A table can't have two columns with the same name. If we tried to save the first version of our query using `CREATE TABLE AS`, PostgreSQL would refuse and tell us that column "name" was specified more than once.
@@ -195,7 +195,7 @@ Much better!
 
 Finance is waiting for the lines that cost us the most.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Write a query that returns every order line with a profit **below -1000**. You'll need all four tables. Name your columns as follows.
 
@@ -220,7 +220,7 @@ ORDER BY profit
 LIMIT 5;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  order_date |    customer    |                  product                  | quantity |  profit
@@ -243,6 +243,6 @@ If your table doesn't look right, remove it with `DROP TABLE reports.worst_lines
 
 Scroll through your 22 lines. 3D printers, binding systems, conference tables... Is there a pattern?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Reading lines one by one won't tell us. We need **totals** per category, and here's the catch. The profit lives in `order_items`, and the category lives in `products`. In the next lesson, we'll combine our joins with `GROUP BY`.

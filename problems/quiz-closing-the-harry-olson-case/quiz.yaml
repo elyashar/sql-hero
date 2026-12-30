@@ -1,0 +1,306 @@
+- ask: |-
+    Imagine a worksheet with two orders. Each of them has two lines, and the lines name different customers.
+
+    **staging.lines**
+
+    ```text
+     row_id | order_id | customer_id | order_date
+    --------+----------+-------------+------------
+          1 | O7       | C1          | 2025-06-12
+          2 | O7       | C2          | 2025-06-12
+          3 | O8       | C1          | 2026-03-16
+          4 | O8       | C2          | 2026-03-16
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT DISTINCT order_id, customer_id, order_date
+    FROM staging.lines;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`4`"
+
+- ask: |-
+    Imagine a worksheet with two orders. Each of them has two lines, and the lines name different customers.
+
+    **staging.lines**
+
+    ```text
+     row_id | order_id | customer_id | order_date
+    --------+----------+-------------+------------
+          1 | O7       | C1          | 2025-06-12
+          2 | O7       | C2          | 2025-06-12
+          3 | O8       | C1          | 2026-03-16
+          4 | O8       | C2          | 2026-03-16
+    ```
+
+    We know that both orders were placed by `C1`, so we write the customer ID ourselves. How many rows does this query return?
+
+    ```sql
+    SELECT DISTINCT order_id, 'C1' AS customer_id, order_date
+    FROM staging.lines;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`2`"
+
+- ask: |-
+    A `SELECT` list doesn't have to contain columns only. What does `'C1' AS customer_id` do in this query?
+
+    ```sql
+    SELECT order_id, 'C1' AS customer_id
+    FROM staging.lines;
+    ```
+  one_of:
+    - "It's a fixed value. PostgreSQL repeats `C1` on every row, in a column called `customer_id`."
+    - "It only keeps the rows whose customer ID is `C1`."
+    - "It changes the customer ID to `C1` in the `staging.lines` table."
+    - "It renames the `C1` column to `customer_id`."
+  answer: "It's a fixed value. PostgreSQL repeats `C1` on every row, in a column called `customer_id`."
+
+- ask: |-
+    Imagine a worksheet with two orders. Each of them has two lines, and the lines name different customers.
+
+    **staging.lines**
+
+    ```text
+     row_id | order_id | customer_id | order_date
+    --------+----------+-------------+------------
+          1 | O7       | C1          | 2025-06-12
+          2 | O7       | C2          | 2025-06-12
+          3 | O8       | C1          | 2026-03-16
+          4 | O8       | C2          | 2026-03-16
+    ```
+
+    `order_id` is the primary key of `orders`. Why does this statement fail?
+
+    ```sql
+    INSERT INTO orders (order_id, customer_id, order_date)
+    SELECT DISTINCT order_id, customer_id, order_date
+    FROM staging.lines;
+    ```
+  one_of:
+    - "`INSERT` can't be combined with `SELECT`."
+    - "`DISTINCT` can't be used with three columns."
+    - "The query returns each order twice, once for each customer, and a primary key doesn't accept the same order ID twice."
+    - "A table in `staging` can't be copied into another schema."
+  answer: "The query returns each order twice, once for each customer, and a primary key doesn't accept the same order ID twice."
+
+- ask: |-
+    Imagine a worksheet with two orders. Each of them has two lines, and the lines name different customers.
+
+    **staging.lines**
+
+    ```text
+     row_id | order_id | customer_id | order_date
+    --------+----------+-------------+------------
+          1 | O7       | C1          | 2025-06-12
+          2 | O7       | C2          | 2025-06-12
+          3 | O8       | C1          | 2026-03-16
+          4 | O8       | C2          | 2026-03-16
+    ```
+
+    The `orders` table is empty, and customer `C1` exists. How does PostgreSQL answer this statement?
+
+    ```sql
+    INSERT INTO orders (order_id, customer_id, order_date)
+    SELECT DISTINCT order_id, 'C1', order_date
+    FROM staging.lines;
+    ```
+  one_of:
+    - "`INSERT 0 1`"
+    - "`INSERT 0 2`"
+    - "`INSERT 0 4`"
+    - "With an error, because `'C1'` isn't a column."
+  answer: "`INSERT 0 2`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **staging.lines**
+
+    ```text
+     row_id | order_id
+    --------+----------
+          1 | O7
+          2 | O7
+          3 | O8
+          4 | O9
+    ```
+
+    **staging.to_review**
+
+    ```text
+     order_id
+    ----------
+     O7
+     O8
+    ```
+
+    Which orders does this query return?
+
+    ```sql
+    SELECT DISTINCT order_id
+    FROM staging.lines
+    WHERE order_id IN (
+        SELECT order_id FROM staging.to_review
+    );
+    ```
+  any_of:
+    - "`O7`"
+    - "`O8`"
+    - "`O9`"
+  answer: ["`O7`","`O8`"]
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **staging.lines**
+
+    ```text
+     row_id | order_id
+    --------+----------
+          1 | O7
+          2 | O7
+          3 | O8
+          4 | O9
+    ```
+
+    **staging.to_review**
+
+    ```text
+     order_id
+    ----------
+     O7
+     O8
+    ```
+
+    During the migration we wrote `NOT IN`, to leave the orders under review behind. Which orders does this query return?
+
+    ```sql
+    SELECT DISTINCT order_id
+    FROM staging.lines
+    WHERE order_id NOT IN (
+        SELECT order_id FROM staging.to_review
+    );
+    ```
+  any_of:
+    - "`O7`"
+    - "`O8`"
+    - "`O9`"
+  answer: ["`O9`"]
+
+- ask: |-
+    We're about to insert two orders into `orders` and their eight lines into `order_items`. We want both changes or neither. What do we do?
+  one_of:
+    - "We run `BEGIN;` first, and `COMMIT;` only when both inserts have worked."
+    - "We run both inserts as fast as we can."
+    - "We insert the lines first, because there are more of them."
+    - "We run `COMMIT;` before each insert."
+  answer: "We run `BEGIN;` first, and `COMMIT;` only when both inserts have worked."
+
+- ask: |-
+    Inside a transaction, we insert two orders and their eight lines. Then we compare our totals with the workbook's, and they don't match. We run `ROLLBACK;`. What's left of our two inserts?
+  one_of:
+    - "The two orders, because they were inserted first."
+    - "The eight lines, because they were inserted last."
+    - "Nothing. Neither the orders nor the lines are kept."
+    - "Everything. `ROLLBACK` only undoes a `DELETE`."
+  answer: "Nothing. Neither the orders nor the lines are kept."
+
+- ask: |-
+    Imagine our database only contained these rows. `orders.customer_id` has a foreign key that points to `customers`.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+-------
+     C1          | Harry
+     C2          | Harry
+     C3          | Ana
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O7       | C1
+     O8       | C1
+     O9       | C3
+    ```
+
+    Why does this statement fail?
+
+    ```sql
+    DELETE FROM customers
+    WHERE customer_id = 'C1';
+    ```
+  one_of:
+    - "Two customers are called Harry, and PostgreSQL doesn't know which one we mean."
+    - "A `DELETE` needs a transaction."
+    - "`customer_id` is a primary key, and rows with a primary key can't be deleted."
+    - "`C1` still has orders, and the foreign key doesn't let us delete a customer that an order points to."
+  answer: "`C1` still has orders, and the foreign key doesn't let us delete a customer that an order points to."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+-------
+     C1          | Harry
+     C2          | Harry
+     C3          | Ana
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O7       | C1
+     O8       | C1
+     O9       | C3
+    ```
+
+    We'd like to remove the customers who never placed an order. How does PostgreSQL answer this statement?
+
+    ```sql
+    DELETE FROM customers
+    WHERE customer_id NOT IN (
+        SELECT customer_id FROM orders
+    );
+    ```
+  one_of:
+    - "`DELETE 0`"
+    - "`DELETE 1`"
+    - "`DELETE 2`"
+    - "`DELETE 3`"
+  answer: "`DELETE 1`"
+
+- ask: |-
+    What's the difference between these two statements?
+
+    ```sql
+    DELETE FROM staging.orders_to_review;
+
+    DROP TABLE staging.orders_to_review;
+    ```
+  one_of:
+    - "`DELETE` removes the rows and leaves an empty table. `DROP TABLE` removes the table itself."
+    - "`DELETE` removes the table itself. `DROP TABLE` removes the rows and leaves an empty table."
+    - "None. They're two ways of writing the same thing."
+    - "`DROP TABLE` can be undone and `DELETE` can't."
+  answer: "`DELETE` removes the rows and leaves an empty table. `DROP TABLE` removes the table itself."

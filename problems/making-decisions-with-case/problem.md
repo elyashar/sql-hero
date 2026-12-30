@@ -10,7 +10,7 @@ Finance would like to know which orders made a profit, which lost money and whic
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ```sql
 SELECT order_id, sales, profit
@@ -45,7 +45,7 @@ GROUP BY order_id;
 
 We made a little over $10. We need to decide what to call the order **after** adding up its items. How do we get PostgreSQL to make that decision for us?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 ## When this happens, do that
 
@@ -105,7 +105,7 @@ Zero is a loss? The first condition already includes zero, so PostgreSQL never g
 
 ## Your turn!
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat points at the screen, inviting you to have a go."></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Create a view called `reports.order_results` with one row per order. Use the `profit` column from `reports.workbook`.
 
@@ -120,7 +120,7 @@ Create a view called `reports.order_results` with one row per order. Use the `pr
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks the boxes on a checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```sql
 SELECT *
@@ -159,4 +159,4 @@ ORDER BY orders DESC;
 
 The directors are about to congratulate the regional managers on their biggest jumps in sales. There's just one thing they'd like us to check first. Did those months actually make money?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>

@@ -2,7 +2,7 @@
 
 You've spent the week answering questions from Sales, Finance, Logistics, Customer Service and Marketing. Word has reached the top floor. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Management\
 > **Subject:** Year-end review
@@ -29,7 +29,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 You should have a schema called `reports`. Use `\dn` to list your schemas. If it's missing, create it using `CREATE SCHEMA reports;`.
 
@@ -58,7 +58,7 @@ Once you're happy with your results, save them as `reports.express_december`.
 
 Take a look at the columns in `order_items` using `\d order_items`. There's no date in there! How are we supposed to know which lines belong to 2026?
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Retrieve a few order IDs and study them carefully. Notice anything about the middle part? Write a query that counts the order lines from 2026 using a **pattern**.
 
@@ -68,7 +68,7 @@ You should find **3,375 lines**. Did you get 3,376? One order from 2025 happens 
 
 Add the remaining conditions to your query. Calculate the price per unit, round it to two decimal places and name the column `unit_price`.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 ### Step 5 — Save your second report
 
@@ -111,7 +111,7 @@ ORDER BY sales DESC
 LIMIT 5;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  row_id |    order_id    |  sales   | discount | unit_price
@@ -132,6 +132,6 @@ Recognise any of those row IDs? Four of them also appear in the list of our **wo
 
 Every question we've answered in this section was about **individual rows**. The biggest sale. The slowest order. The worst margin. But what if Management asked how much we sold in 2026 **altogether**? Or which month was our busiest?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
-Before we start adding things up, let's put everything we've learned about asking questions to the test!
+It's time to start adding things up!

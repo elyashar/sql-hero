@@ -1,0 +1,322 @@
+- ask: |-
+    Every order sent to Texas belongs to the Central region. Where should the region be stored?
+  one_of:
+    - "In a `region` column in `orders`, repeated on every order."
+    - "In `states`, once for each state."
+    - "In both tables, to be on the safe side."
+    - "Nowhere. We can work it out from the customer's name."
+  answer: "In `states`, once for each state."
+
+- ask: |-
+    Before we add a column, which question should we ask ourselves?
+  one_of:
+    - "What does its value depend on? A fact belongs in the table of the thing it describes."
+    - "Which table has the fewest columns?"
+    - "Which table did we create last?"
+    - "Which table has the most rows?"
+  answer: "What does its value depend on? A fact belongs in the table of the thing it describes."
+
+- ask: |-
+    Roxanne Rodriguez is the manager of the Central region, which contains 14 states. Where does her name belong?
+  one_of:
+    - "In `states`, on each of the 14 states."
+    - "In `orders`, on every order sent to the Central region."
+    - "In `regions`, once. She's the manager of the region, not of each state or each order."
+    - "In `customers`, next to each customer of the region."
+  answer: "In `regions`, once. She's the manager of the region, not of each state or each order."
+
+- ask: |-
+    We look for a state that appears in more than one region, and the query returns no rows. What does that tell us?
+
+    ```sql
+    SELECT state_province
+    FROM staging.orders
+    GROUP BY state_province
+    HAVING COUNT(DISTINCT region) > 1;
+    ```
+  one_of:
+    - "The worksheet doesn't have a `region` column."
+    - "Every order was sent to the same region."
+    - "The query has a mistake, because a `HAVING` clause can't return zero rows."
+    - "Every state belongs to exactly one region, so the region is a fact about the state."
+  answer: "Every state belongs to exactly one region, so the region is a fact about the state."
+
+- ask: |-
+    The `regions` table doesn't exist yet. Why does this statement fail?
+
+    ```sql
+    CREATE TABLE states (
+        state_province TEXT PRIMARY KEY,
+        country TEXT NOT NULL,
+        region TEXT NOT NULL REFERENCES regions (region)
+    );
+    ```
+  one_of:
+    - "The foreign key points to `regions`, and a table has to exist before another one can point to it."
+    - "A table can't have a primary key and a foreign key."
+    - "`REFERENCES` can only be used with numbers."
+    - "Two columns of a table can't both be `NOT NULL`."
+  answer: "The foreign key points to `regions`, and a table has to exist before another one can point to it."
+
+- ask: |-
+    Imagine `regions` is empty and the worksheet contains these rows.
+
+    **staging.people**
+
+    ```text
+     regional_manager  | region
+    -------------------+---------
+     Roxanne Rodriguez | Central
+     Chuck Magee       | East
+     Sadie Pawthorne   | West
+    ```
+
+    The names of the columns don't match. What happens when we run this statement?
+
+    ```sql
+    INSERT INTO regions (region, manager)
+    SELECT region, regional_manager
+    FROM staging.people;
+    ```
+  one_of:
+    - "It fails, because `regions` has no column called `regional_manager`."
+    - "It works. `INSERT ... SELECT` pairs the columns up by their position, not by their name."
+    - "It works, but the `manager` column is left empty."
+    - "It fails, because the worksheet has its columns in a different order."
+  answer: "It works. `INSERT ... SELECT` pairs the columns up by their position, not by their name."
+
+- ask: |-
+    Imagine `regions` is empty and the worksheet contains these rows.
+
+    **staging.people**
+
+    ```text
+     regional_manager  | region
+    -------------------+---------
+     Roxanne Rodriguez | Central
+     Chuck Magee       | East
+     Sadie Pawthorne   | West
+    ```
+
+    This time we've written the two columns of the `SELECT` the other way round. Both are text, so PostgreSQL accepts the statement. What does the `region` column of `regions` contain afterwards?
+
+    ```sql
+    INSERT INTO regions (region, manager)
+    SELECT regional_manager, region
+    FROM staging.people;
+    ```
+  one_of:
+    - "The names of the managers."
+    - "The names of the regions."
+    - "`NULL` on every row."
+    - "Nothing. No rows are inserted."
+  answer: "The names of the managers."
+
+- ask: |-
+    Imagine `states` is empty and the worksheet contains these four lines.
+
+    **staging.lines**
+
+    ```text
+     row_id | state_province |    country    | region
+    --------+----------------+---------------+---------
+          1 | Texas          | United States | Central
+          2 | Texas          | United States | Central
+          3 | Ohio           | United States | East
+          4 | Texas          | United States | Central
+    ```
+
+    `state_province` is the primary key of `states`. How does PostgreSQL answer this statement?
+
+    ```sql
+    INSERT INTO states (state_province, country, region)
+    SELECT DISTINCT state_province, country, region
+    FROM staging.lines;
+    ```
+  one_of:
+    - "`INSERT 0 1`"
+    - "`INSERT 0 4`"
+    - "`INSERT 0 2`"
+    - "With an error, because Texas appears three times."
+  answer: "`INSERT 0 2`"
+
+- ask: |-
+    Imagine `states` is empty and the worksheet contains these four lines.
+
+    **staging.lines**
+
+    ```text
+     row_id | state_province |    country    | region
+    --------+----------------+---------------+---------
+          1 | Texas          | United States | Central
+          2 | Texas          | United States | Central
+          3 | Ohio           | United States | East
+          4 | Texas          | United States | Central
+    ```
+
+    We've forgotten `DISTINCT`. What happens?
+
+    ```sql
+    INSERT INTO states (state_province, country, region)
+    SELECT state_province, country, region
+    FROM staging.lines;
+    ```
+  one_of:
+    - "It works, and `states` ends up with four rows."
+    - "It works, and PostgreSQL removes the repeated states by itself."
+    - "It fails, because `INSERT ... SELECT` always needs `DISTINCT`."
+    - "It fails. Texas would be inserted three times, and the primary key doesn't allow it."
+  answer: "It fails. Texas would be inserted three times, and the primary key doesn't allow it."
+
+- ask: |-
+    We've created `states` using this statement.
+
+    ```sql
+    CREATE TABLE states (
+        state_province TEXT PRIMARY KEY,
+        country TEXT NOT NULL,
+        region TEXT NOT NULL REFERENCES regions (region)
+    );
+    ```
+
+    Imagine our tables only contained these rows.
+
+    **regions**
+
+    ```text
+     region  |      manager
+    ---------+-------------------
+     Central | Roxanne Rodriguez
+     East    | Chuck Magee
+     West    | Sadie Pawthorne
+    ```
+
+    **states**
+
+    ```text
+     state_province |    country    | region
+    ----------------+---------------+---------
+     Ohio           | United States | East
+     Texas          | United States | Central
+    ```
+
+    Which of these rows would PostgreSQL accept in `states`?
+  any_of:
+    - "`('Utah', 'United States', 'West')`"
+    - "`('Atlantis', 'Greece', 'Underwater')`"
+    - "`('Texas', 'United States', 'Central')`"
+    - "`('Yukon', 'Canada', NULL)`"
+  answer: ["`('Utah', 'United States', 'West')`"]
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **regions**
+
+    ```text
+     region  |      manager
+    ---------+-------------------
+     Central | Roxanne Rodriguez
+     East    | Chuck Magee
+     West    | Sadie Pawthorne
+    ```
+
+    **states**
+
+    ```text
+     state_province | region
+    ----------------+---------
+     Illinois       | Central
+     Ohio           | East
+     Texas          | Central
+     Utah           | West
+    ```
+
+    `states` points at `regions`, so we can join them. How many states does this query show for Roxanne Rodriguez?
+
+    ```sql
+    SELECT r.manager, COUNT(*) AS states
+    FROM regions AS r
+    JOIN states AS s ON r.region = s.region
+    GROUP BY r.region, r.manager;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`2`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer | state
+    ----------+----------+-------
+     O1       | Ana      | Texas
+     O2       | Ben      | Texas
+     O3       | Cleo     | Ohio
+    ```
+
+    **states**
+
+    ```text
+     state_province | region
+    ----------------+---------
+     Ohio           | East
+     Texas          | Central
+     Utah           | West
+    ```
+
+    Superstore moves Texas to the West region. How does PostgreSQL answer this statement?
+
+    ```sql
+    UPDATE states
+    SET region = 'West'
+    WHERE state_province = 'Texas';
+    ```
+  one_of:
+    - "`UPDATE 2`"
+    - "`UPDATE 3`"
+    - "`UPDATE 1`"
+    - "With an error, because two orders were sent to Texas."
+  answer: "`UPDATE 1`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer | state
+    ----------+----------+-------
+     O1       | Ana      | Texas
+     O2       | Ben      | Texas
+     O3       | Cleo     | Ohio
+    ```
+
+    **states**
+
+    ```text
+     state_province | region
+    ----------------+---------
+     Ohio           | East
+     Texas          | Central
+     Utah           | West
+    ```
+
+    We've just moved Texas to the West region by changing one row of `states`. Which region does this query show for the orders `O1` and `O2`?
+
+    ```sql
+    SELECT o.order_id, s.region
+    FROM orders AS o
+    JOIN states AS s ON o.state = s.state_province;
+    ```
+  one_of:
+    - "Central for both. The orders were placed before the change."
+    - "West for `O1` and Central for `O2`."
+    - "Neither order appears in the results."
+    - "West for both. Every order sent to Texas follows its state."
+  answer: "West for both. Every order sent to Texas follows its state."

@@ -1,0 +1,313 @@
+- ask: |-
+    Each row of `order_items` stores an `order_id` and a `product_id`. Which column do we use to match `order_items` with `products`?
+  one_of:
+    - "`order_id`"
+    - "`product_id`"
+    - "`row_id`"
+    - "`name`"
+  answer: "`product_id`"
+
+- ask: |-
+    Orders point to their customer. Order items point to their order and to their product. Nothing connects `customers` and `products` directly. Which tables do we have to travel through to find out what a customer bought?
+  one_of:
+    - "`orders` and `order_items`"
+    - "`returns` and `orders`"
+    - "Only `orders`"
+    - "None. We can match customers and products by name."
+  answer: "`orders` and `order_items`"
+
+- ask: |-
+    What tells us which columns to match in `ON` when we join two of our tables?
+  one_of:
+    - "The first column of each table."
+    - "Any two columns with the same data type."
+    - "The foreign key that connects them. `order_items.order_id` points to `orders.order_id`, for example."
+    - "The two columns with the longest names."
+  answer: "The foreign key that connects them. `order_items.order_id` points to `orders.order_id`, for example."
+
+- ask: |-
+    Each `JOIN` adds one more table to everything we've joined so far. How many `JOIN`s do we need to combine four tables?
+  one_of:
+    - "Two"
+    - "Three"
+    - "Four"
+    - "Six"
+  answer: "Three"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **order_items**
+
+    ```text
+     row_id | order_id | product_id | sales
+    --------+----------+------------+-------
+          1 | O1       | P1         |   100
+          2 | O1       | P3         |    50
+          3 | O2       | P3         |    30
+          4 | O3       | P2         |    20
+    ```
+
+    **products**
+
+    ```text
+     product_id | name
+    ------------+------
+     P1         | Desk
+     P2         | Lamp
+     P3         | Pen
+    ```
+
+    Which products does this query return?
+
+    ```sql
+    SELECT i.row_id, p.name, i.sales
+    FROM order_items AS i
+    JOIN products AS p ON i.product_id = p.product_id
+    WHERE i.order_id = 'O1';
+    ```
+  any_of:
+    - "Desk"
+    - "Lamp"
+    - "Pen"
+  answer: ["Desk","Pen"]
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | order_date
+    ----------+------------
+     O1       | 2025-03-01
+     O2       | 2026-05-10
+     O3       | 2025-11-20
+    ```
+
+    **order_items**
+
+    ```text
+     row_id | order_id | product_id | sales
+    --------+----------+------------+-------
+          1 | O1       | P1         |   100
+          2 | O1       | P3         |    50
+          3 | O2       | P3         |    30
+          4 | O3       | P2         |    20
+    ```
+
+    **products**
+
+    ```text
+     product_id | name
+    ------------+------
+     P1         | Desk
+     P2         | Lamp
+     P3         | Pen
+    ```
+
+    The amount lives in `order_items`, the date in `orders` and the name in `products`. How many rows does this query return?
+
+    ```sql
+    SELECT o.order_date, p.name, i.sales
+    FROM order_items AS i
+    JOIN orders AS o ON i.order_id = o.order_id
+    JOIN products AS p ON i.product_id = p.product_id;
+    ```
+  one_of:
+    - "`3`"
+    - "`4`"
+    - "`7`"
+    - "`12`"
+  answer: "`4`"
+
+- ask: |-
+    We start from `order_items` and join `orders` and `products` to it. Why do the results still have one row per order line?
+  one_of:
+    - "A query with two `JOIN`s removes the repeated rows."
+    - "`order_items` is the table with the fewest rows."
+    - "PostgreSQL only keeps the first match it finds."
+    - "Each order line belongs to exactly one order and contains exactly one product."
+  answer: "Each order line belongs to exactly one order and contains exactly one product."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    **order_items**
+
+    ```text
+     row_id | order_id | product_id
+    --------+----------+------------
+          1 | O1       | P1
+          2 | O1       | P3
+          3 | O2       | P3
+          4 | O3       | P2
+    ```
+
+    **products**
+
+    ```text
+     product_id | name
+    ------------+------
+     P1         | Desk
+     P2         | Lamp
+     P3         | Pen
+    ```
+
+    What did Ben buy?
+
+    ```sql
+    SELECT p.name
+    FROM customers AS c
+    JOIN orders AS o ON c.customer_id = o.customer_id
+    JOIN order_items AS i ON o.order_id = i.order_id
+    JOIN products AS p ON i.product_id = p.product_id
+    WHERE c.name = 'Ben';
+    ```
+  one_of:
+    - "A desk"
+    - "A lamp"
+    - "A pen"
+    - "Nothing. The query returns no rows."
+  answer: "A lamp"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    **order_items**
+
+    ```text
+     row_id | order_id | product_id
+    --------+----------+------------
+          1 | O1       | P1
+          2 | O1       | P3
+          3 | O2       | P3
+          4 | O3       | P2
+    ```
+
+    **products**
+
+    ```text
+     product_id | name
+    ------------+------
+     P1         | Desk
+     P2         | Lamp
+     P3         | Pen
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT o.order_id, p.name
+    FROM customers AS c
+    JOIN orders AS o ON c.customer_id = o.customer_id
+    JOIN order_items AS i ON o.order_id = i.order_id
+    JOIN products AS p ON i.product_id = p.product_id
+    WHERE c.name = 'Ana';
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`3`"
+
+- ask: |-
+    With plain `JOIN`s, does the order in which we add our tables to a query change its results?
+  one_of:
+    - "Yes. We must always start from the largest table."
+    - "No. We can start wherever the question starts."
+    - "Yes. We must always start from `customers`."
+    - "Yes. The last table decides how many rows we get."
+  answer: "No. We can start wherever the question starts."
+
+- ask: |-
+    This query fails with `missing FROM-clause entry for table "o"`. Why?
+
+    ```sql
+    SELECT c.name, i.sales
+    FROM customers AS c
+    JOIN order_items AS i ON o.order_id = i.order_id
+    JOIN orders AS o ON c.customer_id = o.customer_id;
+    ```
+  one_of:
+    - "The first `ON` uses `o`, but `orders` hasn't been added to the query at that point. Every `ON` has to connect the new table to one we already have."
+    - "`o` is too short to be an alias."
+    - "A query can't contain two `JOIN`s."
+    - "We can't give a table an alias after `JOIN`."
+  answer: "The first `ON` uses `o`, but `orders` hasn't been added to the query at that point. Every `ON` has to connect the new table to one we already have."
+
+- ask: |-
+    The results of this query have two columns called `name`. How do we tell them apart?
+
+    ```sql
+    SELECT c.name, p.name
+    FROM customers AS c
+    JOIN orders AS o ON c.customer_id = o.customer_id
+    JOIN order_items AS i ON o.order_id = i.order_id
+    JOIN products AS p ON i.product_id = p.product_id;
+    ```
+  one_of:
+    - "We can't. Two tables that have a column with the same name can't be joined."
+    - "We add `DISTINCT` after `SELECT`."
+    - "We write the tables in a different order."
+    - "We give each of them its own name, writing `c.name AS customer` and `p.name AS product`."
+  answer: "We give each of them its own name, writing `c.name AS customer` and `p.name AS product`."
+
+- ask: |-
+    This statement fails with `column "name" specified more than once`. Why?
+
+    ```sql
+    CREATE TABLE reports.purchases AS
+    SELECT c.name, p.name
+    FROM customers AS c
+    JOIN orders AS o ON c.customer_id = o.customer_id
+    JOIN order_items AS i ON o.order_id = i.order_id
+    JOIN products AS p ON i.product_id = p.product_id;
+    ```
+  one_of:
+    - "A table can't have two columns with the same name."
+    - "`CREATE TABLE AS` can't save the results of a join."
+    - "A customer and a product have the same name."
+    - "`name` is a keyword, and we can't use it as a column name."
+  answer: "A table can't have two columns with the same name."

@@ -2,7 +2,7 @@
 
 It's the first week of January, and the Logistics department has a few questions about the holidays.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Logistics Department\
 > **Subject:** The Christmas rush
@@ -23,7 +23,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 The comparison operators we used with numbers also work with dates. An **earlier** date is smaller, and a **later** date is greater. Let's retrieve the orders placed on or after 30 December 2026.
 
@@ -105,7 +105,7 @@ And if we ever need everything **outside** a range, there's `NOT BETWEEN`.
 
 We know when each order was placed and when it was shipped. But Logistics asked **how long** we took. Do we need to count the days ourselves?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Of course not! If we subtract one date from another, PostgreSQL gives us the number of days between them.
 
@@ -130,7 +130,7 @@ LIMIT 5;
 
 We've given our calculation a name using `AS`, and we've used that name in `ORDER BY` to put the slowest orders first.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Somebody waited **eleven days** back in 2023! Apart from that one, we've never taken more than a week.
 
@@ -153,7 +153,7 @@ WHERE ship_date - order_date = 0;
 
 Time to answer that email. Logistics would like a list of the orders placed in **December 2026** that took **seven days or more** to ship. They need the order ID, the order date and the ship date.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Write the query and check your results. Then save them as `reports.slow_december` using `CREATE TABLE AS`.
 
@@ -181,7 +181,7 @@ ORDER BY order_date, order_id
 LIMIT 5;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
     order_id    | order_date | ship_date
@@ -202,6 +202,6 @@ LIMIT 5;
 
 Meanwhile, a customer has just phoned Customer Service to complain about a late delivery. He said his name was **Harry**, and he hung up before anyone could ask for his surname.
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 How do we find a customer when we only know **part** of his name?

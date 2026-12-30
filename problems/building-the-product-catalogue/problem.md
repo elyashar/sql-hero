@@ -9,7 +9,7 @@ Did you spot the chair? Vivek ordered seven of them in May 2024 and Phillina ord
 
 One product, two orders and eleven chairs. Which of those numbers tells us how many records we need in our `products` table?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Just **one**! The chair's name and category describe the product. The quantity tells us how many units a particular customer bought on a particular order. We'll deal with quantities in the next lesson.
 
@@ -24,7 +24,7 @@ Open your [Superstore Excel workbook](../../downloads/superstore.xls) and search
 | 9 | OFF-BI-10004632 | Ibico Hi-Tech Manual Binding System |
 | 2964 | OFF-BI-10004632 | GBC Binding covers |
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Wait a minute! A binding machine and a pack of covers have the **same product ID**? 😱 In fact, there are **32 product codes** associated with more than one product name in this workbook.
 
@@ -45,7 +45,7 @@ Remember the diagram in our first lesson? We're going to make a small change to 
 | `category` | The **Category** column in Excel. |
 | `sub_category` | The **Sub-Category** column in Excel. |
 
-<p align="center"><img src="../../assets/blueprint-cat.png" width="300" alt="The SQL Hero cat sketches three connected database tables on a blueprint."></p>
+<p align="center"><img src="../../assets/blueprint-cat.webp" width="300" alt="The tabby studies a blueprint of three connected tables."></p>
 
 ## Your turn!
 
@@ -57,7 +57,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Execute the following statement.
 
@@ -124,7 +124,7 @@ Where did that little table come from? We added a [`RETURNING` clause](https://w
 
 Vivek bought a binder along with his chairs. You'll find both products on **Row IDs 2575 and 2576**. Try adding them yourself. Remember that Phillina bought exactly the same chair, so we only need to add it once.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Compare your statement with the following one. If you've already added both products, skip this command.
 
@@ -156,7 +156,7 @@ FROM products
 ORDER BY product_id;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  product_id |  product_code   | sub_category
@@ -178,6 +178,6 @@ ORDER BY product_id;
 
 We now know that Phillina placed an order and that Superstore sells chairs. But if someone asked us how many chairs Phillina bought, could we answer that question using our database?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 We've got both pieces of information. We're missing the connection between them!

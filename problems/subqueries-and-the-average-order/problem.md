@@ -2,9 +2,9 @@
 
 Remember Phillina Ober? Her very first order gave us three rows in Excel and quite a headache. Well, she's back! 😅
 
-<p align="center"><img src="../../assets/phillinas-order.png" width="470" alt="Phillina's order contains three items."></p>
+<p align="center"><img src="../../assets/phillinas-order.webp" width="470" alt="One customer, Phillina, places one order containing three items. The line connects customers, orders and order_items."></p>
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Sales Department\
 > **Subject:** Large orders
@@ -23,7 +23,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 We'll be using the `reports.workbook` view we built in **Practical Exercise: Retiring the Staging Area**. If PostgreSQL can't find it, go back to that exercise and check how you created the view. We'll be working with the same 10,194 rows throughout this section.
 
@@ -92,7 +92,7 @@ FROM reports.order_totals;
 
 That's quite a difference! Now, how do we use that average in a `WHERE` clause? We could type `455.20` ourselves, but what happens when Superstore receives another order?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 ## A query inside a query
 
@@ -136,7 +136,7 @@ What if we removed the inner `WHERE` clause? We'd be asking PostgreSQL to compar
 
 ## Your turn!
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat points at the screen, inviting you to have a go."></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Create a view called `reports.large_orders` with two columns, `order_id` and `order_total`. Include only orders worth **more than the average order**.
 
@@ -146,7 +146,7 @@ Create a view called `reports.large_orders` with two columns, `order_id` and `or
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks the boxes on a checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```sql
 SELECT COUNT(*) AS large_orders

@@ -2,7 +2,7 @@
 
 You've just received another email from Superstore's IT department.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** IT Department  
 > **Subject:** Let's get started!
@@ -51,7 +51,7 @@ In the Linux terminal, connect using the command we learned in the previous less
 psql -U postgres -d postgres
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 You should now see the `postgres=#` prompt. Enter the next commands here.
 
@@ -88,12 +88,12 @@ SQL keywords are case-insensitive. Writing `create user analyst;` would have the
 > [!TIP]
 > Throughout this course, we'll write SQL keywords in uppercase and our own object names in lowercase. This convention makes longer statements easier to read.
 
-<p align="center"><img src="../../assets/handshake-cats.png" width="270" alt="The SQL Hero cat and a colleague shake paws to agree on naming conventions."></p>
+<p align="center"><img src="../../assets/handshake-cats.webp" width="270" alt="Two cats shake paws in agreement."></p>
 
 > [!WARNING]
 > **End each SQL statement with a semicolon (`;`).** If you press **Enter** without it, the prompt changes to `postgres-#` because `psql` is waiting for you to finish the statement. Type `;` and press **Enter** to run it, or press **Ctrl+C** to cancel.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ### Step 3 — Verify the user
 
@@ -178,7 +178,7 @@ ERROR:  database "superstore" already exists
 
 PostgreSQL is telling you those names are already in use. Your existing user and database are still there.
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 Check `\du` and `\l` before trying again. If the user exists and owns the database, you're ready to continue. If only the user exists, pick up at Step 4. There's no need to delete anything or reset your VM.
 
@@ -228,7 +228,7 @@ You should see that you're connected to the `superstore` database as `analyst`.
 - The `superstore` database exists and belongs to `analyst`.
 - The user can connect to `superstore` without superuser privileges.
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 You can press **Check** again after making a correction. The check leaves your data untouched.
 
@@ -236,6 +236,6 @@ You can press **Check** again after making a correction. The check leaves your d
 
 Superstore now has a database and a dedicated account for the migration. Both will be available throughout the course. Our database is still **empty**. Can we ask PostgreSQL a question before we've created any tables?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 In the next lesson, we'll try it with **`SELECT`**.

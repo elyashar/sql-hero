@@ -2,7 +2,7 @@
 
 The migration is over, and the news travels fast. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Sales Department\
 > **Subject:** Our biggest sales
@@ -25,7 +25,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's start the way we always have.
 
@@ -78,7 +78,7 @@ LIMIT 5;
 
 Hold on. A sale of **44 cents**? I don't think that's what the Sales department had in mind. 😅
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Unless we say otherwise, `ORDER BY` sorts from the smallest value to the largest. That's known as **ascending** order. To get the largest values first, we need **descending** order, which we request by adding `DESC` after the column name.
 
@@ -127,7 +127,7 @@ LIMIT 5;
 
 All five were placed on **30 December 2026**. Execute the query a few more times and compare your results with a colleague's. You might not get the orders in the same sequence! When several rows share the same date, PostgreSQL is free to return them in any order it likes.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 We can settle those ties by adding a second column, separated by a comma.
 
@@ -154,7 +154,7 @@ PostgreSQL sorts by `order_date` first, from the most recent to the oldest. When
 > [!WARNING]
 > Using `LIMIT` without `ORDER BY` is fine for a quick look at a table. If you need the **top five** of anything, always tell PostgreSQL what "top" means.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Your turn!
 
@@ -169,7 +169,7 @@ The Finance department has read our reply to Sales, and they're curious about th
 >
 > Thanks!
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 ### Step 1 — Create a home for our reports
 
@@ -210,7 +210,7 @@ SELECT 10
 SELECT * FROM reports.biggest_losses ORDER BY profit;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  row_id |    order_id    |  sales   |   profit
@@ -236,6 +236,6 @@ Take a look at the last row. Recognise that row ID? Our **biggest sale ever** is
 
 How can a sale of more than 22,000 dollars lose money? Was it a huge discount? And how many other order lines are both **large** and **unprofitable**?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 So far, our `WHERE` clauses have checked one condition at a time. In the next lesson, we'll learn how to combine several of them.

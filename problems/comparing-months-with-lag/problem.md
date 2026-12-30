@@ -4,7 +4,7 @@ In January 2023, Superstore recorded $14,518.06 in sales. In February, sales dro
 
 Now do that for every month in the workbook. I'll wait. 😏
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 ## One row per month
 
@@ -12,7 +12,7 @@ Now do that for every month in the workbook. I'll wait. 😏
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 We've used `EXTRACT` to get the year and month of an order. This time we'd like a single date that represents the whole month. Let's try [`DATE_TRUNC`](https://www.postgresql.org/docs/17/functions-datetime.html#FUNCTIONS-DATETIME-TRUNC).
 
@@ -83,7 +83,7 @@ Read the second row from left to right. We have February's sales, followed by Ja
 > [!WARNING]
 > `LAG` looks at the **previous row**. If February were missing, March would be compared with January. Superstore has orders in every month from January 2023 to December 2026.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Your turn!
 
@@ -99,7 +99,7 @@ Create a view called `reports.monthly_sales_change`. Keep the first row, includi
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks the boxes on a checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```sql
 SELECT *

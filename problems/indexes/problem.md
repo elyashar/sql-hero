@@ -2,7 +2,7 @@
 
 Superstore is growing, and somebody in Customer Service is already worried about it. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Customer Service\
 > **Subject:** Will it stay this fast?
@@ -25,7 +25,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Here's the query Customer Service runs all day long.
 
@@ -63,7 +63,7 @@ WHERE order_id = 'US-2023-112326';
 
 Imagine looking for every page that mentions Phillina in a book of 10,194 pages by reading it from cover to cover. That's what we've just asked PostgreSQL to do. It's quick today. It won't be when the book has a million pages.
 
-<p align="center"><img src="../../assets/endless-inserts-cat.png" width="350" alt="The SQL Hero cat has grown a long white beard while typing one INSERT statement after another."></p>
+<p align="center"><img src="../../assets/endless-inserts-cat.webp" width="350" alt="The tabby falls asleep at the keyboard after typing INSERT over and over."></p>
 
 > [!NOTE]
 > `(COSTS OFF)` hides PostgreSQL's estimates of how much work each step takes. They're useful, but we don't need them today.
@@ -175,7 +175,7 @@ That goes for every query that looks for an order's lines, including our joins a
 
 If indexes are this good, why doesn't PostgreSQL put one on every column?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Because an index is a copy, and copies have to be **kept up to date**.
 
@@ -194,7 +194,7 @@ An index also needs a column with **plenty of different values**. Think of `ship
 
 Customer Service isn't the only department with a favourite search.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 ### Step 1 — Find a customer's orders
 
@@ -251,7 +251,7 @@ Let's list the indexes that we created ourselves. They're the ones whose names e
 \di *_idx
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
                           List of relations
@@ -269,12 +269,12 @@ Did you make a mistake in one of them? Remove it using `DROP INDEX` followed by 
 
 🎉 Now we can answer Customer Service. With an index on the columns they search by, a hundred times more orders won't keep anybody waiting!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ## What's next?
 
 We've closed the Harry Olson case. We've added the shipping modes, the addresses, the regions and their managers. Is there anything left in `staging` that our tables don't know?
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 If the answer is no, we don't need `staging` any more. But we're not going to delete three worksheets on a hunch. In the practical exercise, you'll **prove** that nothing is missing, and then you'll say goodbye to the staging area for good.

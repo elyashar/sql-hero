@@ -2,7 +2,7 @@
 
 Do you remember our very first queries? Before we'd created a single table, we used `SELECT` as a calculator to work out the price of three office chairs. Now we've got more than ten thousand real sales to play with!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 Our `order_items` table stores the **total amount** of each sale and the **number of units** sold. It doesn't tell us how much the customer paid for each unit. Do we need a new column for that?
 
@@ -14,7 +14,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's go back to where it all started. Here are the three items in Phillina's first order, along with a column that doesn't exist in our table.
 
@@ -72,7 +72,7 @@ Much better! Phillina paid **1.77 dollars** for each of her binding combs.
 > [!WARNING]
 > Remember what happened when we divided `5 / 2`? PostgreSQL returned `2` because both numbers were integers. Our `sales` column is `NUMERIC`, so we're safe here. If you ever divide `quantity` by another whole number, write `quantity / 2.0` to keep the decimals.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Sorting by a calculation
 
@@ -116,7 +116,7 @@ LINE 4: WHERE unit_price > 3000;
               ^
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 It worked in `ORDER BY`. Why not here? PostgreSQL doesn't process a query in the order we write it. It **filters** the rows first, then calculates the columns we've asked for and sorts the results at the very end.
 
@@ -172,7 +172,7 @@ A margin of **-8%**. For every 100 dollars the customer paid, Superstore lost 8.
 
 You guessed it.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Finance Department\
 > **Subject:** Our worst margins
@@ -187,7 +187,7 @@ You guessed it.
 
 Write the query and check your results. Then save them as `reports.worst_margins` using `CREATE TABLE AS`.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 > [!TIP]
 > You'll need the margin twice. Once in your `SELECT` clause, with its alias, and once in your `WHERE` clause, without it.
@@ -211,7 +211,7 @@ ORDER BY margin, row_id
 LIMIT 5;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  row_id |  sales   |   profit   | margin

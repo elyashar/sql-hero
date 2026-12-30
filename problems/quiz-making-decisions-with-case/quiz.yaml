@@ -1,0 +1,262 @@
+- ask: |-
+    How does PostgreSQL work out the value of a `CASE` expression?
+  one_of:
+    - "It reads the conditions from top to bottom. As soon as one is true, it returns the value after `THEN`. If none is true, it returns the value after `ELSE`."
+    - "It checks every condition and returns the value of the last one that's true."
+    - "It returns the values of all the conditions that are true, separated by commas."
+    - "It picks one of the values at random."
+  answer: "It reads the conditions from top to bottom. As soon as one is true, it returns the value after `THEN`. If none is true, it returns the value after `ELSE`."
+
+- ask: |-
+    What do `END` and `AS result` do in this query?
+
+    ```sql
+    SELECT row_id, profit,
+           CASE
+               WHEN profit < 0 THEN 'Loss'
+               WHEN profit = 0 THEN 'Break-even'
+               ELSE 'Profit'
+           END AS result
+    FROM lines;
+    ```
+  one_of:
+    - "`END` finishes the query, and `AS result` saves it as a view."
+    - "`END` closes the `CASE` expression, and `AS result` names the new column."
+    - "`END` removes the rows that match no condition, and `AS result` sorts the rest."
+    - "They're optional. The query means the same without them."
+  answer: "`END` closes the `CASE` expression, and `AS result` names the new column."
+
+- ask: |-
+    Which label does a line with a profit of `0` get?
+
+    ```sql
+    SELECT profit,
+           CASE
+               WHEN profit < 0 THEN 'Loss'
+               WHEN profit = 0 THEN 'Break-even'
+               ELSE 'Profit'
+           END AS result
+    FROM lines;
+    ```
+  one_of:
+    - "`Profit`"
+    - "`Break-even`"
+    - "`Loss`"
+    - "`NULL`"
+  answer: "`Break-even`"
+
+- ask: |-
+    We've changed the first condition to `profit <= 0`. Which label does a line with a profit of `0` get now?
+
+    ```sql
+    SELECT profit,
+           CASE
+               WHEN profit <= 0 THEN 'Loss'
+               WHEN profit = 0 THEN 'Break-even'
+               ELSE 'Profit'
+           END AS result
+    FROM lines;
+    ```
+  one_of:
+    - "`Profit`"
+    - "`Break-even`"
+    - "`Loss`"
+    - "`NULL`"
+  answer: "`Loss`"
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | profit
+    --------+-------------+--------
+     East   | 2025-12-01  |     10
+     East   | 2026-01-01  |     -5
+     East   | 2026-02-01  |      0
+     West   | 2025-12-01  |     15
+     West   | 2026-01-01  |     12
+     West   | 2026-02-01  |     18
+    ```
+
+    Which label does East get in February 2026?
+
+    ```sql
+    SELECT region, month_start,
+           CASE
+               WHEN profit >= 0 THEN 'Profit'
+               WHEN profit = 0 THEN 'Break-even'
+               ELSE 'Loss'
+           END AS result
+    FROM monthly;
+    ```
+  one_of:
+    - "`Profit`"
+    - "`Break-even`"
+    - "`Loss`"
+    - "`NULL`"
+  answer: "`Profit`"
+
+- ask: |-
+    In a `CASE` expression, the first condition is `WHEN profit <= 0 THEN 'Loss'` and the second is `WHEN profit = 0 THEN 'Break-even'`. Why does no row ever get the label `Break-even`?
+  one_of:
+    - "A `CASE` expression can only have one `WHEN`."
+    - "`=` can't be used inside `CASE`."
+    - "`Break-even` contains a hyphen."
+    - "The first condition already includes zero, so PostgreSQL never gets to the second one for those rows."
+  answer: "The first condition already includes zero, so PostgreSQL never gets to the second one for those rows."
+
+- ask: |-
+    The profit of a line is missing, so it's `NULL`. Which label does it get?
+
+    ```sql
+    SELECT profit,
+           CASE
+               WHEN profit < 0 THEN 'Loss'
+               WHEN profit = 0 THEN 'Break-even'
+               ELSE 'Profit'
+           END AS result
+    FROM lines;
+    ```
+  one_of:
+    - "`Loss`"
+    - "`Break-even`"
+    - "`Profit`. Neither condition is true for a `NULL`, so it falls through to `ELSE`."
+    - "None. The query fails."
+  answer: "`Profit`. Neither condition is true for a `NULL`, so it falls through to `ELSE`."
+
+- ask: |-
+    A profit could be missing, and we don't want a missing amount to be labelled `Profit`. What do we add to our `CASE` expression?
+  one_of:
+    - "`WHEN profit IS NULL THEN 'Unknown'`, after `ELSE`."
+    - "`WHEN profit = NULL THEN 'Unknown'`, as the last condition."
+    - "Nothing. `CASE` skips the rows with a `NULL`."
+    - "`WHEN profit IS NULL THEN 'Unknown'`, as the first condition."
+  answer: "`WHEN profit IS NULL THEN 'Unknown'`, as the first condition."
+
+- ask: |-
+    Imagine a table called `lines` with the four lines of two orders.
+
+    ```text
+     row_id | order_id | profit
+    --------+----------+--------
+          1 | O1       |     -3
+          2 | O1       |     13
+          3 | O2       |     -5
+          4 | O2       |      2
+    ```
+
+    Finance wants a label for each order, so we add up its lines first and decide afterwards. Which label does the order `O2` get?
+
+    ```sql
+    WITH totals AS (
+        SELECT order_id, SUM(profit) AS total_profit
+        FROM lines
+        GROUP BY order_id
+    )
+    SELECT order_id, total_profit,
+           CASE
+               WHEN total_profit < 0 THEN 'Loss'
+               WHEN total_profit = 0 THEN 'Break-even'
+               ELSE 'Profit'
+           END AS result
+    FROM totals;
+    ```
+  one_of:
+    - "`Profit`"
+    - "`Break-even`"
+    - "`Loss`"
+    - "`NULL`"
+  answer: "`Loss`"
+
+- ask: |-
+    Imagine a table called `lines` with the four lines of two orders.
+
+    ```text
+     row_id | order_id | profit
+    --------+----------+--------
+          1 | O1       |     -3
+          2 | O1       |     13
+          3 | O2       |     -5
+          4 | O2       |      2
+    ```
+
+    One of the lines of `O1` lost money. Which label does the order `O1` get as a whole?
+
+    ```sql
+    WITH totals AS (
+        SELECT order_id, SUM(profit) AS total_profit
+        FROM lines
+        GROUP BY order_id
+    )
+    SELECT order_id, total_profit,
+           CASE
+               WHEN total_profit < 0 THEN 'Loss'
+               WHEN total_profit = 0 THEN 'Break-even'
+               ELSE 'Profit'
+           END AS result
+    FROM totals;
+    ```
+  one_of:
+    - "`Profit`"
+    - "`Break-even`"
+    - "`Loss`"
+    - "`NULL`"
+  answer: "`Profit`"
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | profit
+    --------+-------------+--------
+     East   | 2025-12-01  |     10
+     East   | 2026-01-01  |     -5
+     East   | 2026-02-01  |      0
+     West   | 2025-12-01  |     15
+     West   | 2026-01-01  |     12
+     West   | 2026-02-01  |     18
+    ```
+
+    We label each month and count the labels. How many months does this query show for `Profit`?
+
+    ```sql
+    WITH labelled AS (
+        SELECT CASE
+            WHEN profit < 0 THEN 'Loss'
+            WHEN profit = 0 THEN 'Break-even'
+            ELSE 'Profit'
+        END AS result
+        FROM monthly
+    )
+    SELECT result, COUNT(*) AS months
+    FROM labelled
+    GROUP BY result;
+    ```
+  one_of:
+    - "`3`"
+    - "`4`"
+    - "`5`"
+    - "`6`"
+  answer: "`4`"
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales | profit
+    --------+-------------+-------+--------
+     East   | 2025-12-01  |   100 |     10
+     East   | 2026-01-01  |   150 |     -5
+     East   | 2026-02-01  |   150 |      0
+     West   | 2025-12-01  |   200 |     15
+     West   | 2026-01-01  |   120 |     12
+     West   | 2026-02-01  |   180 |     18
+    ```
+
+    A rise in sales doesn't mean we made money. The directors want the biggest monthly increase in sales in 2026 that coincided with a loss. Which row should we send them?
+  one_of:
+    - "West in February, up 60"
+    - "East in February, unchanged"
+    - "East in January, up 50"
+    - "West in January, down 80"
+  answer: "East in January, up 50"

@@ -2,7 +2,7 @@
 
 This email was bound to arrive sooner or later. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** IT Department\
 > **Subject:** Spring cleaning
@@ -27,7 +27,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Your `orders` table should have eight columns, and you should have a `regions` table, a `states` table and a schema called `reports`. If you're missing any of them, this lesson's **Starting point** contains everything we've built in this section. Restoring it replaces your current work in the course VM.
 
@@ -47,14 +47,14 @@ table staging.returns depends on schema staging
 HINT:  Use DROP ... CASCADE to drop the dependent objects too.
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 PostgreSQL won't remove a schema that still has tables in it, and nothing has been deleted. The hint tells us how to insist. If we add the word `CASCADE`, the schema disappears **together with everything inside it**.
 
 > [!WARNING]
 > There's no undo for `DROP SCHEMA staging CASCADE;`. Three tables and 10,194 lines would be gone for good. Don't run it until you've reached the last step.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Your assignment
 
@@ -92,7 +92,7 @@ This is the big one. Ask PostgreSQL to describe `staging.orders` using `\d stagi
 
 Write a query that joins these five tables and returns **one row for each order line**. Take a look at a few of its rows using `LIMIT`.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Which table should you start from? Ask yourself which one has a row for every line of the worksheet.
 
@@ -112,7 +112,7 @@ Two of our tables have a column called `name`. The worksheet called them `custom
 
 The moment of truth! Write a query that returns every row of `staging.orders` **except** the ones your view returns. Since both have the same columns in the same order, you can use `SELECT *` on both sides.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Were you hoping for an empty result? You should get **six rows**. Don't panic! Read them carefully. Which customer are they all about, and which of their columns can't be right?
 
@@ -154,7 +154,7 @@ WHERE order_id = 'US-2023-112326'
 ORDER BY row_id;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  row_id |    order_id    | customer_name |    city    | region  |                product_name                |  sales
@@ -200,7 +200,7 @@ FROM reports.workbook;
 
 🎉 The migration is over. Every cell of the workbook lives in a table designed for it, and you've got the proof!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ## What's next?
 
@@ -218,6 +218,6 @@ We didn't start again once. That's what it means for a database to **evolve**.
 
 Management has noticed, and their questions are getting harder. Who are the three best customers of each region? Which products sell better than the average of their category? How does each month compare with the one before?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
-Those questions need more than one `SELECT`. We'll take them on in the final section. Before that, let's put everything we've learned about changing a database to the test!
+Those questions need more than one `SELECT`. We'll take them on in the final section.

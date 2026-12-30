@@ -2,7 +2,7 @@
 
 Our 22 worst lines have landed on the Finance floor, and they've raised more questions than they answered. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Finance Department\
 > **Subject:** Where do we make our money?
@@ -27,7 +27,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's join our order lines to the catalogue and group the result by category.
 
@@ -53,7 +53,7 @@ ORDER BY total_profit DESC;
 
 It works! The amounts come from one table and the piles from another. PostgreSQL **joins first**. It places each order line next to its product, and only then sorts those wide rows into piles.
 
-<p align="center"><img src="../../assets/segments-cat.png" width="360" alt="The exhausted SQL Hero cat slumps over three piles of paperwork labelled Consumer, Corporate and Home Office."></p>
+<p align="center"><img src="../../assets/segments-cat.webp" width="360" alt="The tabby rests on three stacks of records labelled Consumer, Corporate and Home Office."></p>
 
 Our list of steps has grown a little.
 
@@ -123,7 +123,7 @@ LIMIT 3;
 
 Ten different products are simply called **Staples**! Had we grouped by name alone, all ten would've landed on the same pile, and we'd never have noticed.
 
-<p align="center"><img src="../../assets/five-harry-olsons.png" width="310" alt="The SQL Hero cat stares in disbelief at five rows that all say Harry Olson."></p>
+<p align="center"><img src="../../assets/five-harry-olsons.webp" width="310" alt="The tabby finds five rows with the same name, Harry Olson."></p>
 
 We've been here before. Five customers share the name Harry Olson. Names are for people to read. **Keys** are what tell our rows apart.
 
@@ -185,7 +185,7 @@ ORDER BY c.segment;
 
 Wait a minute! Add up that second column and you'll get **10,186** orders. We've only got 5,109! 😱
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 Our sales are fine. It's the count that's wrong. An order with seven lines has been joined to seven rows of `order_items`, so it appears **seven times** in the wide rows PostgreSQL is counting. `COUNT(*)` hasn't counted our orders. It has counted our order lines.
 
@@ -221,7 +221,7 @@ That's more like it. 2,626 + 1,552 + 931 makes exactly 5,109 orders.
 
 Finance has its answer for the three categories. Now for the sub-categories.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Write a query that returns one row for each **sub-category**. Round both amounts to **two decimal places** and name your columns as follows.
 
@@ -246,7 +246,7 @@ ORDER BY total_profit
 LIMIT 5;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
     category     | sub_category | lines | total_sales | total_profit
@@ -271,6 +271,6 @@ If your table doesn't look right, remove it with `DROP TABLE reports.profit_by_s
 
 Every query in this section has something in common. All of our results were made of rows that found a **match** in the other table.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 So where are the four customers who've never placed an order? They have no orders to be matched with, and they've been missing from every single one of our joins. In the next lesson, we'll finally track them down.

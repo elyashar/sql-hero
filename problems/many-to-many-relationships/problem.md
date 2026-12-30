@@ -10,13 +10,13 @@ Let's take a look at the three orders we've added to our database. We've shorten
 
 A single order can contain **many products**. What about the other way around? Could the same product appear in **many orders**? Ask Phillina and Vivek! 🪑
 
-<p align="center"><img src="../../assets/phillinas-order.png" width="470" alt="Follow the line from customers to orders to order_items. Phillina has one order with three items, and the SQL Hero cat celebrates."></p>
+<p align="center"><img src="../../assets/phillinas-order.webp" width="470" alt="One customer, Phillina, places one order containing three items. The line connects customers, orders and order_items."></p>
 
 ## Where should we put the foreign key?
 
 If we added a single `product_id` column to `orders`, which of Phillina's first three products would we put there? And if we added a single `order_id` column to `products`, which order would we assign to the chair?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 We've come across a **many-to-many relationship**. To represent it, we'll create a third table called `order_items`. Each row will connect **one order** to **one product** and tell us what happened on that particular line of the order.
 
@@ -38,7 +38,7 @@ Could we use the combination of `order_id` and `product_id` as our primary key? 
 | 391 | US-2023-150119 | FUR-CH-10002965 | 2 |
 | 392 | US-2023-150119 | FUR-CH-10002965 | 2 |
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Are these two identical purchases or did someone accidentally enter the same line twice? We can't tell from the workbook alone. For now, we'll keep both lines and use the worksheet's **Row ID** as our primary key. Each of the 10,194 rows has a different one.
 
@@ -52,7 +52,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ```sql
 CREATE TABLE order_items (
@@ -103,7 +103,7 @@ ORDER BY product_id;
 > [!WARNING]
 > The numbers in the following examples come from the table above. If yours are different, match the **product codes** with the workbook and use the corresponding IDs from your database. A foreign key won't know if you've accidentally sold Phillina a chair instead of a packet of labels!
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ### Step 3 — Add Phillina's first three items
 
@@ -145,7 +145,7 @@ Three rows, but how many individual units did Phillina buy? Two sets of binding 
 
 Use **Row ID 3719** for Phillina's second order and **Row IDs 2575 and 2576** for Vivek's order. Try writing the statement yourself. Pay particular attention to the ID you use for the chairs.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 If you've already inserted the three rows, skip this statement.
 
@@ -172,7 +172,7 @@ WHERE product_id = 4
 ORDER BY order_id;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
     order_id    | quantity
@@ -190,6 +190,6 @@ One product, two orders and eleven chairs. We've stored the product details just
 
 Remember the **Returns** worksheet? It only contains an order ID and a column called **Returned**. Do we need to copy both columns into our database?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Open the worksheet and see if you can find a single row where **Returned** says `No`.

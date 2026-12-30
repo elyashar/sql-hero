@@ -1,0 +1,396 @@
+- ask: |-
+    The sales live in `order_items` and the categories in `products`. When a query joins both tables and uses `GROUP BY`, what does PostgreSQL do first?
+  one_of:
+    - "It joins the tables, placing each order line next to its product. Only then does it sort those wide rows into groups."
+    - "It groups the order lines, and then joins each group to a product."
+    - "It groups each table separately and joins the results."
+    - "It sorts the results."
+  answer: "It joins the tables, placing each order line next to its product. Only then does it sort those wide rows into groups."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **order_items**
+
+    ```text
+     row_id | product_id | sales
+    --------+------------+-------
+          1 | P1         |   100
+          2 | P3         |    50
+          3 | P3         |    30
+          4 | P2         |    20
+    ```
+
+    **products**
+
+    ```text
+     product_id | name |    category
+    ------------+------+-----------------
+     P1         | Desk | Furniture
+     P2         | Lamp | Furniture
+     P3         | Pen  | Office Supplies
+    ```
+
+    What total does this query show for `Furniture`?
+
+    ```sql
+    SELECT p.category, SUM(i.sales) AS total_sales
+    FROM order_items AS i
+    JOIN products AS p ON i.product_id = p.product_id
+    GROUP BY p.category;
+    ```
+  one_of:
+    - "`20`"
+    - "`100`"
+    - "`120`"
+    - "`200`"
+  answer: "`120`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **order_items**
+
+    ```text
+     row_id | product_id | sales
+    --------+------------+-------
+          1 | P1         |   100
+          2 | P3         |    50
+          3 | P3         |    30
+          4 | P2         |    20
+    ```
+
+    **products**
+
+    ```text
+     product_id | name |    category
+    ------------+------+-----------------
+     P1         | Desk | Furniture
+     P2         | Lamp | Furniture
+     P3         | Pen  | Office Supplies
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT p.category, SUM(i.sales) AS total_sales
+    FROM order_items AS i
+    JOIN products AS p ON i.product_id = p.product_id
+    GROUP BY p.category;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`2`"
+
+- ask: |-
+    In which order does PostgreSQL process these clauses?
+  one_of:
+    - "`FROM` and `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `ORDER BY`, `LIMIT`."
+    - "`SELECT`, `FROM` and `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`."
+    - "`FROM`, `WHERE`, `GROUP BY`, `HAVING`, `JOIN`, `SELECT`, `ORDER BY`, `LIMIT`."
+    - "`FROM` and `JOIN`, `GROUP BY`, `WHERE`, `HAVING`, `SELECT`, `LIMIT`, `ORDER BY`."
+  answer: "`FROM` and `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `ORDER BY`, `LIMIT`."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **order_items**
+
+    ```text
+     row_id | product_id | sales
+    --------+------------+-------
+          1 | P1         |   100
+          2 | P3         |    50
+          3 | P3         |    30
+          4 | P2         |    20
+    ```
+
+    **products**
+
+    ```text
+     product_id | name
+    ------------+------
+     P1         | Desk
+     P2         | Lamp
+     P3         | Pen
+    ```
+
+    `HAVING` works on joined tables as well. Which products does this query return?
+
+    ```sql
+    SELECT p.name AS product, SUM(i.sales) AS total_sales
+    FROM order_items AS i
+    JOIN products AS p ON i.product_id = p.product_id
+    GROUP BY p.product_id, p.name
+    HAVING SUM(i.sales) >= 50;
+    ```
+  any_of:
+    - "Desk"
+    - "Lamp"
+    - "Pen"
+  answer: ["Desk","Pen"]
+
+- ask: |-
+    Imagine our database only contained these rows. Two different products are called Staples.
+
+    **products**
+
+    ```text
+     product_id |  name
+    ------------+---------
+     P1         | Desk
+     P2         | Staples
+     P3         | Staples
+    ```
+
+    **order_items**
+
+    ```text
+     row_id | product_id | sales
+    --------+------------+-------
+          1 | P1         |   100
+          2 | P2         |    10
+          3 | P3         |     5
+          4 | P3         |     5
+    ```
+
+    We group by the name alone. What does this query show for `Staples`?
+
+    ```sql
+    SELECT p.name, SUM(i.sales) AS total_sales
+    FROM order_items AS i
+    JOIN products AS p ON i.product_id = p.product_id
+    GROUP BY p.name;
+    ```
+  one_of:
+    - "One row with `20`. Both products have landed in the same group."
+    - "Two rows with `10` each, one for each product."
+    - "One row with `10`."
+    - "Nothing. The query fails, because two products share a name."
+  answer: "One row with `20`. Both products have landed in the same group."
+
+- ask: |-
+    Imagine our database only contained these rows. Two different products are called Staples.
+
+    **products**
+
+    ```text
+     product_id |  name
+    ------------+---------
+     P1         | Desk
+     P2         | Staples
+     P3         | Staples
+    ```
+
+    **order_items**
+
+    ```text
+     row_id | product_id | sales
+    --------+------------+-------
+          1 | P1         |   100
+          2 | P2         |    10
+          3 | P3         |     5
+          4 | P3         |     5
+    ```
+
+    This time we group by the key and the name. What does this query show for `Staples`?
+
+    ```sql
+    SELECT p.name, SUM(i.sales) AS total_sales
+    FROM order_items AS i
+    JOIN products AS p ON i.product_id = p.product_id
+    GROUP BY p.product_id, p.name;
+    ```
+  one_of:
+    - "One row with `20`. Both products have landed in the same group."
+    - "Two rows with `10` each, one for each product."
+    - "One row with `10`."
+    - "Nothing. The query fails, because two products share a name."
+  answer: "Two rows with `10` each, one for each product."
+
+- ask: |-
+    Several products can share a name. We'd like one row per product, with its name. How should we group?
+  one_of:
+    - "`GROUP BY p.name`"
+    - "`GROUP BY p.product_id, p.name`"
+    - "`GROUP BY p.category`"
+    - "`GROUP BY i.row_id`"
+  answer: "`GROUP BY p.product_id, p.name`"
+
+- ask: |-
+    This query fails. Why?
+
+    ```sql
+    SELECT p.name, p.category, SUM(i.sales) AS total_sales
+    FROM order_items AS i
+    JOIN products AS p ON i.product_id = p.product_id
+    GROUP BY p.name;
+    ```
+  one_of:
+    - "We can't use `GROUP BY` in a query that has a `JOIN`."
+    - "`SUM` only works with the columns of the first table."
+    - "A query can't show columns of two different tables."
+    - "`p.category` is shown, but it isn't in `GROUP BY` and it isn't inside an aggregate function."
+  answer: "`p.category` is shown, but it isn't in `GROUP BY` and it isn't inside an aggregate function."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    **order_items**
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | O1       |   100
+          2 | O1       |    50
+          3 | O2       |    30
+          4 | O3       |    20
+    ```
+
+    We'd like to know how many orders each customer has placed. What does this query show for Ana?
+
+    ```sql
+    SELECT c.name, COUNT(*) AS orders
+    FROM customers AS c
+    JOIN orders AS o ON c.customer_id = o.customer_id
+    JOIN order_items AS i ON o.order_id = i.order_id
+    GROUP BY c.customer_id, c.name;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`3`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    **order_items**
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | O1       |   100
+          2 | O1       |    50
+          3 | O2       |    30
+          4 | O3       |    20
+    ```
+
+    Ana has placed two orders, but this query says three. Why?
+
+    ```sql
+    SELECT c.name, COUNT(*) AS orders
+    FROM customers AS c
+    JOIN orders AS o ON c.customer_id = o.customer_id
+    JOIN order_items AS i ON o.order_id = i.order_id
+    GROUP BY c.customer_id, c.name;
+    ```
+  one_of:
+    - "`COUNT(*)` also counts the orders of the other customers."
+    - "The join has matched Ana with one of Ben's orders."
+    - "`COUNT(*)` counts the columns of the wide row."
+    - "Once we've joined `order_items`, one row is one order line. Order `O1` has two lines, so it's counted twice."
+  answer: "Once we've joined `order_items`, one row is one order line. Order `O1` has two lines, so it's counted twice."
+
+- ask: |-
+    We've joined `customers`, `orders` and `order_items`, so an order appears once for each of its lines. Which expression counts each order only once?
+  one_of:
+    - "`COUNT(*)`"
+    - "`COUNT(o.order_id)`"
+    - "`COUNT(DISTINCT o.order_id)`"
+    - "`SUM(o.order_id)`"
+  answer: "`COUNT(DISTINCT o.order_id)`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    **order_items**
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | O1       |   100
+          2 | O1       |    50
+          3 | O2       |    30
+          4 | O3       |    20
+    ```
+
+    The sales aren't affected, because each line appears only once. What does this query show for Ana?
+
+    ```sql
+    SELECT c.name, SUM(i.sales) AS total_sales
+    FROM customers AS c
+    JOIN orders AS o ON c.customer_id = o.customer_id
+    JOIN order_items AS i ON o.order_id = i.order_id
+    GROUP BY c.customer_id, c.name;
+    ```
+  one_of:
+    - "`100`"
+    - "`150`"
+    - "`180`"
+    - "`200`"
+  answer: "`180`"

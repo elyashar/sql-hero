@@ -8,7 +8,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ## A customer who doesn't exist
 
@@ -26,7 +26,7 @@ ERROR:  insert or update on table "orders" violates foreign key constraint "orde
 DETAIL:  Key (customer_id)=(PO-19159) is not present in table "customers".
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 Read the last line of the error message. PostgreSQL looked for `PO-19159` in `customers` and couldn't find it, so it rejected the entire order. We don't need to delete `TEST-001` because it was never inserted.
 
@@ -39,7 +39,7 @@ Keeping references between tables valid is known as [**referential integrity**](
 
 Imagine someone deletes Phillina's record from `customers`. Her order would still refer to `PO-19195`, but we'd have no way of finding out who that was. Would our foreign key protect us in this direction as well?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Remember Melanie? Let's start a transaction before trying anything.
 
@@ -61,7 +61,7 @@ DETAIL:  Key (customer_id)=(PO-19195) is still referenced from table "orders".
 
 The last error told us a customer was **missing**. This time PostgreSQL is telling us that an order still **references** the customer we're trying to delete.
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 The prompt should now read `superstore=!>`. End the failed transaction before continuing.
 
@@ -76,7 +76,7 @@ ROLLBACK
 > [!WARNING]
 > The foreign key prevented the deletion in our example. PostgreSQL also lets us configure other behaviours, such as [`ON DELETE CASCADE`](https://www.postgresql.org/docs/17/ddl-constraints.html#DDL-CONSTRAINTS-FK), which would automatically delete the customer's orders as well. We want to keep Superstore's order history, so we've left the default behaviour in place.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Your turn!
 
@@ -89,7 +89,7 @@ Let's add two more orders from the **Orders** worksheet. Take a look at **Row ID
 
 One belongs to Phillina and the other to Vivek Sundaresam. Can you add both orders using a single `INSERT` statement? Do we need to insert either customer again?
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Compare your statement with the one below. If you've already added both orders, skip this command.
 
@@ -114,7 +114,7 @@ FROM orders
 ORDER BY order_date;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
     order_id    | customer_id | order_date
@@ -135,6 +135,6 @@ Look at the first and last rows. Phillina's customer ID appears twice in `orders
 
 Judging by their orders, Vivek and Phillina have similar taste in office furniture. Take a look at the **Product ID** on **Row IDs 2575 and 3719**. Notice anything interesting?
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 How many times should we store the details of that chair?

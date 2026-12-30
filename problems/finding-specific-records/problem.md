@@ -2,7 +2,7 @@
 
 You've just received another email from Superstore's Sales department.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Sales Department\
 > **Subject:** Missing customer segments
@@ -23,7 +23,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 So far, whenever we've wanted to retrieve information from our `customers` table, we've executed the following query.
 
@@ -72,7 +72,7 @@ WHERE segment = 'Corporate';
 (1 row)
 ```
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Let's break down our query.
 
@@ -91,7 +91,7 @@ PostgreSQL evaluates the condition for each row and returns only those for which
 
 Try writing a query that retrieves the customer IDs and names of all the customers belonging to the **Home Office** segment.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Your query should look something like this.
 
@@ -129,7 +129,7 @@ Go ahead and execute it.
 
 Wait a minute! Where are Lycoris and Vivek? 😱
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Remember that `NULL` represents missing or unknown information. Can we say that an unknown value is equal to another unknown value? We simply don't know!
 
@@ -138,7 +138,7 @@ In SQL, comparing a value to `NULL` using `=` produces an **unknown** result. An
 > [!WARNING]
 > Use [`IS NULL`](https://www.postgresql.org/docs/17/functions-comparison.html) to check whether a value is missing. PostgreSQL won't report a syntax error if you use `= NULL`, which makes this particular mistake quite easy to overlook.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Check your work
 
@@ -150,7 +150,7 @@ FROM customers
 WHERE segment IS NULL;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  customer_id |       name
@@ -178,7 +178,7 @@ You should get **five rows**. Together with the two customers whose segment is m
 
 A few minutes later, you've received a reply from the Sales department.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Sales Department\
 > **Subject:** Re: Missing customer segments
@@ -191,6 +191,6 @@ A few minutes later, you've received a reply from the Sales department.
 
 We've already learned how to insert new records and retrieve existing ones. But how do we **modify** information we've already stored? And more importantly, how do we make sure we only modify the records we're interested in?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 In the next lesson, we'll discover the `UPDATE` statement.

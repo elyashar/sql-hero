@@ -4,7 +4,7 @@ We've got a small problem. **Row ID 9** in the workbook tells us that Maria Etez
 
 How do we find the right `product_id` for every single line in the file?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 ## Our first JOIN
 
@@ -14,7 +14,7 @@ Connect to Superstore and let's try something with Maria's purchase.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 A [`JOIN`](https://www.postgresql.org/docs/17/tutorial-join.html) allows us to combine information from different tables. We'll explore joins in detail later in the course. For now, let's see what happens if we match each line in the worksheet with the products that have the same code.
 
@@ -36,7 +36,7 @@ ORDER BY p.name;
 
 Wait a minute! We've asked for **one line** and PostgreSQL has returned **two rows**! 😱
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Both products have the same code, so both satisfy the condition we've given PostgreSQL. Let's take a closer look at the query.
 
@@ -124,7 +124,7 @@ INSERT 0 10179
 
 Where did the other seven lines go? We added six of them when we created `order_items` and one more when Anthony returned his eight round tables. Those seven row IDs already existed, so PostgreSQL skipped them.
 
-<p align="center"><img src="../../assets/phillinas-order.png" width="470" alt="Follow the line from customers to orders to order_items. Phillina has one order with three items, and the SQL Hero cat celebrates."></p>
+<p align="center"><img src="../../assets/phillinas-order.webp" width="470" alt="One customer, Phillina, places one order containing three items. The line connects customers, orders and order_items."></p>
 
 ## Check your work
 
@@ -151,7 +151,7 @@ Good! We can still investigate them later without having lost any information. L
 SELECT COUNT(*) FROM order_items;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  count
@@ -172,6 +172,6 @@ COMMIT;
 
 We've already recorded Anthony's return. The **Returns** worksheet contains another 295 records. What would happen if one of them belonged to an order we'd set aside for review?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Time to find out!

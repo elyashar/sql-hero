@@ -11,7 +11,7 @@ We've created a **database** for **Superstore**, but we haven't defined how we'r
 
 Remember the **data duplication** problem we discussed in our first lesson? Phillina's information appears three times because she purchased three different products in the same order. Let's start solving that problem, by storing customer data **once**!.
 
-<p align="center"><img src="../../assets/data-duplication.png" width="270" alt="The SQL Hero cat looks dizzy. Two rows say Phillina, but the third says Philina with one l."></p>
+<p align="center"><img src="../../assets/data-duplication.webp" width="270" alt="The same customer appears three times. Two cards say Phillina and one says Philina with a single l."></p>
 
 ## Designing the customers table
 
@@ -23,7 +23,7 @@ We'll create a dedicated table to store information about our **customers**. Bef
 | `name` | The customer's full name | Darren Powers |
 | `segment` | The customer segment | Consumer |
 
-<p align="center"><img src="../../assets/blueprint-cat.png" width="300" alt="The SQL Hero cat sketches three connected database tables on a blueprint."></p>
+<p align="center"><img src="../../assets/blueprint-cat.webp" width="300" alt="The tabby studies a blueprint of three connected tables."></p>
 
 Our table will be called `customers`, and if we were to populate it using the four rows from our previous example, it would look like this:
 
@@ -69,7 +69,7 @@ Throughout this course, we'll use:
 - Plural names for tables (`customers` instead of `customer`).
 - Descriptive names for columns (`unit_price` instead of `price`, `order_date` instead of `date`, `customer_id` instead of `cid`).
 
-<p align="center"><img src="../../assets/handshake-cats.png" width="270" alt="The SQL Hero cat and a colleague shake paws to agree on naming conventions."></p>
+<p align="center"><img src="../../assets/handshake-cats.webp" width="270" alt="Two cats shake paws in agreement."></p>
 
 | Recommended | Avoid |
 |---|---|
@@ -133,7 +133,7 @@ In our first lesson, we used the word *schema* to describe the overall structure
 
 You'll encounter both meanings throughout your SQL journey.
 
-<p align="center"><img src="../../assets/two-meanings-of-schema.png" width="360" alt="A puzzled cat considers two meanings of schema. Blue shows the database design and red shows a named container for tables."></p>
+<p align="center"><img src="../../assets/two-meanings-of-schema.webp" width="360" alt="A blueprint shows the design of a database. A folder represents a named schema containing tables."></p>
 
 ## The public schema
 
@@ -169,7 +169,7 @@ Let's see what we currently have. Open your terminal and connect to PostgreSQL:
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ### Listing schemas
 
@@ -249,7 +249,7 @@ We've decided what our first table will be called and which columns it will cont
 
 > **What kind of information can each column store?**
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Can a **customer ID** contain letters? Can a **price** contain decimal numbers? How should we store a date? And remember those two calculations from the previous lesson?
 

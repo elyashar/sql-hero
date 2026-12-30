@@ -22,7 +22,7 @@ Fred Suzuki,South
 
 `ls` lists the contents of a directory and `cat` displays the contents of a file. You might want to resist the temptation to try that last command on `orders.csv`! 😅
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 > [!NOTE]
 > The `data` directory belongs to this exercise. It'll be available when you open **this lesson's terminal**. Once we've imported the data, we'll be able to access it from any lesson using our persistent PostgreSQL database.
@@ -78,7 +78,7 @@ COPY 4
 
 Four rows imported! 🎉
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 Let's break down the command.
 
@@ -112,7 +112,7 @@ SELECT * FROM staging.people ORDER BY region;
 
 We'll need a column for each of the 21 fields in the file. Have a look at the primary key before executing the statement. Why did we choose `row_id` instead of `order_id`?
 
-<p align="center"><img src="../../assets/blueprint-cat.png" width="300" alt="The SQL Hero cat sketches three connected database tables on a blueprint."></p>
+<p align="center"><img src="../../assets/blueprint-cat.webp" width="300" alt="The tabby studies a blueprint of three connected tables."></p>
 
 ```sql
 CREATE TABLE staging.orders (
@@ -167,7 +167,7 @@ CREATE TABLE staging.returns (
 
 Can you work out the command to import `data/returns.csv`?
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Compare your command with the one below. If you've already imported the file, skip this command.
 
@@ -182,7 +182,7 @@ COPY 296
 > [!WARNING]
 > Import each file **once**. If your prompt changes to `superstore=!>`, execute `ROLLBACK;` and start again from **Step 1**. If you've already committed all three imports, skip straight to the checks below. Running `ROLLBACK;` can't undo a completed transaction.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Check your work
 
@@ -203,7 +203,7 @@ SELECT COUNT(*) FROM staging.orders;
 SELECT COUNT(*) FROM public.orders;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  count
@@ -224,4 +224,4 @@ COMMIT;
 
 Search for **Row ID 99** in the **Orders** worksheet. The postal code for Linden, New Jersey, is stored as `7036`. What might have happened to the first digit?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>

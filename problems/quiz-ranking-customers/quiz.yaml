@@ -1,0 +1,232 @@
+- ask: |-
+    What does `ROW_NUMBER()` do?
+  one_of:
+    - "It assigns a number to each row: 1, 2, 3 and so on, in the order we ask for inside `OVER`."
+    - "It counts the rows of a table and returns a single number."
+    - "It returns the `row_id` column of a table."
+    - "It removes the repeated rows."
+  answer: "It assigns a number to each row: 1, 2, 3 and so on, in the order we ask for inside `OVER`."
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    `PARTITION BY region` makes the numbering start again whenever the region changes. Which month gets position 1 in East?
+
+    ```sql
+    SELECT region, month_start,
+           ROW_NUMBER() OVER (
+               PARTITION BY region
+               ORDER BY sales DESC, month_start
+           ) AS position
+    FROM monthly;
+    ```
+  one_of:
+    - "December 2025"
+    - "January 2026"
+    - "February 2026"
+    - "January and February both get position 1."
+  answer: "January 2026"
+
+- ask: |-
+    This query has two `ORDER BY` clauses. What does each of them decide?
+
+    ```sql
+    SELECT region, month_start,
+           ROW_NUMBER() OVER (
+               PARTITION BY region
+               ORDER BY sales DESC, month_start
+           ) AS position
+    FROM monthly
+    ORDER BY region, position;
+    ```
+  one_of:
+    - "The one at the end decides who gets position 1. The one inside `OVER` decides how the results are displayed."
+    - "Both decide who gets position 1."
+    - "The one inside `OVER` decides who gets position 1. The one at the end decides how the results are displayed."
+    - "The second one replaces the first."
+  answer: "The one inside `OVER` decides who gets position 1. The one at the end decides how the results are displayed."
+
+- ask: |-
+    `VALUES` appears inside a CTE here. What does it do?
+
+    ```sql
+    WITH spending(name, amount) AS (
+        VALUES ('Ana', 100), ('Ben', 100), ('Cleo', 80)
+    )
+    SELECT * FROM spending;
+    ```
+  one_of:
+    - "It inserts three customers into the `spending` table."
+    - "It checks that three values exist in `spending`."
+    - "It creates a view called `spending`."
+    - "It lets us supply three rows ourselves, without adding anything to our database."
+  answer: "It lets us supply three rows ourselves, without adding anything to our database."
+
+- ask: |-
+    Ana and Ben both spent 100 and Cleo spent 80. Which place does `RANK()` give Cleo?
+
+    ```sql
+    WITH spending(name, amount) AS (
+        VALUES ('Ana', 100), ('Ben', 100), ('Cleo', 80)
+    )
+    SELECT name, amount,
+           RANK() OVER (ORDER BY amount DESC) AS place
+    FROM spending;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`NULL`"
+  answer: "`3`"
+
+- ask: |-
+    Ana and Ben both spent 100 and Cleo spent 80. Which position does `ROW_NUMBER()` give Ben?
+
+    ```sql
+    WITH spending(name, amount) AS (
+        VALUES ('Ana', 100), ('Ben', 100), ('Cleo', 80)
+    )
+    SELECT name, amount,
+           ROW_NUMBER() OVER (ORDER BY amount DESC, name) AS position
+    FROM spending;
+    ```
+  one_of:
+    - "`1`, the same as Ana."
+    - "`2`. The name decides who goes first when two amounts are equal."
+    - "`3`"
+    - "`NULL`"
+  answer: "`2`. The name decides who goes first when two amounts are equal."
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    Which statements about the results of this query are true?
+
+    ```sql
+    SELECT region, month_start,
+           RANK() OVER (
+               PARTITION BY region ORDER BY sales DESC
+           ) AS place
+    FROM monthly;
+    ```
+  any_of:
+    - "January and February share first place in East."
+    - "December comes second in East."
+    - "December comes first in West."
+    - "Exactly two rows have `place = 1` across the whole table."
+  answer: ["January and February share first place in East.","December comes first in West."]
+
+- ask: |-
+    What's the difference between `ROW_NUMBER()` and `RANK()` when two rows are tied?
+  one_of:
+    - "`ROW_NUMBER()` gives every row a different number. `RANK()` gives tied rows the same place."
+    - "`RANK()` gives every row a different number. `ROW_NUMBER()` gives tied rows the same place."
+    - "None. They always return the same numbers."
+    - "`RANK()` fails with an error when there's a tie."
+  answer: "`ROW_NUMBER()` gives every row a different number. `RANK()` gives tied rows the same place."
+
+- ask: |-
+    Each regional manager has exactly three gifts. Ana spent 100, Ben 90, and Cleo and Dan 80 each. How many names would `RANK()` and `place <= 3` give us?
+  one_of:
+    - "Three"
+    - "Four. Cleo and Dan share third place."
+    - "Two"
+    - "One"
+  answer: "Four. Cleo and Dan share third place."
+
+- ask: |-
+    When two customers have spent the same amount, we settle the tie using `customer_id` and not the customer's name. Why?
+  one_of:
+    - "Names can't be sorted."
+    - "`ROW_NUMBER()` only accepts one column in `ORDER BY`."
+    - "Customer IDs are shorter."
+    - "Two customers can share a name, as our Harry Olsons do. A customer ID is never repeated."
+  answer: "Two customers can share a name, as our Harry Olsons do. A customer ID is never repeated."
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    `LIMIT` can't give us the best month of each region. Which rows does this query return?
+
+    ```sql
+    WITH ranked AS (
+        SELECT region, month_start, sales,
+               ROW_NUMBER() OVER (
+                   PARTITION BY region
+                   ORDER BY sales DESC, month_start
+               ) AS place
+        FROM monthly
+    )
+    SELECT region, month_start, sales
+    FROM ranked
+    WHERE place = 1;
+    ```
+  any_of:
+    - "East in January 2026"
+    - "East in February 2026"
+    - "West in December 2025"
+    - "West in February 2026"
+  answer: ["East in January 2026","West in December 2025"]
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT region, month_start, sales
+    FROM monthly
+    ORDER BY sales DESC
+    LIMIT 1;
+    ```
+  one_of:
+    - "One row in total, the best month of the whole table."
+    - "Two rows, the best month of each region."
+    - "Six rows."
+    - "None."
+  answer: "One row in total, the best month of the whole table."

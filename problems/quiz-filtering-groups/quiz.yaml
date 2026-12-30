@@ -1,0 +1,213 @@
+- ask: |-
+    This query fails with `aggregate functions are not allowed in WHERE`. Why?
+
+    ```sql
+    SELECT customer_id, COUNT(*) AS orders
+    FROM orders
+    WHERE COUNT(*) >= 13
+    GROUP BY customer_id;
+    ```
+  one_of:
+    - "Because `WHERE` runs before the groups are made, so there's nothing to count yet."
+    - "Because `COUNT(*)` can't be compared with a number."
+    - "Because `WHERE` has to go after `GROUP BY`."
+    - "Because 13 is too large."
+  answer: "Because `WHERE` runs before the groups are made, so there's nothing to count yet."
+
+- ask: |-
+    What is the `HAVING` clause for?
+  one_of:
+    - "It filters the individual rows before the groups are made."
+    - "It filters the groups after they've been made."
+    - "It sorts the groups."
+    - "It gives a name to an aggregate function."
+  answer: "It filters the groups after they've been made."
+
+- ask: |-
+    Where does `HAVING` go in a query?
+  one_of:
+    - "Right after `FROM`."
+    - "Before `WHERE`."
+    - "Right after `GROUP BY`."
+    - "At the very end, after `LIMIT`."
+  answer: "Right after `GROUP BY`."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | CA-1     |   100
+          2 | CA-1     |    50
+          3 | CA-2     |   200
+          4 | CA-3     |    30
+          5 | CA-3     |    20
+    ```
+
+    Which orders does this query return?
+
+    ```sql
+    SELECT order_id, SUM(sales) AS total_sales
+    FROM order_items
+    GROUP BY order_id
+    HAVING SUM(sales) >= 150;
+    ```
+  any_of:
+    - "`CA-1`"
+    - "`CA-2`"
+    - "`CA-3`"
+  answer: ["`CA-1`","`CA-2`"]
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id
+    --------+----------
+          1 | CA-1
+          2 | CA-1
+          3 | CA-2
+          4 | CA-3
+          5 | CA-3
+    ```
+
+    `HAVING` works with any aggregate function. Which orders does this query return?
+
+    ```sql
+    SELECT order_id, COUNT(*) AS lines
+    FROM order_items
+    GROUP BY order_id
+    HAVING COUNT(*) >= 2;
+    ```
+  any_of:
+    - "`CA-1`"
+    - "`CA-2`"
+    - "`CA-3`"
+  answer: ["`CA-1`","`CA-3`"]
+
+- ask: |-
+    This query fails with `column "total_sales" does not exist`. Why?
+
+    ```sql
+    SELECT order_id, SUM(sales) AS total_sales
+    FROM order_items
+    GROUP BY order_id
+    HAVING total_sales >= 150;
+    ```
+  one_of:
+    - "Because an alias can't contain an underscore."
+    - "Because `HAVING` only works with `COUNT`."
+    - "Because `total_sales` should be written in quotes."
+    - "Because the alias is created in the SELECT list, and `HAVING` runs before it. We have to repeat the calculation."
+  answer: "Because the alias is created in the SELECT list, and `HAVING` runs before it. We have to repeat the calculation."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id | sales | discount
+    --------+----------+-------+----------
+          1 | CA-1     |   100 |        0
+          2 | CA-1     |    50 |      0.2
+          3 | CA-2     |   200 |      0.2
+          4 | CA-3     |    30 |        0
+          5 | CA-3     |    20 |      0.5
+    ```
+
+    We can use `WHERE` and `HAVING` in the same query. Which orders does this one return?
+
+    ```sql
+    SELECT order_id, SUM(sales) AS total_sales
+    FROM order_items
+    WHERE discount > 0
+    GROUP BY order_id
+    HAVING SUM(sales) >= 100;
+    ```
+  any_of:
+    - "`CA-1`"
+    - "`CA-2`"
+    - "`CA-3`"
+  answer: ["`CA-2`"]
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | CA-1     |   100
+          2 | CA-1     |    50
+          3 | CA-2     |   200
+          4 | CA-3     |    30
+          5 | CA-3     |    20
+    ```
+
+    Finance wants the orders whose total sales are below 100 dollars. Which orders does this query return?
+
+    ```sql
+    SELECT order_id, SUM(sales) AS total_sales
+    FROM order_items
+    GROUP BY order_id
+    HAVING SUM(sales) < 100;
+    ```
+  any_of:
+    - "`CA-1`"
+    - "`CA-2`"
+    - "`CA-3`"
+  answer: ["`CA-3`"]
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id | sales
+    --------+----------+-------
+          1 | CA-1     |   100
+          2 | CA-1     |    50
+          3 | CA-2     |   200
+          4 | CA-3     |    30
+          5 | CA-3     |    20
+    ```
+
+    This time we've used `WHERE` by mistake. It only keeps the lines worth less than 100 dollars, before the groups are made. Which orders does the query return?
+
+    ```sql
+    SELECT order_id, SUM(sales) AS total_sales
+    FROM order_items
+    WHERE sales < 100
+    GROUP BY order_id;
+    ```
+  any_of:
+    - "`CA-1`"
+    - "`CA-2`"
+    - "`CA-3`"
+  answer: ["`CA-1`","`CA-3`"]
+
+- ask: |-
+    Which of these statements about `WHERE` and `HAVING` are true?
+  any_of:
+    - "`WHERE` filters individual rows before the groups are made."
+    - "`HAVING` filters groups after they've been made."
+    - "We can write `WHERE SUM(sales) > 100`."
+    - "A query can't use both `WHERE` and `HAVING`."
+    - "A condition that doesn't need an aggregate function belongs in `WHERE`."
+  answer: ["`WHERE` filters individual rows before the groups are made.","`HAVING` filters groups after they've been made.","A condition that doesn't need an aggregate function belongs in `WHERE`."]
+
+- ask: |-
+    A condition that doesn't need an aggregate function belongs in `WHERE`. Why?
+  one_of:
+    - "Because the sooner PostgreSQL gets rid of the rows we don't need, the less work it has to do."
+    - "Because `HAVING` can only be used once in a query."
+    - "Because `HAVING` doesn't accept numbers."
+    - "Because `WHERE` runs after the groups are made."
+  answer: "Because the sooner PostgreSQL gets rid of the rows we don't need, the less work it has to do."
+
+- ask: |-
+    In which order does PostgreSQL process these clauses?
+  one_of:
+    - "`FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `ORDER BY`, `LIMIT`."
+    - "`FROM`, `HAVING`, `WHERE`, `GROUP BY`, `SELECT`, `ORDER BY`, `LIMIT`."
+    - "`SELECT`, `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`."
+    - "`FROM`, `WHERE`, `HAVING`, `GROUP BY`, `SELECT`, `LIMIT`, `ORDER BY`."
+  answer: "`FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `ORDER BY`, `LIMIT`."

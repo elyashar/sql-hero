@@ -1,0 +1,270 @@
+- ask: |-
+    The worksheet describes where each order was sent using five columns. The country and the region depend on the state, and they're already in `states`. Which columns do we add to `orders`?
+  any_of:
+    - "`city`"
+    - "`state_province`"
+    - "`postal_code`"
+    - "`country`"
+    - "`region`"
+  answer: ["`city`","`state_province`","`postal_code`"]
+
+- ask: |-
+    Our `orders` table doesn't have a `region` column, and it doesn't need one. How do we find the region of an order?
+  one_of:
+    - "We join `orders` to `states` using the state of the order."
+    - "We look it up in the worksheet every time."
+    - "We can't. The region is lost."
+    - "We ask for it using `orders.region`."
+  answer: "We join `orders` to `states` using the state of the order."
+
+- ask: |-
+    Imagine the worksheet contained these five lines.
+
+    **staging.lines**
+
+    ```text
+     row_id | order_id |   city   | postal_code
+    --------+----------+----------+-------------
+          1 | O1       | Calgary  | T1Y
+          2 | O1       | Edmonton | T5A
+          3 | O1       | Calgary  | T1Y
+          4 | O2       | Austin   | 73301
+          5 | O2       | Austin   | 73301
+    ```
+
+    Before copying the address into `orders`, we check that the lines of each order agree. Which orders does this query return?
+
+    ```sql
+    SELECT order_id
+    FROM staging.lines
+    GROUP BY order_id
+    HAVING COUNT(DISTINCT city) > 1
+        OR COUNT(DISTINCT postal_code) > 1;
+    ```
+  one_of:
+    - "`O1`"
+    - "`O2`"
+    - "Both"
+    - "Neither"
+  answer: "`O1`"
+
+- ask: |-
+    Two of an order's lines say Calgary and one says Edmonton. Why do we have to sort that out before we copy the city into `orders` using `UPDATE ... FROM`?
+  one_of:
+    - "`UPDATE ... FROM` would fail and delete the order."
+    - "`UPDATE ... FROM` would pick one of the two cities without saying a word."
+    - "`UPDATE ... FROM` would create one order for each city."
+    - "`UPDATE ... FROM` only works with numbers."
+  answer: "`UPDATE ... FROM` would pick one of the two cities without saying a word."
+
+- ask: |-
+    Imagine the worksheet contained these five lines.
+
+    **staging.lines**
+
+    ```text
+     row_id | order_id |   city   | postal_code
+    --------+----------+----------+-------------
+          1 | O1       | Calgary  | T1Y
+          2 | O1       | Edmonton | T5A
+          3 | O1       | Calgary  | T1Y
+          4 | O2       | Austin   | 73301
+          5 | O2       | Austin   | 73301
+    ```
+
+    Logistics tells us the order `O1` was delivered to Edmonton. How does PostgreSQL answer this statement?
+
+    ```sql
+    UPDATE staging.lines
+    SET city = 'Edmonton',
+        postal_code = 'T5A'
+    WHERE order_id = 'O1'
+      AND city = 'Calgary';
+    ```
+  one_of:
+    - "`UPDATE 1`"
+    - "`UPDATE 2`"
+    - "`UPDATE 3`"
+    - "`UPDATE 5`"
+  answer: "`UPDATE 2`"
+
+- ask: |-
+    What does the comma do in this statement?
+
+    ```sql
+    UPDATE staging.lines
+    SET city = 'Edmonton',
+        postal_code = 'T5A'
+    WHERE order_id = 'O1';
+    ```
+  one_of:
+    - "It separates two statements."
+    - "It joins both values into a single column."
+    - "It lets `SET` change several columns in the same statement."
+    - "It makes the second change optional."
+  answer: "It lets `SET` change several columns in the same statement."
+
+- ask: |-
+    Which statement adds two columns to `orders` at once?
+  one_of:
+    - "`ALTER TABLE orders ADD COLUMN city TEXT, postal_code TEXT;`"
+    - "`ALTER TABLE orders ADD COLUMN city TEXT, ADD COLUMN postal_code TEXT;`"
+    - "`ALTER TABLE orders ADD COLUMNS (city TEXT, postal_code TEXT);`"
+    - "`ALTER TABLE orders ADD COLUMN city TEXT AND postal_code TEXT;`"
+  answer: "`ALTER TABLE orders ADD COLUMN city TEXT, ADD COLUMN postal_code TEXT;`"
+
+- ask: |-
+    Our `orders` table already has rows. We add a column that is born with a foreign key, and every existing order gets a `NULL` in it. Why doesn't PostgreSQL complain?
+
+    ```sql
+    ALTER TABLE orders
+    ADD COLUMN state_province TEXT REFERENCES states (state_province);
+    ```
+  one_of:
+    - "`NULL` is one of the states in our `states` table."
+    - "A foreign key is only checked when we delete rows."
+    - "PostgreSQL fills the new column with the first state it finds."
+    - "A foreign key only checks the values that exist. A `NULL` means we don't know yet, and there's nothing to look up."
+  answer: "A foreign key only checks the values that exist. A `NULL` means we don't know yet, and there's nothing to look up."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer | state
+    ----------+----------+-------
+     O1       | Ana      | Texas
+     O2       | Ben      | Texas
+     O3       | Cleo     | Ohio
+    ```
+
+    **states**
+
+    ```text
+     state_province | region
+    ----------------+---------
+     Ohio           | East
+     Texas          | Central
+     Utah           | West
+    ```
+
+    We add a foreign key to `orders`. Its `state` column allows `NULL`. Which of these values would PostgreSQL accept as the state of a new order?
+
+    ```sql
+    ALTER TABLE orders
+    ADD FOREIGN KEY (state) REFERENCES states (state_province);
+    ```
+  any_of:
+    - "`'Utah'`"
+    - "`'Atlantis'`"
+    - "`'texas'`"
+    - "`NULL`"
+  answer: ["`'Utah'`","`NULL`"]
+
+- ask: |-
+    We've just added three address columns to `orders`, and they're still full of `NULL`s. Which constraint do we have to wait for?
+  one_of:
+    - "`NOT NULL`. It can't be added until every order has its address."
+    - "The foreign key. It can't be added while the column has `NULL`s."
+    - "Both. No constraint can be added to a column with `NULL`s."
+    - "Neither. Both can be added straight away."
+  answer: "`NOT NULL`. It can't be added until every order has its address."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | state
+    ----------+-------
+     O1       | Texas
+     O2       | Texas
+     O3       | Ohio
+    ```
+
+    **states**
+
+    ```text
+     state_province | region
+    ----------------+---------
+     Ohio           | East
+     Texas          | Central
+     Utah           | West
+    ```
+
+    **regions**
+
+    ```text
+     region  |      manager
+    ---------+-------------------
+     Central | Roxanne Rodriguez
+     East    | Chuck Magee
+     West    | Sadie Pawthorne
+    ```
+
+    Every order points at a state, every state points at a region, and every region knows its manager. Which manager does this query show for the order `O3`?
+
+    ```sql
+    SELECT o.order_id, s.region, r.manager
+    FROM orders AS o
+    JOIN states AS s ON o.state = s.state_province
+    JOIN regions AS r ON s.region = r.region;
+    ```
+  one_of:
+    - "Roxanne Rodriguez"
+    - "Sadie Pawthorne"
+    - "Chuck Magee"
+    - "None. `O3` doesn't appear in the results."
+  answer: "Chuck Magee"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | state
+    ----------+-------
+     O1       | Texas
+     O2       | Texas
+     O3       | Ohio
+    ```
+
+    **states**
+
+    ```text
+     state_province | region
+    ----------------+---------
+     Ohio           | East
+     Texas          | Central
+     Utah           | West
+    ```
+
+    **regions**
+
+    ```text
+     region  |      manager
+    ---------+-------------------
+     Central | Roxanne Rodriguez
+     East    | Chuck Magee
+     West    | Sadie Pawthorne
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT s.region, r.manager, COUNT(*) AS orders
+    FROM orders AS o
+    JOIN states AS s ON o.state = s.state_province
+    JOIN regions AS r ON s.region = r.region
+    GROUP BY s.region, r.manager;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`, because no order was sent to the West region."
+    - "`3`, one for each region."
+    - "`3`, one for each order."
+  answer: "`2`, because no order was sent to the West region."

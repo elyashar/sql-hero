@@ -8,7 +8,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 ```sql
 SELECT row_id, quantity, sales, discount, profit
@@ -25,7 +25,7 @@ WHERE row_id = 227;
 
 A discount of `0.5`. That's **50% off**! 😱 Someone sold six units at half price, and it cost Superstore more than 1,800 dollars.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Is this a one-off, or do we have a habit of giving money away? To find out, we'll need to ask more precise questions.
 
@@ -130,7 +130,7 @@ WHERE sales >= 5000 AND discount >= 0.4 OR profit < 0;
 
 Wait a minute! We only have **20 order lines** worth 5,000 dollars or more. How can 1,902 of them match? 🤔
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Remember how multiplication comes before addition in arithmetic? Something similar happens here. PostgreSQL evaluates `AND` **before** `OR`, so it understood our question like this.
 
@@ -161,7 +161,7 @@ That's more like it! Four rows instead of 1,902.
 > [!WARNING]
 > Whenever you combine `AND` and `OR` in the same `WHERE` clause, use parentheses. PostgreSQL won't complain if you forget them. It will simply answer a different question.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 > [!NOTE]
 > There's a third logical operator. `NOT` turns a condition around, so `NOT (discount = 0)` means the same as `discount <> 0`. We've already met it in `NOT IN` and `IS NOT NULL`.
@@ -189,7 +189,7 @@ Not a single one! Whenever Superstore sold something at full price, it made mone
 
 Speaking of Finance…
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Finance Department\
 > **Subject:** Bulk orders
@@ -204,7 +204,7 @@ Speaking of Finance…
 
 Write the query and check your results. Then save them as `reports.risky_bulk_orders` using `CREATE TABLE AS`.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 > [!TIP]
 > If you get more than a thousand rows, have another look at your parentheses! And if you don't have a `reports` schema yet, create it first using `CREATE SCHEMA reports;`.
@@ -215,7 +215,7 @@ Write the query and check your results. Then save them as `reports.risky_bulk_or
 SELECT * FROM reports.risky_bulk_orders ORDER BY row_id;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  row_id |    order_id    | quantity | discount |   profit
@@ -239,6 +239,6 @@ Eight bulk orders, and every single one lost money. If your table doesn't look r
 
 Five of those eight orders were placed in **2026**. How do we know? At the moment, only because the year happens to be part of the order ID! What if someone asked us for all the orders placed in **December 2026**, or the ones that took more than a week to ship?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 In the next lesson, we'll learn how to work with ranges and dates.

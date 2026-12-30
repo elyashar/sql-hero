@@ -1,0 +1,211 @@
+- ask: |-
+    Our `orders` table contains 5,109 rows. How many rows does this query return?
+
+    ```sql
+    SELECT COUNT(*) FROM orders;
+    ```
+  one_of:
+    - "One row, with the number `5109`."
+    - "5,109 rows."
+    - "None."
+    - "One row for each column of the table."
+  answer: "One row, with the number `5109`."
+
+- ask: |-
+    `COUNT` is an aggregate function. What's the difference between an aggregate function and a function like `ROUND`?
+  one_of:
+    - "`ROUND` works on one row at a time. An aggregate function takes many rows and summarises them into a single value."
+    - "An aggregate function works on one row at a time. `ROUND` summarises many rows into a single value."
+    - "An aggregate function only works with text."
+    - "None. They're two names for the same thing."
+  answer: "`ROUND` works on one row at a time. An aggregate function takes many rows and summarises them into a single value."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | discount
+    --------+----------
+          1 |        0
+          2 |      0.2
+          3 |      0.2
+          4 |        0
+          5 |      0.5
+    ```
+
+    An aggregate function summarises whatever is left after the `WHERE` clause has done its job. What does this query return?
+
+    ```sql
+    SELECT COUNT(*)
+    FROM order_items
+    WHERE discount = 0;
+    ```
+  one_of:
+    - "`0`"
+    - "`2`"
+    - "`3`"
+    - "`5`"
+  answer: "`2`"
+
+- ask: |-
+    What does `AS orders` do in this query?
+
+    ```sql
+    SELECT COUNT(*) AS orders
+    FROM orders;
+    ```
+  one_of:
+    - "It counts only the rows of the `orders` table."
+    - "It saves the number in a table called `orders`."
+    - "It names the column of the result `orders` instead of `count`."
+    - "It sorts the result."
+  answer: "It names the column of the result `orders` instead of `count`."
+
+- ask: |-
+    In `SELECT *`, the asterisk stands for every column. What does it mean in `COUNT(*)`?
+  one_of:
+    - "Count the columns."
+    - "Count the rows that have no `NULL`."
+    - "Multiply the rows."
+    - "Count the rows, whatever they contain."
+  answer: "Count the rows, whatever they contain."
+
+- ask: |-
+    Imagine `orders` only contained these four rows. Two of them haven't shipped yet, so their `ship_date` is `NULL`.
+
+    ```text
+     order_id | order_date | ship_date
+    ----------+------------+------------
+     CA-1     | 2025-11-03 | 2025-11-07
+     CA-2     | 2026-11-20 | 2026-11-24
+     CA-3     | 2026-12-02 | [NULL]
+     CA-4     | 2026-12-15 | [NULL]
+    ```
+
+    What does this query return?
+
+    ```sql
+    SELECT COUNT(*), COUNT(ship_date)
+    FROM orders;
+    ```
+  one_of:
+    - "`4` and `4`"
+    - "`4` and `2`"
+    - "`2` and `2`"
+    - "`4` and `NULL`"
+  answer: "`4` and `2`"
+
+- ask: |-
+    `COUNT(ship_date)` leaves out the orders that haven't shipped yet. Which values do aggregate functions ignore?
+  one_of:
+    - "`NULL`"
+    - "`0`"
+    - "Repeated values."
+    - "Negative numbers."
+  answer: "`NULL`"
+
+- ask: |-
+    Imagine `orders` only contained these four rows.
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     CA-1     | PO-19195
+     CA-2     | PO-19195
+     CA-3     | VS-21820
+     CA-4     | PO-19195
+    ```
+
+    Every order has a customer ID. What does this query return?
+
+    ```sql
+    SELECT COUNT(customer_id)
+    FROM orders;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`4`"
+
+- ask: |-
+    Imagine `orders` only contained these four rows.
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     CA-1     | PO-19195
+     CA-2     | PO-19195
+     CA-3     | VS-21820
+     CA-4     | PO-19195
+    ```
+
+    This time we've added `DISTINCT`. What does the query return?
+
+    ```sql
+    SELECT COUNT(DISTINCT customer_id)
+    FROM orders;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`2`"
+
+- ask: |-
+    Which expression tells us how many different customers have placed an order?
+  one_of:
+    - "`COUNT(*)`"
+    - "`COUNT(customer_id)`"
+    - "`COUNT(DISTINCT customer_id)`"
+    - "`DISTINCT COUNT(customer_id)`"
+  answer: "`COUNT(DISTINCT customer_id)`"
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | order_id
+    --------+----------
+          1 | CA-1
+          2 | CA-1
+          3 | CA-2
+          4 | CA-3
+          5 | CA-3
+    ```
+
+    We can ask for several numbers at once. What does this query return?
+
+    ```sql
+    SELECT COUNT(*) AS lines,
+           COUNT(DISTINCT order_id) AS orders
+    FROM order_items;
+    ```
+  one_of:
+    - "`5` and `5`"
+    - "`5` and `3`"
+    - "`3` and `5`"
+    - "Five rows, one for each order line."
+  answer: "`5` and `3`"
+
+- ask: |-
+    Our `customers` table has 804 rows. What does this result tell us?
+
+    ```sql
+    SELECT COUNT(DISTINCT customer_id) AS customers FROM orders;
+    ```
+
+    ```text
+     customers
+    -----------
+           800
+    (1 row)
+    ```
+  one_of:
+    - "Four customers have never placed an order."
+    - "Four customers were deleted."
+    - "Four orders have no customer."
+    - "Four customers placed more than one order."
+  answer: "Four customers have never placed an order."

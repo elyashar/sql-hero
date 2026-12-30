@@ -2,7 +2,7 @@
 
 The year-end review went well. A little too well. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Management\
 > **Subject:** The opening slide
@@ -25,7 +25,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 We've been using `COUNT(*)` since the migration to check our work. Let's count our orders one more time.
 
@@ -115,7 +115,7 @@ WHERE order_date BETWEEN '2026-01-01' AND '2026-12-31';
 
 Hold on. 1,722 orders **and** 1,722 customers? That would mean nobody came back for a second order all year. 😅
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 We've counted the rows that have a customer ID, and they all do. A customer who placed eight orders has been counted eight times.
 
@@ -162,7 +162,7 @@ WHERE order_date BETWEEN '2026-01-01' AND '2026-12-31';
 
 One row, two numbers, and the opening slide is ready. 🎉
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ## Something doesn't add up
 
@@ -194,7 +194,7 @@ SELECT COUNT(DISTINCT customer_id) AS customers FROM orders;
 
 We have **804 customers**, but only **800** of them appear in our orders. Four customers have never bought anything! Who are they?
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 We can't tell yet. Their names live in one table and the orders in another, and so far we've only asked questions about one table at a time. Keep those four in mind. We'll track them down soon.
 
@@ -215,7 +215,7 @@ Management has already replied.
 
 Write a query that returns **one row** with both numbers. Once you're happy with it, save the result as `reports.last_quarter_2026` using `CREATE TABLE AS`.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 > [!TIP]
 > If you don't have a `reports` schema yet, create it first using `CREATE SCHEMA reports;`.
@@ -226,7 +226,7 @@ Write a query that returns **one row** with both numbers. Once you're happy with
 SELECT * FROM reports.last_quarter_2026;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  orders | customers
@@ -243,6 +243,6 @@ More than a third of the year's orders arrived in its last three months! If your
 
 We know **how many** orders we received. It won't be long before somebody asks **how much** money they brought in.
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Counting rows won't be enough for that. In the next lesson, we'll learn how to add up a column, calculate an average and find the smallest and the largest values.

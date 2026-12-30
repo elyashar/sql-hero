@@ -2,7 +2,7 @@
 
 Remember the email asking us to create a database and a user? We've come a long way since then. There's one last message in our inbox. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Board of Directors\
 > **Subject:** Before we send those congratulations…
@@ -19,7 +19,7 @@ Remember the email asking us to create a database and a user? We've come a long 
 
 How would you tackle this? Take a minute before scrolling down. Which tables or views would you use? What should each row of the finished report represent?
 
-<p align="center"><img src="../../assets/blueprint-cat.png" width="270" alt="The SQL Hero cat studies a set of plans."></p>
+<p align="center"><img src="../../assets/blueprint-cat.webp" width="270" alt="The tabby studies a blueprint of three connected tables."></p>
 
 ## Your assignment
 
@@ -29,7 +29,7 @@ Open your terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Create a view called `reports.regional_months`. Each row should represent **one month in one region**. Use the sales and profit recorded in `reports.workbook` and look up the managers in `regions`. Here's what the directors would like to see, in this order.
 
@@ -62,7 +62,7 @@ Use `LAG` to put the previous month's sales alongside each total. What goes insi
 > [!WARNING]
 > If we throw away 2025 too early, January 2026 will have nothing to compare itself with. Keep December until you've calculated the previous sales for January.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ### Step 3 — Keep 2026 and calculate the changes
 
@@ -76,7 +76,7 @@ Save the complete query as a view. Keep all 48 rows so the directors can look up
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks the boxes on a checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```sql
 SELECT region, COUNT(*) AS months, COUNT(previous_sales) AS comparisons
@@ -112,7 +112,7 @@ WHERE region = 'South' AND month_start = DATE '2026-01-01';
 
 ## Reply to the directors
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat points at the screen, inviting you to have a go."></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Write one last `SELECT` against your new view. Return the region, manager, month, sales change and profit for the month in first place in each region. You should have four rows. Can you spot the manager we need to speak to?
 
@@ -122,6 +122,6 @@ Before you leave the terminal, try writing your reply in one sentence. Include t
 
 🎉 You've just built a report for Superstore's board of directors! We started with three worksheets and a question about a customer who appeared three times. Look what you can ask your database now.
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat celebrates amid a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
-One last quiz stands between you and the end of the course. Ready?
+One last lesson stands between you and the end of the course. Ready?

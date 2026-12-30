@@ -2,7 +2,7 @@
 
 We've spent quite some time designing our database, choosing appropriate data types and establishing constraints. It's finally time to start migrating Superstore's data from Excel to PostgreSQL! 🥳
 
-<p align="center"><img src="../../assets/excel-to-sql-cat.png" width="330" alt="The SQL Hero cat carries a box of spreadsheets from Excel to a SQL database."></p>
+<p align="center"><img src="../../assets/excel-to-sql-cat.webp" width="330" alt="The tabby carries a spreadsheet from Excel to a SQL database."></p>
 
 Open the **Orders** worksheet in your Superstore workbook and take a look at the first seven rows of data. For now, we're only interested in three columns.
 
@@ -18,7 +18,7 @@ Open the **Orders** worksheet in your Superstore workbook and take a look at the
 
 How many records should we insert into our `customers` table? Seven? 🤔
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Remember that each row in the **Orders** worksheet represents a product included in an order. Phillina Ober appears three times and Maria Etezadi appears twice. We have seven rows, but only **four distinct customers**.
 
@@ -59,7 +59,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Before inserting anything, let's verify that our table is empty.
 
@@ -88,7 +88,7 @@ INSERT 0 1
 
 Congratulations! You've just inserted your very first record into a relational database. 🎉
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ### What does INSERT 0 1 mean?
 
@@ -210,7 +210,7 @@ You should now have two customers.
 
 Imagine having to write a separate `INSERT` statement for every customer in Superstore's workbook. We'd be here for quite some time!
 
-<p align="center"><img src="../../assets/endless-inserts-cat.png" width="350" alt="The SQL Hero cat has grown a long white beard while typing one INSERT statement after another."></p>
+<p align="center"><img src="../../assets/endless-inserts-cat.webp" width="350" alt="The tabby falls asleep at the keyboard after typing INSERT over and over."></p>
 
 Fortunately, SQL allows us to [insert multiple rows using a single statement](https://www.postgresql.org/docs/17/dml-insert.html). Let's insert our two remaining customers:
 
@@ -250,7 +250,7 @@ DETAIL:  Key (customer_id)=(DP-13000) already exists.
 
 An error! Exactly what we wanted. 😏
 
-<p align="center"><img src="../../assets/duplicate-key-cat.png" width="340" alt="The SQL Hero cat holds two keys labelled DP-13000. A green tick marks the first and a red cross marks the rejected duplicate."></p>
+<p align="center"><img src="../../assets/duplicate-key-cat.webp" width="340" alt="The first key marked DP-13000 is accepted. The second is rejected as a duplicate."></p>
 
 PostgreSQL has prevented us from inserting a duplicate customer identifier. Notice how the error message even tells us the name of the constraint we've violated, `customers_pkey`, and the value responsible for the violation.
 
@@ -264,7 +264,7 @@ Execute the following query one last time.
 SELECT * FROM customers;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 The output should be:
 
@@ -290,6 +290,6 @@ The output should be:
 
 So far, all our customers have provided their full information. But what happens when we don't know which segment a customer belongs to? Do we have to explicitly provide a `NULL` value? Can we omit a column altogether?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 And what if our next customer happens to be called **Sarah O'Connor**? Won't that apostrophe cause problems with our single quotation marks? 🤔

@@ -32,7 +32,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's start with Lycoris. Her customer ID is `LS-17230`, so we can use it to retrieve her record.
 
@@ -51,7 +51,7 @@ WHERE customer_id = 'LS-17230';
 
 Remember why the segment appears blank? We're in a new `psql` session, so we're back to the default way of displaying `NULL` values.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Why did we use Lycoris's customer ID instead of her name? Think back to the five Harry Olsons we found in the **Orders** worksheet. Our **primary key** guarantees that this condition can match at most one customer.
 
@@ -86,7 +86,7 @@ WHERE customer_id = 'LS-17230';
 
 🎉 You've just updated your first record!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ### What if we forgot the WHERE clause?
 
@@ -95,7 +95,7 @@ Imagine we executed just the first two lines of our `UPDATE` statement and added
 > [!WARNING]
 > An `UPDATE` statement without a `WHERE` clause applies to **every row in the table**. We'd end up moving all seven customers to the Consumer segment, including Jack O'Briant, who belongs to Corporate!
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 Would our `CHECK` constraint save us? Unfortunately, `Consumer` is a perfectly valid segment. PostgreSQL has no way of knowing which customers the Sales department asked us to update.
 
@@ -106,7 +106,7 @@ Would our `CHECK` constraint save us? Unfortunately, `Consumer` is a perfectly v
 
 Your turn! Vivek's customer ID is `VS-21820`. Retrieve his record first, then update his segment to `Consumer`.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Compare your statements with the ones below. If you've already updated Vivek's record, you can move on to the next section.
 
@@ -165,7 +165,7 @@ FROM customers
 WHERE segment IS NULL;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  customer_id | name
@@ -181,6 +181,6 @@ This time, **zero rows** is exactly what we were hoping for! All seven customers
 
 Imagine a colleague adds a test customer to our database and forgets to remove it. Could we get rid of the record by setting its segment to `NULL`?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 We'd still have a customer ID and a name in our table. How do we remove the **entire row**?

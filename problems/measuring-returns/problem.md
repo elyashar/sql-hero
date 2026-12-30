@@ -2,7 +2,7 @@
 
 Somebody else has been waiting for us to learn about joins. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Customer Service\
 > **Subject:** Are returns getting worse?
@@ -25,7 +25,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 An order has **zero or one** record in `returns`. If we used a plain `JOIN`, we'd only see the orders that came back. We'd like to see all of them, so this is a job for `LEFT JOIN`.
 
@@ -97,7 +97,7 @@ LEFT JOIN returns AS r ON o.order_id = r.order_id;
 
 Zero? We've just counted 296 returns! 😱
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 There's no error message this time, which makes it even worse. Do you remember what happened when we divided `5 / 2`? PostgreSQL answered `2`, because both numbers were integers. A count is always an integer, so 296 divided by 5,109 is 0 with the decimals thrown away.
 
@@ -176,7 +176,7 @@ Those 296 orders contained 800 lines worth more than 180,000 dollars.
 
 Customer Service has one question left. Does the return rate depend on the segment?
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Write a query that returns one row for each **segment**. Round the return rate to **one decimal place** and name your columns as follows.
 
@@ -198,7 +198,7 @@ You'll need three tables and both kinds of join. Once you're happy with your res
 SELECT * FROM reports.returns_by_segment ORDER BY segment;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
    segment   | orders | returned | return_rate
@@ -221,6 +221,6 @@ If your table doesn't look right, remove it with `DROP TABLE reports.returns_by_
 
 We can put names next to our IDs, travel across four tables, summarise what we find along the way and even look for things that aren't there.
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 So far, we've practised those one at a time. In the next lesson, the board is back with two decisions and two reports to go with them. You'll be writing the SQL yourself!

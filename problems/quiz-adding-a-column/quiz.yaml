@@ -1,0 +1,300 @@
+- ask: |-
+    What does this statement do?
+
+    ```sql
+    ALTER TABLE orders
+    ADD COLUMN ship_mode TEXT;
+    ```
+  one_of:
+    - "It adds a column called `ship_mode`, of type `TEXT`, to the `orders` table we already have. Its rows stay where they are."
+    - "It creates a new table called `ship_mode`."
+    - "It removes the `orders` table and creates it again with one more column, so its rows are lost."
+    - "It renames the `orders` table to `ship_mode`."
+  answer: "It adds a column called `ship_mode`, of type `TEXT`, to the `orders` table we already have. Its rows stay where they are."
+
+- ask: |-
+    In the worksheet, every line of an order has the same shipping mode. What does that tell us about where `ship_mode` belongs?
+  one_of:
+    - "It's a fact about each line, so it belongs in `order_items`."
+    - "It's a fact about the order, not about each of its lines, so it belongs in `orders`."
+    - "It's a fact about the customer, so it belongs in `customers`."
+    - "It can't be stored anywhere, because it's repeated."
+  answer: "It's a fact about the order, not about each of its lines, so it belongs in `orders`."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer
+    ----------+----------
+     O1       | Ana
+     O2       | Ben
+     O3       | Cleo
+    ```
+
+    **staging.lines**
+
+    ```text
+     order_id |  ship_mode
+    ----------+-------------
+     O1       | First Class
+     O1       | First Class
+     O2       | Same Day
+    ```
+
+    We run this statement. What does the new column contain for the order `O1`?
+
+    ```sql
+    ALTER TABLE orders
+    ADD COLUMN ship_mode TEXT;
+    ```
+  one_of:
+    - "`First Class`"
+    - "An empty piece of text"
+    - "`NULL`"
+    - "Nothing. The statement fails because the table already has rows."
+  answer: "`NULL`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer
+    ----------+----------
+     O1       | Ana
+     O2       | Ben
+     O3       | Cleo
+    ```
+
+    **staging.lines**
+
+    ```text
+     order_id |  ship_mode
+    ----------+-------------
+     O1       | First Class
+     O1       | First Class
+     O2       | Same Day
+    ```
+
+    The `orders` table doesn't have a `ship_mode` column yet. Why does this statement fail?
+
+    ```sql
+    ALTER TABLE orders
+    ADD COLUMN ship_mode TEXT NOT NULL;
+    ```
+  one_of:
+    - "`NOT NULL` can only be written in `CREATE TABLE`."
+    - "`TEXT` columns can't be mandatory."
+    - "We have to add a `CHECK` constraint first."
+    - "The new column would be `NULL` in our three existing orders, and `NOT NULL` doesn't allow that."
+  answer: "The new column would be `NULL` in our three existing orders, and `NOT NULL` doesn't allow that."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer
+    ----------+----------
+     O1       | Ana
+     O2       | Ben
+     O3       | Cleo
+    ```
+
+    **staging.lines**
+
+    ```text
+     order_id |  ship_mode
+    ----------+-------------
+     O1       | First Class
+     O1       | First Class
+     O2       | Same Day
+    ```
+
+    The `ship_mode` column has been added and it's still empty. How does PostgreSQL answer this statement?
+
+    ```sql
+    UPDATE orders AS o
+    SET ship_mode = s.ship_mode
+    FROM staging.lines AS s
+    WHERE o.order_id = s.order_id;
+    ```
+  one_of:
+    - "`UPDATE 1`"
+    - "`UPDATE 2`"
+    - "`UPDATE 3`"
+    - "With an error, because `O1` has two lines."
+  answer: "`UPDATE 2`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer
+    ----------+----------
+     O1       | Ana
+     O2       | Ben
+     O3       | Cleo
+    ```
+
+    **staging.lines**
+
+    ```text
+     order_id |  ship_mode
+    ----------+-------------
+     O1       | First Class
+     O1       | First Class
+     O2       | Same Day
+    ```
+
+    The `ship_mode` column has been added and it's still empty. What does it contain for the order `O3` after this statement?
+
+    ```sql
+    UPDATE orders AS o
+    SET ship_mode = s.ship_mode
+    FROM staging.lines AS s
+    WHERE o.order_id = s.order_id;
+    ```
+  one_of:
+    - "`First Class`"
+    - "`Same Day`"
+    - "`NULL`, because `O3` has no lines in the worksheet."
+    - "Nothing. The order `O3` is deleted."
+  answer: "`NULL`, because `O3` has no lines in the worksheet."
+
+- ask: |-
+    What does the `WHERE` clause do in this statement?
+
+    ```sql
+    UPDATE orders AS o
+    SET ship_mode = s.ship_mode
+    FROM staging.lines AS s
+    WHERE o.order_id = s.order_id;
+    ```
+  one_of:
+    - "It pairs each order with its lines in the worksheet, the job that `ON` does in a `JOIN`."
+    - "It only updates the orders that already have a shipping mode."
+    - "It removes the orders that aren't in the worksheet."
+    - "It sorts the orders before updating them."
+  answer: "It pairs each order with its lines in the worksheet, the job that `ON` does in a `JOIN`."
+
+- ask: |-
+    This statement fails. Why?
+
+    ```sql
+    UPDATE orders AS o
+    SET o.ship_mode = s.ship_mode
+    FROM staging.lines AS s
+    WHERE o.order_id = s.order_id;
+    ```
+  one_of:
+    - "`UPDATE` can't read values from another table."
+    - "An `UPDATE` can't have a `WHERE` clause and a `FROM` clause at the same time."
+    - "We can't give an alias to the table we're updating."
+    - "The column we're setting must be written without its alias, as `SET ship_mode = s.ship_mode`."
+  answer: "The column we're setting must be written without its alias, as `SET ship_mode = s.ship_mode`."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **staging.lines**
+
+    ```text
+     order_id |  ship_mode
+    ----------+-------------
+     O1       | First Class
+     O1       | First Class
+     O2       | Same Day
+     O2       | First Class
+    ```
+
+    Before copying anything, we look for orders whose lines disagree. Which orders does this query return?
+
+    ```sql
+    SELECT order_id
+    FROM staging.lines
+    GROUP BY order_id
+    HAVING COUNT(DISTINCT ship_mode) > 1;
+    ```
+  one_of:
+    - "`O1`"
+    - "`O2`"
+    - "Both"
+    - "Neither"
+  answer: "`O2`"
+
+- ask: |-
+    What does `UPDATE ... FROM` do when it finds two lines with different shipping modes for the same order?
+  one_of:
+    - "It doesn't complain. It uses one of the two values, and we can't know which."
+    - "It fails with an error and nothing is updated."
+    - "It leaves that order as `NULL`."
+    - "It stores both values in the column."
+  answer: "It doesn't complain. It uses one of the two values, and we can't know which."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **orders**
+
+    ```text
+     order_id | customer
+    ----------+----------
+     O1       | Ana
+     O2       | Ben
+     O3       | Cleo
+    ```
+
+    **staging.lines**
+
+    ```text
+     order_id |  ship_mode
+    ----------+-------------
+     O1       | First Class
+     O1       | First Class
+     O2       | Same Day
+    ```
+
+    We've added `ship_mode` and filled it using the worksheet. Now we'd like to make it mandatory. What happens?
+
+    ```sql
+    ALTER TABLE orders
+    ALTER COLUMN ship_mode SET NOT NULL;
+    ```
+  one_of:
+    - "It works. Every order has a shipping mode now."
+    - "It fails. `O1` received two shipping modes."
+    - "It fails. Order `O3` wasn't in the worksheet, so its `ship_mode` is still `NULL`."
+    - "It works, and PostgreSQL deletes the orders without a shipping mode."
+  answer: "It fails. Order `O3` wasn't in the worksheet, so its `ship_mode` is still `NULL`."
+
+- ask: |-
+    A table already has thousands of rows, and we need a new mandatory column. In which order do we make our three moves?
+  one_of:
+    - "Add the constraints, add the column, and then fill it."
+    - "Fill the column, add it, and then add the constraints."
+    - "Add the column, add the constraints, and then fill it."
+    - "Add the column, fill it, and then add the constraints."
+  answer: "Add the column, fill it, and then add the constraints."
+
+- ask: |-
+    `ship_mode` is `NOT NULL` and has this constraint. Which of these values can we give an order?
+
+    ```sql
+    ALTER TABLE orders
+    ADD CONSTRAINT orders_ship_mode_check
+    CHECK (ship_mode IN ('Standard Class', 'Second Class', 'First Class', 'Same Day'));
+    ```
+  any_of:
+    - "`'Same Day'`"
+    - "`'Teleport'`"
+    - "`'same day'`"
+    - "`NULL`"
+  answer: ["`'Same Day'`"]

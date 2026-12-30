@@ -10,7 +10,7 @@ A [**transaction**](https://www.postgresql.org/docs/17/tutorial-transactions.htm
 
 Imagine transferring $100 from one bank account to another. We need to subtract $100 from the first account and add $100 to the second one. What if the first operation succeeds but the second one fails? Where did our money go?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 We'd want **both operations to succeed or neither of them to take effect**. That's exactly what a transaction allows us to do.
 
@@ -29,7 +29,7 @@ By default, `psql` has [**autocommit**](https://www.postgresql.org/docs/17/app-p
 > [!WARNING]
 > You can't undo a change that's already been committed by typing `ROLLBACK;` afterwards. If you want to review your changes first, start the transaction **before** making them.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Let's bring Melanie back!
 
@@ -41,7 +41,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 First, make sure Melanie is still there.
 
@@ -127,7 +127,7 @@ WHERE customer_id = 'MS-17830';
 
 Welcome back, Melanie! 🥳
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ## Your turn!
 
@@ -179,7 +179,7 @@ Compare both rows with the workbook. If you spot a mistake, execute `ROLLBACK;` 
 > [!NOTE]
 > If a statement fails and your prompt changes to `superstore=!>`, the transaction is in an error state. Execute `ROLLBACK;` before trying again. Any successful inserts you made in that transaction will also be discarded.
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 ### Step 3 — Keep your changes
 
@@ -207,7 +207,7 @@ FROM customers
 WHERE customer_id IN ('MS-17830', 'AJ-10780', 'SV-20365');
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  customer_id |      name      |  segment

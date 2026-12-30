@@ -2,7 +2,7 @@
 
 The slides are almost finished. Orders, customers, sales, profits, discounts, and a chart that goes up year after year. There's just one thing missing. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Management\
 > **Subject:** Two last slides
@@ -29,7 +29,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 You should have a schema called `reports`. Use `\dn` to list your schemas. If it's missing, create it using `CREATE SCHEMA reports;`.
 
@@ -58,7 +58,7 @@ Add two more columns to your query, the date of each customer's **first** order 
 
 Keep only the customers with **six or more** orders. You should be left with **15 customers**.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Did PostgreSQL complain about an aggregate function? Have another look at the clause you've used for your filter.
 
@@ -72,7 +72,7 @@ Our second report is about products, but the profits live in `order_items`. Take
 
 Write a query that returns one row for each product, with the number of order lines, the number of units sold and the total profit. Round the profit to two decimal places.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 ### Step 6 — Keep the problem products
 
@@ -114,7 +114,7 @@ ORDER BY total_profit
 LIMIT 5;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  product_id | lines | units | total_profit
@@ -138,8 +138,6 @@ The first product on the list was sold only three times, and it lost Superstore 
 
 Take another look at your two reports. A customer called EP-13915. A product that's nothing but a number. Our reports are full of **IDs**, and the first thing the board will ask is "Who is that?" and "What on earth did we sell?".
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 The names are in our database, but they live in **other tables**. So far, every one of our queries has asked a single table. Soon we'll learn how to combine several of them, and we'll finally find out who those four customers without orders are.
-
-Before that, let's put everything we've learned about summarising data to the test!

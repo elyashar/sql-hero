@@ -6,7 +6,7 @@ Remember **Phillina Ober**? She was one of the first customers we added to our d
 
 Could we answer Phillina's question using our `customers` table? 🤔
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 We'd have to go back to Excel! Open the **Orders** worksheet in your [Superstore Excel workbook](../../downloads/superstore.xls) and search for `PO-19195`. You'll find ten rows corresponding to five different orders. Let's take a closer look at four of those rows.
 
@@ -25,7 +25,7 @@ We could add `order_id`, `order_date` and `ship_date` to our `customers` table. 
 
 If we updated her record, we'd lose the details of the January order. If we inserted another record with the same customer ID, we'd violate our primary key constraint. And if we added `order_id_2`, `order_id_3` and so on, how many columns would we need for a customer who places an order every week? 😅
 
-<p align="center"><img src="../../assets/data-duplication.png" width="270" alt="The SQL Hero cat looks dizzy. Two rows say Phillina, but the third says Philina with one l."></p>
+<p align="center"><img src="../../assets/data-duplication.webp" width="270" alt="The same customer appears three times. Two cards say Phillina and one says Philina with a single l."></p>
 
 ## What does one row represent?
 
@@ -58,7 +58,7 @@ Now let's give each order its own row in a new table called `orders`.
 
 Wait a minute! We've just spent all this time talking about avoiding data duplication and we've repeated `PO-19195` twice!
 
-<p align="center"><img src="../../assets/one-phillina.png" width="300" alt="Three orders point to one customer record for Phillina, PO-19195. The relieved SQL Hero cat hugs the card."></p>
+<p align="center"><img src="../../assets/one-phillina.webp" width="300" alt="Three orders point to a single customer record for Phillina, PO-19195."></p>
 
 That's intentional. Each order needs to tell us **who placed it**. If Phillina changes her name tomorrow, we only need to update one row in `customers`. Both orders will still point to her through her customer ID.
 
@@ -89,7 +89,7 @@ Read the line from left to right. The little circle next to `orders` means **zer
 
 Take a look at the order with ID `US-2023-167199` in the workbook. How many records would we need in each of our three tables for this purchase? Be careful! The rows belonging to an order aren't necessarily next to each other.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Did you find **Row IDs 6, 7, 9, 10, 11, 13 and 14**? That's one customer, Maria Etezadi, one order and seven order items. We've already added Maria to `customers`, so we wouldn't need to insert her again.
 
@@ -97,6 +97,6 @@ Did you find **Row IDs 6, 7, 9, 10, 11, 13 and 14**? That's one customer, Maria 
 
 We've decided to store the customer's ID in each order. But what would happen if we accidentally typed `PO-19159` instead of `PO-19195`? Could PostgreSQL check that the customer actually exists?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 In the next lesson, we'll discover what those two little letters, **FK**, stand for.

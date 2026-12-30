@@ -2,7 +2,7 @@
 
 The board meeting is over, and our slides did their job. Well, almost. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Management\
 > **Subject:** Who is EP-13915?
@@ -27,7 +27,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's start with the customer everybody's been asking about.
 
@@ -48,7 +48,7 @@ Nice to meet you, **Emily Phan**! Our most loyal customer finally has a name.
 
 That worked, but we had to copy an ID from one report and paste it into another query. The board's slide had fifteen customers on it, so that's fifteen queries. And if Management wants a name next to each of our 5,109 orders?
 
-<p align="center"><img src="../../assets/endless-inserts-cat.png" width="350" alt="The SQL Hero cat has grown a long white beard while typing one INSERT statement after another."></p>
+<p align="center"><img src="../../assets/endless-inserts-cat.webp" width="350" alt="The tabby falls asleep at the keyboard after typing INSERT over and over."></p>
 
 We're not doing that!
 
@@ -87,7 +87,7 @@ Look who's here! Darren, Phillina, Mick, Jack and Lycoris, the very first custom
 
 There are two tables in our query now, so we've written the name of the table in front of each column, separated by a dot. `orders.order_date` means "the `order_date` column of the `orders` table".
 
-<p align="center"><img src="../../assets/one-phillina.png" width="300" alt="Three orders point to one customer record for Phillina, PO-19195. The relieved SQL Hero cat hugs the card."></p>
+<p align="center"><img src="../../assets/one-phillina.webp" width="300" alt="Three orders point to a single customer record for Phillina, PO-19195."></p>
 
 Remember this picture? Every order points to its customer through a **foreign key**. A join simply follows that pointer. For each order, PostgreSQL looks up the customer with the same ID and places both rows **side by side**, as if they were one wide row.
 
@@ -126,7 +126,7 @@ LINE 1: SELECT order_id, customer_id, name
                          ^
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 PostgreSQL didn't complain about `order_id` or `name`. Each of them exists in only one of our two tables, so there's nothing to choose. But `customer_id` exists in **both**, and PostgreSQL refuses to guess.
 
@@ -224,7 +224,7 @@ JOIN customers AS c ON o.customer_id = c.customer_id;
 
 Every single one, and that's no coincidence.
 
-<p align="center"><img src="../../assets/primary-key-cat.png" width="230" alt="The SQL Hero cat raises a giant golden key like a sword."></p>
+<p align="center"><img src="../../assets/primary-key-cat.webp" width="230" alt="The tabby carries a large key in its mouth."></p>
 
 - `customer_id` is `NOT NULL` in `orders`, and its foreign key guarantees that the customer **exists**. Every order finds a match.
 - `customer_id` is the primary key of `customers`, so there can't be two customers with the same ID. Every order finds **only one** match.
@@ -235,7 +235,7 @@ The constraints we defined while building our database are paying off. One order
 
 Time to prepare the list for those thank-you cards.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Write a query that returns the orders placed in **December 2026** by customers of the **Home Office** segment. Your results should have the following columns.
 
@@ -261,7 +261,7 @@ ORDER BY order_date, order_id
 LIMIT 5;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
     order_id    | order_date | customer_id |       name
@@ -286,6 +286,6 @@ If your table doesn't look right, remove it with `DROP TABLE reports.home_office
 
 Our orders finally have names. But the board asked a second question, remember? "What on earth did we sell?"
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Product names live in `products`, and our orders don't point to products at all. The `order_items` table sits between them. In the next lesson, we'll learn how to join **more than two tables** in a single query.

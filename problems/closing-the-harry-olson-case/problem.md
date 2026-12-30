@@ -2,7 +2,7 @@
 
 Somebody at Superstore has finally opened the right filing cabinet. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** IT Department\
 > **Subject:** Re: Re: Which Harry Olson?
@@ -29,7 +29,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's take another look at the lines we put aside.
 
@@ -58,7 +58,7 @@ ORDER BY order_id, customer_id;
 
 `HO-15231`, `HO-15232`, `HO-15233`, `HO-15234`. Twice! That's exactly what Excel does when we drag a cell that ends in a number.
 
-<p align="center"><img src="../../assets/five-harry-olsons.png" width="310" alt="The SQL Hero cat stares in disbelief at five rows that all say Harry Olson."></p>
+<p align="center"><img src="../../assets/five-harry-olsons.webp" width="310" alt="The tabby finds five rows with the same name, Harry Olson."></p>
 
 So three of our five Harry Olsons were never customers at all. They were a slip of the mouse.
 
@@ -141,7 +141,7 @@ Does this look familiar? It's the statement we used to migrate the other 5,105 o
 
 The orders are in. Their eight lines aren't.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 ### Step 1 — Add the eight order lines
 
@@ -174,7 +174,7 @@ FROM staging.orders;
 
 Now calculate the same three figures using `order_items`.
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  lines | units | total_sales
@@ -226,7 +226,7 @@ ERROR:  update or delete on table "customers" violates foreign key constraint "o
 DETAIL:  Key (customer_id)=(HO-15231) is still referenced from table "orders".
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 Our foreign key is still on duty! A customer with orders can't be deleted. That's good to know, because it means we can't remove a real customer by accident.
 
@@ -282,13 +282,13 @@ Every one of the workbook's 10,194 lines now lives in our five tables.
 
 🎉 Case closed! And this time it really is.
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ## What's next?
 
 While we were busy with Harry, another email arrived. The Logistics Department wants to know **how our orders are shipped**.
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Have a look at the `orders` table using `\d orders`. Can you see a column that could answer that question?
 

@@ -1,0 +1,137 @@
+- ask: |-
+    What does PostgreSQL do when we write `EXPLAIN` in front of a query?
+  one_of:
+    - "It doesn't run the query. It tells us its plan instead."
+    - "It runs the query twice to check the results."
+    - "It runs the query and saves the results as a table."
+    - "It explains what each column of the table means."
+  answer: "It doesn't run the query. It tells us its plan instead."
+
+- ask: |-
+    We ask PostgreSQL how it'll find a customer's orders, and this is its plan.
+
+    ```text
+                     QUERY PLAN
+    --------------------------------------------
+     Seq Scan on orders
+       Filter: (customer_id = 'PO-19195'::text)
+    ```
+
+    What is PostgreSQL going to do?
+  one_of:
+    - "Look the customer up in an index and go straight to the right rows."
+    - "Read every row of `orders`, from the first to the last, keeping the ones that pass the filter."
+    - "Read only the first row of `orders`."
+    - "Sort the `orders` table by customer."
+  answer: "Read every row of `orders`, from the first to the last, keeping the ones that pass the filter."
+
+- ask: |-
+    What is an index in a database?
+  one_of:
+    - "A copy of the whole table, kept in another schema."
+    - "A number that PostgreSQL adds to every row."
+    - "A sorted copy of one column, where every value points at the rows that contain it."
+    - "A list of the tables in a schema."
+  answer: "A sorted copy of one column, where every value points at the rows that contain it."
+
+- ask: |-
+    For which of these does PostgreSQL create an index without being asked?
+  any_of:
+    - "A primary key"
+    - "A `UNIQUE` constraint"
+    - "A foreign key"
+    - "Every `TEXT` column"
+  answer: ["A primary key","A `UNIQUE` constraint"]
+
+- ask: |-
+    Why does PostgreSQL build an index for every primary key?
+  one_of:
+    - "A primary key takes up too much space without one."
+    - "It needs the index to sort the results of every query."
+    - "It's the only way to store text."
+    - "Each time we insert a row, it has to make sure the value isn't already taken, and reading the whole table every time would take forever."
+  answer: "Each time we insert a row, it has to make sure the value isn't already taken, and reading the whole table every time would take forever."
+
+- ask: |-
+    The primary key of `order_items` is `row_id`, and its `order_id` column has a foreign key that points to `orders`. We haven't created any index ourselves. Which of these columns has one?
+  one_of:
+    - "Only `row_id`"
+    - "Only `order_id`"
+    - "Both"
+    - "Neither"
+  answer: "Only `row_id`"
+
+- ask: |-
+    Which statement creates an index to look up the rows of `order_items` by their `order_id`?
+  one_of:
+    - "`CREATE INDEX order_items_order_id_idx ON order_items (order_id);`"
+    - "`CREATE INDEX order_items_order_id_idx FOR order_items (order_id);`"
+    - "`ALTER TABLE order_items ADD INDEX (order_id);`"
+    - "`CREATE INDEX order_id IN order_items;`"
+  answer: "`CREATE INDEX order_items_order_id_idx ON order_items (order_id);`"
+
+- ask: |-
+    We've created an index on `order_items (order_id)`. What do we have to change in the queries that look for an order's lines?
+  one_of:
+    - "We have to write the name of the index after `FROM`."
+    - "Nothing. PostgreSQL finds out which indexes exist and decides by itself whether one is worth using."
+    - "We have to write `EXPLAIN` in front of them."
+    - "We have to add `USING INDEX` at the end."
+  answer: "Nothing. PostgreSQL finds out which indexes exist and decides by itself whether one is worth using."
+
+- ask: |-
+    We've created an index called `orders_customer_id_idx` and asked for the plan again.
+
+    ```text
+                          QUERY PLAN
+    ------------------------------------------------------
+     Bitmap Heap Scan on orders
+       Recheck Cond: (customer_id = 'PO-19195'::text)
+       ->  Bitmap Index Scan on orders_customer_id_idx
+             Index Cond: (customer_id = 'PO-19195'::text)
+    ```
+
+    Is PostgreSQL using our index?
+  one_of:
+    - "Yes. A `Bitmap Index Scan` collects the matching rows from our index and then fetches them from the table."
+    - "No. Only a plan that says `Index Scan` uses an index."
+    - "No. `Recheck Cond` means the index was rejected."
+    - "We can't tell from a plan."
+  answer: "Yes. A `Bitmap Index Scan` collects the matching rows from our index and then fetches them from the table."
+
+- ask: |-
+    Which of these statements about indexes are true?
+  any_of:
+    - "They speed up the queries that filter or join using their column."
+    - "They slow down every `INSERT`, `UPDATE` and `DELETE`, because the index has to be updated as well."
+    - "They take up space on disk."
+    - "Every query has to mention the index it wants to use."
+    - "Dropping an index deletes the rows of its table."
+  answer: ["They speed up the queries that filter or join using their column.","They slow down every `INSERT`, `UPDATE` and `DELETE`, because the index has to be updated as well.","They take up space on disk."]
+
+- ask: |-
+    Three out of every five orders travel in `Standard Class`. Why would PostgreSQL ignore an index on `ship_mode`?
+  one_of:
+    - "An index can't be created on a text column."
+    - "`ship_mode` has a `CHECK` constraint, and those columns can't have an index."
+    - "The column has very few different values. The index would send it to more than half the table, and reading the whole table is quicker."
+    - "The column is `NOT NULL`."
+  answer: "The column has very few different values. The index would send it to more than half the table, and reading the whole table is quicker."
+
+- ask: |-
+    Which columns are good candidates for an index?
+  one_of:
+    - "Every column, to be on the safe side."
+    - "The ones nobody ever filters by."
+    - "The ones with only two or three different values."
+    - "The ones we search or join by all the time, such as foreign keys."
+  answer: "The ones we search or join by all the time, such as foreign keys."
+
+- ask: |-
+    Which `psql` command lists the indexes in our database?
+  one_of:
+    - "`\\dt`"
+    - "`\\dv`"
+    - "`\\di`"
+    - "`\\dn`"
+  answer: "`\\di`"

@@ -1,0 +1,379 @@
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    Which customers appear in the results of this query?
+
+    ```sql
+    SELECT c.name, o.order_id
+    FROM customers AS c
+    JOIN orders AS o ON c.customer_id = o.customer_id;
+    ```
+  any_of:
+    - "Ana"
+    - "Ben"
+    - "Cleo"
+  answer: ["Ana","Ben"]
+
+- ask: |-
+    Cleo is in `customers`, but she hasn't placed any orders. Why is she missing when we join `customers` and `orders` with a plain `JOIN`?
+  one_of:
+    - "A plain `JOIN` only returns the rows that have a match, and Cleo has no order to be placed next to."
+    - "A plain `JOIN` only returns the first two rows of each table."
+    - "Her customer ID is `NULL`."
+    - "A `JOIN` removes the customers whose name is repeated."
+  answer: "A plain `JOIN` only returns the rows that have a match, and Cleo has no order to be placed next to."
+
+- ask: |-
+    What's the full name of the join we get when we write `JOIN` on its own?
+  one_of:
+    - "`INNER JOIN`"
+    - "`LEFT JOIN`"
+    - "`RIGHT JOIN`"
+    - "`FULL JOIN`"
+  answer: "`INNER JOIN`"
+
+- ask: |-
+    Which table is the left one in this query?
+
+    ```sql
+    SELECT c.name, o.order_id
+    FROM customers AS c
+    LEFT JOIN orders AS o ON c.customer_id = o.customer_id;
+    ```
+  one_of:
+    - "`orders`, because it's written after `LEFT JOIN`."
+    - "`customers`, because it's written before `LEFT JOIN`."
+    - "The one with fewer rows."
+    - "The one whose column comes first in `ON`."
+  answer: "`customers`, because it's written before `LEFT JOIN`."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    A `LEFT JOIN` keeps every row of the table on the left, whether it has a match or not. How many rows does this query return?
+
+    ```sql
+    SELECT c.name, o.order_id
+    FROM customers AS c
+    LEFT JOIN orders AS o ON c.customer_id = o.customer_id;
+    ```
+  one_of:
+    - "`3`"
+    - "`4`"
+    - "`5`"
+    - "`9`"
+  answer: "`4`"
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    What does this query show in the `order_id` column for Cleo?
+
+    ```sql
+    SELECT c.name, o.order_id
+    FROM customers AS c
+    LEFT JOIN orders AS o ON c.customer_id = o.customer_id;
+    ```
+  one_of:
+    - "`O3`"
+    - "`0`"
+    - "`NULL`. There's no order to show, so there's no value."
+    - "Nothing. Cleo doesn't appear in the results."
+  answer: "`NULL`. There's no order to show, so there's no value."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    This time `orders` is the table on the left. Which customers appear in the results?
+
+    ```sql
+    SELECT o.order_id, c.name
+    FROM orders AS o
+    LEFT JOIN customers AS c ON o.customer_id = c.customer_id;
+    ```
+  any_of:
+    - "Ana"
+    - "Ben"
+    - "Cleo"
+  answer: ["Ana","Ben"]
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    Which customers does this query return?
+
+    ```sql
+    SELECT c.name
+    FROM customers AS c
+    LEFT JOIN orders AS o ON c.customer_id = o.customer_id
+    WHERE o.order_id IS NULL;
+    ```
+  one_of:
+    - "Ana and Ben"
+    - "Cleo"
+    - "All three customers"
+    - "None. It doesn't return any rows."
+  answer: "Cleo"
+
+- ask: |-
+    To find the customers without orders, we use a `LEFT JOIN` and keep the rows `WHERE o.order_id IS NULL`. Why is `order_id` a good column to test?
+  one_of:
+    - "It's the only column of `orders` that we can use in `WHERE`."
+    - "It's the first column of the table, and `IS NULL` only works with the first one."
+    - "It's a text column, and numbers can't be `NULL`."
+    - "It's the primary key of `orders`, so a real order always has one. If it's `NULL`, there was no order."
+  answer: "It's the primary key of `orders`, so a real order always has one. If it's `NULL`, there was no order."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id
+    ----------+-------------
+     O1       | C1
+     O2       | C1
+     O3       | C2
+    ```
+
+    What does this query show for Cleo?
+
+    ```sql
+    SELECT c.name,
+           COUNT(*) AS all_rows,
+           COUNT(o.order_id) AS orders
+    FROM customers AS c
+    LEFT JOIN orders AS o ON c.customer_id = o.customer_id
+    GROUP BY c.customer_id, c.name;
+    ```
+  one_of:
+    - "`0` and `0`"
+    - "`1` and `0`"
+    - "`1` and `1`"
+    - "Nothing. Cleo doesn't appear in the results."
+  answer: "`1` and `0`"
+
+- ask: |-
+    We count over a `LEFT JOIN` from `customers` to `orders`. What should we count to get a zero for the customers without orders?
+  one_of:
+    - "The rows, using `COUNT(*)`."
+    - "A column from the table on the left, such as `COUNT(c.customer_id)`."
+    - "A column from the table on the right, such as `COUNT(o.order_id)`."
+    - "Anything. Every count gives the same result."
+  answer: "A column from the table on the right, such as `COUNT(o.order_id)`."
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id | order_date
+    ----------+-------------+------------
+     O1       | C1          | 2025-03-01
+     O2       | C1          | 2026-05-10
+     O3       | C2          | 2025-11-20
+    ```
+
+    We're looking for the customers who didn't place any order in 2026. Which customers does this query return?
+
+    ```sql
+    SELECT c.name
+    FROM customers AS c
+    LEFT JOIN orders AS o ON c.customer_id = o.customer_id
+                         AND o.order_date >= '2026-01-01'
+    WHERE o.order_id IS NULL;
+    ```
+  any_of:
+    - "Ana"
+    - "Ben"
+    - "Cleo"
+  answer: ["Ben","Cleo"]
+
+- ask: |-
+    Imagine our database only contained these rows.
+
+    **customers**
+
+    ```text
+     customer_id | name
+    -------------+------
+     C1          | Ana
+     C2          | Ben
+     C3          | Cleo
+    ```
+
+    **orders**
+
+    ```text
+     order_id | customer_id | order_date
+    ----------+-------------+------------
+     O1       | C1          | 2025-03-01
+     O2       | C1          | 2026-05-10
+     O3       | C2          | 2025-11-20
+    ```
+
+    This time we've written the date in `WHERE`, and the query returns no rows. Why?
+
+    ```sql
+    SELECT c.name
+    FROM customers AS c
+    LEFT JOIN orders AS o ON c.customer_id = o.customer_id
+    WHERE o.order_id IS NULL
+      AND o.order_date >= '2026-01-01';
+    ```
+  one_of:
+    - "No row can have a missing order and an order date in 2026 at the same time. `WHERE` runs after the join."
+    - "A `LEFT JOIN` can't be combined with `WHERE`."
+    - "Every customer placed an order in 2026."
+    - "We can't compare a date using `>=`."
+  answer: "No row can have a missing order and an order date in 2026 at the same time. `WHERE` runs after the join."
+
+- ask: |-
+    In a `LEFT JOIN` from `customers` to `orders`, what does a condition written in `ON` decide?
+  one_of:
+    - "Which customers are kept in the results."
+    - "Which columns are shown."
+    - "The order of the results."
+    - "Which orders count as a match."
+  answer: "Which orders count as a match."
+
+- ask: |-
+    PostgreSQL also has a `RIGHT JOIN` and a `FULL JOIN`. What does a `FULL JOIN` return?
+  one_of:
+    - "The rows that match, plus the rows without a match of both tables."
+    - "Only the rows without a match."
+    - "The rows that match, plus the rows without a match of the right table only."
+    - "Every row of one table combined with every row of the other."
+  answer: "The rows that match, plus the rows without a match of both tables."
+
+- ask: |-
+    Which of these statements about joins are true?
+  any_of:
+    - "A plain `JOIN` only returns the rows that have a match in the other table."
+    - "`JOIN` and `INNER JOIN` mean the same thing."
+    - "A `LEFT JOIN` keeps every row of the table we write before the keyword."
+    - "A query can't contain more than one `JOIN`."
+    - "Two columns can only be matched if they have the same name."
+  answer: ["A plain `JOIN` only returns the rows that have a match in the other table.","`JOIN` and `INNER JOIN` mean the same thing.","A `LEFT JOIN` keeps every row of the table we write before the keyword."]

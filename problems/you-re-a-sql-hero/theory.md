@@ -2,7 +2,7 @@
 
 So, who got the phone call? 📞
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **To:** Board of Directors\
 > **Subject:** Re: Before we send those congratulations…
@@ -34,7 +34,7 @@ ORDER BY region;
 
 Did you get the same answer? Then congratulations! You've just finished your Superstore migration project. 🥳
 
-<p align="center"><img src="../../assets/sql-hero.png" width="340" alt="The SQL Hero cat flies off with a golden key."></p>
+<p align="center"><img src="../../assets/sql-hero.webp" width="340" alt="SQL Hero — The Primary Key. An orange tabby carries a key across the rooftops towards a database."></p>
 
 ## Remember your first day?
 
@@ -46,7 +46,7 @@ You created a PostgreSQL user and a database, designed the tables, imported the 
 
 Imagine Fred calls back. “OK, I see the loss. Which products should I look at first?”
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat examines a clue with a magnifying glass."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Here's where I'd start.
 

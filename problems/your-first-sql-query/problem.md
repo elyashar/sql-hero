@@ -10,7 +10,7 @@ From your Linux terminal, start the **PostgreSQL client**:
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 If you're already at the `superstore=>` prompt, you can stay there.
 
@@ -38,7 +38,7 @@ You should see something like this.
 
 🎉 You've just executed your first SQL query!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 | Part | Meaning |
 |---|---|
@@ -75,7 +75,7 @@ PostgreSQL calculated the total using the numbers you supplied. It didn't need t
 | `/` | Division | `SELECT 10 / 5;` | 2 |
 | `%` | Remainder | `SELECT 10 % 3;` | 1 |
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 > [!TIP]
 > **Something to try**
@@ -177,7 +177,7 @@ Notice the parentheses after `current_database()`. Leave them off `current_user`
 
 You've received another email from Superstore's IT department.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** IT Department  
 > **Subject:** Connection verification
@@ -214,6 +214,6 @@ You've completed the first section of SQL Hero! In this lesson you've learned:
 
 Our query returned a row about office chairs, but where would we store that row so it's still there tomorrow?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 In the next section, we'll return to the Superstore workbook and design our first database table.

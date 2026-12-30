@@ -2,7 +2,7 @@
 
 It's Friday afternoon. You're about to close your laptop when you hear that familiar sound. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** IT Department\
 > **Subject:** One last thing before the weekend…
@@ -23,7 +23,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 You should have **ten customers** in your table, including Melanie Seite, Anthony Jacobs and Seth Vernon. If you're missing any of them, this lesson's **Starting point** contains all ten. Restoring it replaces your current work in the course VM.
 
@@ -51,7 +51,7 @@ You should now have **twelve records**. One of them shouldn't be there!
 
 Open the **Orders** worksheet in your [Superstore Excel workbook](../../downloads/superstore.xls) and take a look at **Row IDs 22, 23 and 25**. Pay particular attention to the customer IDs, the spelling of the names and the segments.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 ### Step 1 — Find the two Brians
 
@@ -69,7 +69,7 @@ Start a transaction and check your `psql` prompt. Remember the asterisk?
 
 Before each `UPDATE` or `DELETE`, use a `SELECT` with the same condition to check which record you're about to modify.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 ### Step 4 — Review your changes
 
@@ -91,7 +91,7 @@ FROM customers
 WHERE name IN ('Brian Dahlen', 'Natalie DeCherney', 'Michael Moore');
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  customer_id |       name        | segment
@@ -110,6 +110,6 @@ The order of the rows may vary. You should have exactly one Brian Dahlen, and hi
 
 We've just migrated the customers from the first **25 rows** of the **Orders** worksheet. But where should we store the details of their orders? What if a customer places another order tomorrow?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
-Before we start designing our next table, let's put everything we've learned about working with data to the test!
+It's time to design our next table!

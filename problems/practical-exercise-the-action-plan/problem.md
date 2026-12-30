@@ -2,7 +2,7 @@
 
 The board has read every one of our reports, and they've stopped asking questions. Now they want to **do** something. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Management\
 > **Subject:** Two decisions
@@ -29,7 +29,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 You should have a schema called `reports`. Use `\dn` to list your schemas. If it's missing, create it using `CREATE SCHEMA reports;`.
 
@@ -58,7 +58,7 @@ Turn your rows into **one row per customer**, with the number of orders and the 
 
 Sort your results by total sales while you're working. Raymond Buch should be at the top, with **3 orders** and 14,203.28 dollars.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Did Raymond get 6 orders instead of 3? Ask yourself what one row of your join represents.
 
@@ -76,7 +76,7 @@ The second report is about returns, so we can leave `order_items` alone. Write a
 
 Most orders never came back. Which kind of join keeps them in your results?
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 ### Step 7 — Summarise each customer
 
@@ -125,7 +125,7 @@ SELECT * FROM reports.frequent_returners
 ORDER BY return_rate DESC;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  customer_id |       name        | orders | returned | return_rate
@@ -145,12 +145,10 @@ Deanra Eno has sent back **three of her five orders**. Customer Service will wan
 
 🎉 Your reports are no longer full of IDs. They're full of people and products!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ## What's next?
 
 We've spent three sections asking questions, and our five tables have answered every one of them. But a few things never made it out of `staging`. The shipping details. The regional managers. And two orders that still don't know which Harry Olson they belong to.
 
 To give them a proper home, we'll have to **change** the database we designed. That's where we're heading next.
-
-Before that, let's put everything we've learned about joining tables to the test!

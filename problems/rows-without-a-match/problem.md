@@ -2,7 +2,7 @@
 
 No email this morning. Just an old case that's been sitting on our desk for far too long. 🔍
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 When we learned to count, we noticed something odd. Our `customers` table contains **804 customers**, but only **800** of them appear in our orders. We promised we'd track down the other four. Today's the day!
 
@@ -14,7 +14,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 We know how to put a name next to every order. So let's join both tables and count the customers in the result.
 
@@ -64,7 +64,7 @@ ORDER BY c.customer_id, o.order_date;
 (6 rows)
 ```
 
-<p align="center"><img src="../../assets/five-harry-olsons.png" width="310" alt="The SQL Hero cat stares in disbelief at five rows that all say Harry Olson."></p>
+<p align="center"><img src="../../assets/five-harry-olsons.webp" width="310" alt="The tabby finds five rows with the same name, Harry Olson."></p>
 
 Our five Harry Olsons! Let's read these results carefully.
 
@@ -104,7 +104,7 @@ ORDER BY c.customer_id;
 
 Case closed! 🎉 The four customers who've never bought anything are **four of our five Harry Olsons**.
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 And now it all makes sense. Remember the two orders we put aside during the migration? Each of them listed four different customer IDs for the same Harry. We migrated the four customers, but their two orders are still waiting for review in `staging`. Until Superstore tells us who really placed them, these four have nothing to their name.
 
@@ -143,7 +143,7 @@ Compare the two columns. `COUNT(*)` counts rows, and each of our four Harrys sti
 
 We spoke too soon. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Sales Department\
 > **Subject:** We miss you!
@@ -179,7 +179,7 @@ WHERE o.order_id IS NULL
 
 Nobody? 2023 was Superstore's first year. Surely some of our customers arrived later!
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Read the two conditions again. We've asked for rows that have **no order** and whose order was placed **in 2023**. No row can be both, so PostgreSQL has nothing to return.
 
@@ -216,7 +216,7 @@ Two conditions in the same `ON` are nothing new, by the way. That's how we match
 
 Sales is waiting for its list.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Write a query that returns the customers who **didn't place any order in 2026**. Your results should have the following columns.
 
@@ -239,7 +239,7 @@ ORDER BY customer_id
 LIMIT 5;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  customer_id |       name        |  segment
@@ -280,6 +280,6 @@ If your table doesn't look right, remove it with `DROP TABLE reports.inactive_cu
 
 There's another table in our database where a match is anything but guaranteed. Only **296** of our 5,109 orders appear in `returns`.
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Is that a lot? Is it getting worse? In the next lesson, we'll use what we've just learned to measure how many of our orders come back.

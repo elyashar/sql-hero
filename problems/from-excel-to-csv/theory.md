@@ -2,11 +2,11 @@
 
 We've created five tables, connected them and migrated four orders. There are another **5,107 order IDs** in Superstore's workbook. How do you feel about writing a few thousand `INSERT` statements? 😅
 
-<p align="center"><img src="../../assets/endless-inserts-cat.png" width="350" alt="The SQL Hero cat has grown a long white beard while typing one INSERT statement after another."></p>
+<p align="center"><img src="../../assets/endless-inserts-cat.webp" width="350" alt="The tabby falls asleep at the keyboard after typing INSERT over and over."></p>
 
 Fortunately, Superstore's IT department has been working on this very same problem.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** IT Department\
 > **Subject:** The rest of the workbook
@@ -45,7 +45,7 @@ Fred Suzuki,South
 
 Remember when we agreed to use `snake_case`? We've applied the same convention to our headers. That explains why `Regional Manager` has become `regional_manager`.
 
-<p align="center"><img src="../../assets/handshake-cats.png" width="270" alt="The SQL Hero cat and a colleague shake paws to agree on naming conventions."></p>
+<p align="center"><img src="../../assets/handshake-cats.webp" width="270" alt="Two cats shake paws in agreement."></p>
 
 ## What if a value contains a comma?
 
@@ -80,7 +80,7 @@ block-beta
 
 How do we tell the programme reading the file that the second comma is part of the product's name?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 We enclose the entire name in **double quotation marks**.
 
@@ -137,7 +137,7 @@ Search for `Anna Häberlin` in the **Orders** worksheet. See the little dots abo
 
 Open `orders.csv` in a plain text editor. Depending on your regional settings, you might see **semicolons** (`;`) separating the values. But didn't we just say that CSV stands for **Comma-Separated Values**?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Imagine exporting just the **Row ID** and **Sales** columns for Phillina's first purchase. If you write decimal numbers using a full stop, the first two lines might look like this.
 
@@ -174,7 +174,7 @@ We've kept the columns in worksheet order, written dates as `YYYY-MM-DD` and use
 
 Could we import `orders.csv` straight into our `orders` table? Our table has **four columns** and the file has **twenty-one**. There's another problem. Phillina's first order appears on three lines in the file, but our primary key only allows us to store that order once.
 
-<p align="center"><img src="../../assets/excel-to-sql-cat.png" width="330" alt="The SQL Hero cat carries a box of spreadsheets from Excel to a SQL database."></p>
+<p align="center"><img src="../../assets/excel-to-sql-cat.webp" width="330" alt="The tabby carries a spreadsheet from Excel to a SQL database."></p>
 
 Remember the two meanings of the word **schema**? We're going to use a PostgreSQL schema as a separate place to put the data while we check it. This is often called a **staging area**. We'll call ours `staging`.
 
@@ -193,4 +193,4 @@ We'll have a table called `staging.orders` containing **one row per line in the 
 
 Let's start with the four regional managers. Once we know how to import four records, how much extra SQL do you think we'll need to import 10,194?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>

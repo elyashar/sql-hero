@@ -1,0 +1,224 @@
+- ask: |-
+    What does `WITH` do in this statement?
+
+    ```sql
+    WITH totals AS (
+        SELECT region, SUM(sales) AS amount
+        FROM monthly
+        GROUP BY region
+    )
+    SELECT * FROM totals;
+    ```
+  one_of:
+    - "It gives the result of the query between parentheses a name, `totals`, and the final `SELECT` uses it just as it would use a table."
+    - "It creates a table called `totals` and saves it in our database."
+    - "It adds a column called `totals` to `monthly`."
+    - "It runs two separate statements, one after the other."
+  answer: "It gives the result of the query between parentheses a name, `totals`, and the final `SELECT` uses it just as it would use a table."
+
+- ask: |-
+    What do we call a query that has been given a name using `WITH`?
+  one_of:
+    - "A view."
+    - "A scalar subquery."
+    - "A common table expression, or CTE."
+    - "A window function."
+  answer: "A common table expression, or CTE."
+
+- ask: |-
+    Imagine a table called `monthly` with the sales of two regions over three months.
+
+    ```text
+     region | month_start | sales
+    --------+-------------+-------
+     East   | 2025-12-01  |   100
+     East   | 2026-01-01  |   150
+     East   | 2026-02-01  |   150
+     West   | 2025-12-01  |   200
+     West   | 2026-01-01  |   120
+     West   | 2026-02-01  |   180
+    ```
+
+    Which statements about `totals` are true?
+
+    ```sql
+    WITH totals AS (
+        SELECT region, SUM(sales) AS amount
+        FROM monthly
+        GROUP BY region
+    )
+    SELECT * FROM totals;
+    ```
+  any_of:
+    - "The result contains two rows."
+    - "It creates a permanent table called `totals`."
+    - "The amount for West is 500."
+    - "We can query this CTE again in a separate statement."
+  answer: ["The result contains two rows.","The amount for West is 500."]
+
+- ask: |-
+    We run the first statement and it works. Then we run the second one. What happens?
+
+    ```sql
+    WITH totals AS (
+        SELECT region, SUM(sales) AS amount
+        FROM monthly
+        GROUP BY region
+    )
+    SELECT * FROM totals;
+
+    SELECT * FROM totals;
+    ```
+  one_of:
+    - "We get the same two rows again."
+    - "PostgreSQL says that `totals` doesn't exist. The name disappeared when the first statement finished."
+    - "We get an empty result."
+    - "PostgreSQL runs the first statement again."
+  answer: "PostgreSQL says that `totals` doesn't exist. The name disappeared when the first statement finished."
+
+- ask: |-
+    How many SQL statements are there here?
+
+    ```sql
+    WITH totals AS (
+        SELECT region, SUM(sales) AS amount
+        FROM monthly
+        GROUP BY region
+    )
+    SELECT * FROM totals;
+    ```
+  one_of:
+    - "One. The semicolon comes at the very end."
+    - "Two. `WITH` is one and `SELECT * FROM totals` is another."
+    - "Three, one for each `SELECT` and one for `WITH`."
+    - "None. A CTE isn't a statement."
+  answer: "One. The semicolon comes at the very end."
+
+- ask: |-
+    We need one row per order, with its total. When is a CTE a better choice than a view?
+  one_of:
+    - "When we need the totals every Monday."
+    - "When other people have to query the totals too."
+    - "Never. A CTE is just another name for a view."
+    - "When we only need those totals for a single query. A view stays in the database, and a CTE lives for one statement."
+  answer: "When we only need those totals for a single query. A view stays in the database, and a CTE lives for one statement."
+
+- ask: |-
+    Imagine a view called `workbook` with these four lines. Two different bookcases share the product code `B1`.
+
+    ```text
+     row_id |    category     | product_code |  product_name   | quantity
+    --------+-----------------+--------------+-----------------+----------
+          1 | Furniture       | B1           | DMI bookcase    |        2
+          2 | Furniture       | B1           | DMI bookcase    |        3
+          3 | Furniture       | B1           | Sauder bookcase |        4
+          4 | Office Supplies | P7           | Pencil          |       10
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT product_code, SUM(quantity) AS units
+    FROM workbook
+    GROUP BY product_code;
+    ```
+  one_of:
+    - "`2`. Both bookcases have become one product with 9 units."
+    - "`3`, one for each product."
+    - "`4`, one for each line."
+    - "`1`"
+  answer: "`2`. Both bookcases have become one product with 9 units."
+
+- ask: |-
+    Imagine a view called `workbook` with these four lines. Two different bookcases share the product code `B1`.
+
+    ```text
+     row_id |    category     | product_code |  product_name   | quantity
+    --------+-----------------+--------------+-----------------+----------
+          1 | Furniture       | B1           | DMI bookcase    |        2
+          2 | Furniture       | B1           | DMI bookcase    |        3
+          3 | Furniture       | B1           | Sauder bookcase |        4
+          4 | Office Supplies | P7           | Pencil          |       10
+    ```
+
+    This time we group by the code and the name. How many rows does this query return?
+
+    ```sql
+    SELECT product_code, product_name, SUM(quantity) AS units
+    FROM workbook
+    GROUP BY product_code, product_name;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`3`"
+
+- ask: |-
+    Imagine a view called `workbook` with these four lines. Two different bookcases share the product code `B1`.
+
+    ```text
+     row_id |    category     | product_code |  product_name   | quantity
+    --------+-----------------+--------------+-----------------+----------
+          1 | Furniture       | B1           | DMI bookcase    |        2
+          2 | Furniture       | B1           | DMI bookcase    |        3
+          3 | Furniture       | B1           | Sauder bookcase |        4
+          4 | Office Supplies | P7           | Pencil          |       10
+    ```
+
+    A customer who orders three bookcases adds one line to the workbook. How many units does this query show for the DMI bookcase?
+
+    ```sql
+    SELECT product_code, product_name, SUM(quantity) AS units
+    FROM workbook
+    GROUP BY product_code, product_name;
+    ```
+  one_of:
+    - "`2`, the number of lines."
+    - "`3`"
+    - "`5`, the units of its two lines added together."
+    - "`9`"
+  answer: "`5`, the units of its two lines added together."
+
+- ask: |-
+    Imagine a view called `workbook` with these four lines. Two different bookcases share the product code `B1`.
+
+    ```text
+     row_id |    category     | product_code |  product_name   | quantity
+    --------+-----------------+--------------+-----------------+----------
+          1 | Furniture       | B1           | DMI bookcase    |        2
+          2 | Furniture       | B1           | DMI bookcase    |        3
+          3 | Furniture       | B1           | Sauder bookcase |        4
+          4 | Office Supplies | P7           | Pencil          |       10
+    ```
+
+    In `product_totals`, each row represents one product. What does this query show for Furniture?
+
+    ```sql
+    WITH product_totals AS (
+        SELECT category, product_code, product_name, SUM(quantity) AS units
+        FROM workbook
+        GROUP BY category, product_code, product_name
+    )
+    SELECT category,
+           COUNT(*) AS products,
+           ROUND(AVG(units), 2) AS average_units
+    FROM product_totals
+    GROUP BY category;
+    ```
+  one_of:
+    - "`2` products and an average of `4.50` units."
+    - "`3` products and an average of `3.00` units."
+    - "`1` product and an average of `9.00` units."
+    - "`2` products and an average of `9.00` units."
+  answer: "`2` products and an average of `4.50` units."
+
+- ask: |-
+    A CTE only lives for one statement. How do we keep a query that uses one, so that we can run it every week?
+  one_of:
+    - "We can't. A query with a CTE can't be saved."
+    - "We put `CREATE OR REPLACE VIEW ... AS` before `WITH`. The view remembers the whole query."
+    - "We write `WITH` twice."
+    - "We add `SAVE` at the end of the statement."
+  answer: "We put `CREATE OR REPLACE VIEW ... AS` before `WITH`. The view remembers the whole query."

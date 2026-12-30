@@ -2,7 +2,7 @@
 
 Here's the email that arrived while we were busy with Harry. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Logistics Department\
 > **Subject:** How do we ship?
@@ -23,7 +23,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's ask PostgreSQL to describe our `orders` table.
 
@@ -72,7 +72,7 @@ ORDER BY row_id;
 
 When we designed `orders`, nobody was asking about shipping, so we left `ship_mode` behind. That wasn't a mistake. A database is **never finished**. The business changes, people ask new questions, and the design has to keep up.
 
-<p align="center"><img src="../../assets/blueprint-cat.png" width="300" alt="The SQL Hero cat sketches three connected database tables on a blueprint."></p>
+<p align="center"><img src="../../assets/blueprint-cat.webp" width="300" alt="The tabby studies a blueprint of three connected tables."></p>
 
 The good news? We don't have to start again. We met `ALTER TABLE` when we added constraints to `customers`. It can do a lot more than that.
 
@@ -170,7 +170,7 @@ Most orders have several lines in the worksheet, so PostgreSQL finds several can
 > [!WARNING]
 > Don't skip that check. If the lines of an order disagreed, `UPDATE ... FROM` wouldn't complain. It would pick one of the values and we'd never know which.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 Did it work?
 
@@ -206,7 +206,7 @@ ADD COLUMN courier TEXT NOT NULL;
 ERROR:  column "courier" of relation "orders" contains null values
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 PostgreSQL has refused, and nothing has been added. A new column starts out full of `NULL`s, and `NOT NULL` doesn't allow a single one. Our 5,111 existing orders would break the rule straight away.
 
@@ -222,7 +222,7 @@ We've made the first two. The third one is yours.
 
 ## Your turn!
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 ### Step 1 — Make the shipping mode mandatory
 
@@ -290,7 +290,7 @@ Ask PostgreSQL to describe the table again.
 \d orders
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
                 Table "public.orders"
@@ -319,12 +319,12 @@ Compare this with the description at the top of the lesson. There's a fifth colu
 
 🎉 You've just changed a table that already held thousands of rows, and you didn't lose a single one!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ## What's next?
 
 Logistics liked the figures so much that they've replied with another question. Which **region** do our orders go to, and who's the **regional manager** responsible for each of them?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 We imported four regional managers a long time ago, and they've been waiting in `staging.people` ever since. Should the region become another column of `orders`? Not so fast. In the next lesson, we'll ask ourselves where it really belongs.

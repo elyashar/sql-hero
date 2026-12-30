@@ -2,7 +2,7 @@
 
 Twelve discounts, and everything from 30% upwards loses money. The Finance department has read our report, and they'd like some names. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Finance Department\
 > **Subject:** The costly orders
@@ -25,7 +25,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's practise with a friendlier question first. Which customers have placed **13 or more orders**? We know how to count the orders of each customer, and we know how to filter. Let's put the two together.
 
@@ -42,7 +42,7 @@ LINE 3: WHERE COUNT(*) >= 13
               ^
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 PostgreSQL won't have it. Remember the order in which a query is processed? `WHERE` is step 2 and `GROUP BY` is step 3. When PostgreSQL evaluates our `WHERE` clause, it's still looking at **individual orders**. The piles haven't been made yet, so there's nothing to count.
 
@@ -111,7 +111,7 @@ ORDER BY orders DESC, customer_id;
 
 `WHERE` decides which **rows** make it onto the piles. Only the orders from 2026 get through. `HAVING` decides which **piles** we keep.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 | | `WHERE` | `HAVING` |
 |---|---|---|
@@ -167,7 +167,7 @@ Fourteen lines in a single order! Somebody was furnishing an entire office. 😅
 
 Finance is waiting for their list. They're looking for the orders that lost more than **1,000 dollars in total**.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Write a query that groups our order items by `order_id` and keeps only the groups whose **total profit is below -1000**. Round both amounts to **two decimal places** and name your columns as follows.
 
@@ -186,7 +186,7 @@ Once you're happy with your results, save them as `reports.costly_orders` using 
 > [!WARNING]
 > Be careful with `WHERE profit < -1000`. That would only keep the individual **lines** that lost more than 1,000 dollars, and the totals of every order would be wrong.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Check your work
 
@@ -207,7 +207,7 @@ ORDER BY total_profit
 LIMIT 5;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
     order_id    | lines | total_sales | total_profit
@@ -230,6 +230,6 @@ If your table doesn't look right, remove it with `DROP TABLE reports.costly_orde
 
 We can now summarise our data by segment, by category, by discount, by customer and by order. There's one thing nobody has asked about yet. **Time**.
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Is Superstore growing? Which month is our busiest? Our orders have a date, but grouping by date would give us one pile for every single day. In the next lesson, we'll learn how to make one pile per **year** and one per **month**.

@@ -2,7 +2,7 @@
 
 Customer Service needs our help, and they need it quickly.
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Customer Service\
 > **Subject:** Who's Harry?
@@ -25,7 +25,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 We know how to find a customer by name, so let's try that first.
 
@@ -67,7 +67,7 @@ ORDER BY customer_id;
 
 Seven Harrys, and five of them are called **Harry Olson**. Of course they are. 😅
 
-<p align="center"><img src="../../assets/five-harry-olsons.png" width="310" alt="The SQL Hero cat stares in disbelief at five rows that all say Harry Olson."></p>
+<p align="center"><img src="../../assets/five-harry-olsons.webp" width="310" alt="The tabby finds five rows with the same name, Harry Olson."></p>
 
 Good luck, Customer Service!
 
@@ -139,7 +139,7 @@ WHERE name LIKE '%chair%';
 
 Only three! `LIKE` is **case-sensitive**, so `Chair` and `chair` are two different words as far as PostgreSQL is concerned. Whoever typed these product names wasn't very consistent.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 When we don't care about capital letters, we can use `ILIKE`. The `I` stands for **insensitive**.
 
@@ -164,13 +164,13 @@ That's every product with `chair`, `Chair` or even `CHAIR` in its name.
 > [!WARNING]
 > A pattern without `%` or `_` behaves just like `=`. If your search returns nothing, check that you haven't forgotten the percent signs.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Your turn!
 
 The Marketing department is preparing a campaign for everything that rings. They'd like a list of all the products with the word **phone** in their name, no matter how it's capitalised. That includes headphones, telephones and speakerphones! They need the product code and the name.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Write the query and check your results. Then save them as `reports.phone_products` using `CREATE TABLE AS`.
 
@@ -195,7 +195,7 @@ ORDER BY name, product_code
 LIMIT 5;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
   product_code   |             name
@@ -214,6 +214,6 @@ LIMIT 5;
 
 Marketing loved the list, and now they'd like to know the **price** of each phone. There's just one problem. Our `order_items` table tells us the total amount of each sale and the number of units sold. Where's the price of a single unit?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 We don't have a column for that. But we do have everything we need to calculate it!

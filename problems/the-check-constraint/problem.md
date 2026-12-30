@@ -2,7 +2,7 @@
 
 Remember the three customer segments we mentioned in the previous lesson? Open the **Orders** worksheet in your Superstore workbook and take a look at the **Segment** column.
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 If we counted how many times each segment appears throughout the worksheet, we'd get the following results:
 
@@ -15,7 +15,7 @@ If we counted how many times each segment appears throughout the worksheet, we'd
 
 Thousands of rows, but only three different values!
 
-<p align="center"><img src="../../assets/segments-cat.png" width="360" alt="The exhausted SQL Hero cat slumps over three piles of paperwork labelled Consumer, Corporate and Home Office."></p>
+<p align="center"><img src="../../assets/segments-cat.webp" width="360" alt="The tabby rests on three stacks of records labelled Consumer, Corporate and Home Office."></p>
 
 Now, imagine someone accidentally enters `Comsumer` instead of `Consumer`. Would our database accept it? Unfortunately, yes. We've defined `segment` as a `TEXT` column, which means PostgreSQL would happily accept any of the following values.
 
@@ -27,7 +27,7 @@ Now, imagine someone accidentally enters `Comsumer` instead of `Consumer`. Would
 
 How can we prevent this from happening?
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 ## The CHECK constraint
 
@@ -50,7 +50,7 @@ The [**`IN` operator**](https://www.postgresql.org/docs/17/functions-comparisons
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 > [!NOTE]
 > In these experiments, we type the value ourselves as a string literal to see how `IN` behaves. In a real constraint, we would use a column name. Column names don't need quotes, so we'd write `segment IN ('Consumer', 'Corporate', 'Home Office')`.
@@ -97,7 +97,7 @@ SELECT 'consumer' IN ('Consumer', 'Corporate', 'Home Office');
 SELECT 'Home Office' IN ('Consumer', 'Corporate', 'Home Office');
 ```
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 | Value | Result |
 |---|---|
@@ -254,7 +254,7 @@ Wait, what happened to our `IN` operator? And where did `ANY`, `ARRAY` and `::te
 
 ## Check your work
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 Our `customers` table should now enforce the following business rules.
 
@@ -270,6 +270,6 @@ Our `customers` table should now enforce the following business rules.
 
 We've designed our first table, chosen appropriate data types and established rules to protect the integrity of our data. There's just one small problem. Our table is still empty! 😅
 
-<p align="center"><img src="../../assets/empty-tables-cat.png" width="320" alt="The teary-eyed SQL Hero cat shrugs between two empty tables."></p>
+<p align="center"><img src="../../assets/empty-tables-cat.webp" width="320" alt="The tabby lies between two tables with no data in them."></p>
 
-Before we start populating it with actual Superstore customers, let's put everything we've learned in this section to the test.
+It's time to start populating it with actual Superstore customers!

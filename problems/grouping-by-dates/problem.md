@@ -2,7 +2,7 @@
 
 The board meeting is getting closer, and Management has one more slide in mind. 📩
 
-<p align="center"><img src="../../assets/youve-got-mail.png" width="300" alt="The SQL Hero cat pops out of an envelope and announces, “You've got mail!”"></p>
+<p align="center"><img src="../../assets/youve-got-mail.webp" width="300" alt="The tabby delivers a sealed airmail envelope."></p>
 
 > **From:** Management\
 > **Subject:** Are we growing?
@@ -25,7 +25,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 Let's group our orders by their date and take a look at our busiest days.
 
@@ -61,7 +61,7 @@ SELECT COUNT(DISTINCT order_date) AS days FROM orders;
 
 **1,242 piles**, one for every day on which we received an order. Management asked for four numbers, not for 1,242. 😅
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 `GROUP BY` puts two rows on the same pile only when their values are **identical**. For PostgreSQL, 3 March 2026 and 4 March 2026 have nothing in common. We need a way to look at the **year** of a date and ignore the rest.
 
@@ -118,7 +118,7 @@ ORDER BY year;
 
 Four piles, and each one is bigger than the last. **Superstore is growing!** 🎉
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 > [!NOTE]
 > Typing the same calculation twice gets tedious. PostgreSQL lets us use our alias instead and write `GROUP BY year`. That's a courtesy, and not every database engine offers it. `WHERE` and `HAVING` still need the full calculation.
@@ -179,13 +179,13 @@ Our three busiest months ever were all in 2026, and September, November and Dece
 > [!WARNING]
 > If we grouped by `month` alone, PostgreSQL would put January 2023, January 2024, January 2025 and January 2026 on the **same pile**. When you group by month, either group by the year too or keep a single year using `WHERE`.
 
-<p align="center"><img src="../../assets/warning-cat.png" width="210" alt="The SQL Hero cat holds up a yellow warning sign."></p>
+<p align="center"><img src="../../assets/warning-cat.webp" width="210" alt="The tabby stops at a triangular warning sign."></p>
 
 ## Your turn!
 
 We've answered Management's first question. Their second one is all yours. They'd like to see **every month of 2026**, not just the busiest.
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 Write a query that returns one row for each month of **2026**, with the number of orders we received and the number of different customers who placed them. Name your columns as follows.
 
@@ -206,7 +206,7 @@ Once you're happy with your results, save them as `reports.orders_by_month_2026`
 SELECT * FROM reports.orders_by_month_2026 ORDER BY month;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
  month | orders | customers

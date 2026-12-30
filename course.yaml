@@ -163,12 +163,16 @@ sections:
         problems:
           [
             counting-rows,
+            quiz-counting-rows,
             totals-and-averages,
+            quiz-totals-and-averages,
             grouping-rows,
+            quiz-grouping-rows,
             filtering-groups,
+            quiz-filtering-groups,
             grouping-by-dates,
-            practical-exercise-the-board-meeting,
-            quiz-summarising-data
+            quiz-grouping-by-dates,
+            practical-exercise-the-board-meeting
           ]
       },
     {
@@ -176,12 +180,16 @@ sections:
         problems:
           [
             joining-two-tables,
+            quiz-joining-two-tables,
             joining-several-tables,
+            quiz-joining-several-tables,
             summarising-joined-tables,
+            quiz-summarising-joined-tables,
             rows-without-a-match,
+            quiz-rows-without-a-match,
             measuring-returns,
-            practical-exercise-the-action-plan,
-            quiz-joining-tables
+            quiz-measuring-returns,
+            practical-exercise-the-action-plan
           ]
       },
     {
@@ -189,13 +197,18 @@ sections:
         problems:
           [
             closing-the-harry-olson-case,
+            quiz-closing-the-harry-olson-case,
             adding-a-column,
+            quiz-adding-a-column,
             regions-and-managers,
+            quiz-regions-and-managers,
             shipping-addresses,
+            quiz-shipping-addresses,
             views,
+            quiz-views,
             indexes,
-            practical-exercise-retiring-the-staging-area,
-            quiz-evolving-the-database
+            quiz-indexes,
+            practical-exercise-retiring-the-staging-area
           ]
       },
     {
@@ -203,13 +216,18 @@ sections:
         problems:
           [
             subqueries-and-the-average-order,
+            quiz-subqueries-and-the-average-order,
             common-table-expressions,
+            quiz-common-table-expressions,
             window-functions,
+            quiz-window-functions,
             ranking-customers,
+            quiz-ranking-customers,
             comparing-months-with-lag,
+            quiz-comparing-months-with-lag,
             making-decisions-with-case,
+            quiz-making-decisions-with-case,
             final-project-one-last-email,
-            quiz-answering-tougher-questions,
             you-re-a-sql-hero
           ]
       }

@@ -19,7 +19,7 @@ Open your Linux terminal and connect to Superstore.
 psql -U analyst -d superstore
 ```
 
-<p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
+<p align="center"><img src="../../assets/hacker-cat.webp" width="280" alt="The tabby taps a key at a terminal."></p>
 
 The worksheet describes the destination of every line using five columns.
 
@@ -72,7 +72,7 @@ HAVING COUNT(DISTINCT city) > 1
 (2 rows)
 ```
 
-<p align="center"><img src="../../assets/detective-cat.png" width="270" alt="The SQL Hero cat peers through a magnifying glass and points to the highlighted Segment column."></p>
+<p align="center"><img src="../../assets/detective-cat.webp" width="270" alt="The tabby inspects a highlighted column through a magnifying glass."></p>
 
 Well, well. Two orders were sent to **two different cities**. Let's have a look at one of them.
 
@@ -158,7 +158,7 @@ ALTER TABLE
 
 Have another look at the second line. The `state_province` column is born with a **foreign key**. From now on, an order can only be sent to a state that exists in our `states` table.
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 Wait a minute. The new columns are full of `NULL`s, and `NULL` isn't one of our 59 states. Why didn't PostgreSQL complain?
 
@@ -178,7 +178,7 @@ The roads have met. All that's missing is the data.
 
 We've made the first of our three moves. Do you remember the other two?
 
-<p align="center"><img src="../../assets/your-turn-cat.png" width="280" alt="The SQL Hero cat winks and points at the terminal. Your turn!"></p>
+<p align="center"><img src="../../assets/your-turn-cat.webp" width="280" alt="The tabby offers you the keyboard at a waiting terminal."></p>
 
 ### Step 1 — Fill the three columns
 
@@ -210,7 +210,7 @@ ERROR:  insert or update on table "orders" violates foreign key constraint "orde
 DETAIL:  Key (state_province)=(Atlantis) is not present in table "states".
 ```
 
-<p align="center"><img src="../../assets/error-cat.png" width="240" alt="The SQL Hero cat covers one eye with a paw as an error appears on the screen."></p>
+<p align="center"><img src="../../assets/error-cat.webp" width="240" alt="The tabby lounges on a monitor showing an error. The plug lies loose beside it."></p>
 
 Our foreign key says no. What about an order without a city?
 
@@ -273,7 +273,7 @@ WHERE order_id IN ('US-2023-112326', 'CA-2023-131807')
 ORDER BY order_id;
 ```
 
-<p align="center"><img src="../../assets/checklist-cat.png" width="210" alt="The SQL Hero cat ticks three boxes on a paper checklist."></p>
+<p align="center"><img src="../../assets/checklist-cat.webp" width="210" alt="The tabby checks off the last item on a list."></p>
 
 ```text
     order_id    | customer_id | order_date | ship_date  |   ship_mode    |    city    | state_province | postal_code
@@ -320,12 +320,12 @@ Our `orders` table has **doubled in size** since the beginning of this section. 
 
 🎉 Shipping modes, addresses, regions and managers. Everything the worksheet knew about shipping has found its place!
 
-<p align="center"><img src="../../assets/celebration-cat.png" width="240" alt="The SQL Hero cat jumps for joy in a shower of confetti."></p>
+<p align="center"><img src="../../assets/celebration-cat.webp" width="240" alt="The tabby leaps through a shower of confetti."></p>
 
 ## What's next?
 
 Logistics has asked us to send the orders per region **every Monday**. We could save our query as a table in `reports`, as we've done so many times.
 
-<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
+<p align="center"><img src="../../assets/thinking-cat.webp" width="150" alt="The tabby looks up at a question mark."></p>
 
 But a table in `reports` is a photograph. It shows the data as it was on the day we took it, and Superstore receives new orders every day. Wouldn't it be nice if a report could keep itself up to date? In the next lesson, we'll meet **views**.
