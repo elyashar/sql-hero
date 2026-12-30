@@ -1,0 +1,117 @@
+- ask: |-
+    Our table contains these three records. The one with the ID `TEST-017` is a test record that we've been asked to remove.
+
+    ```text
+     customer_id |      name      |  segment
+    -------------+----------------+-----------
+     MS-17830    | Melanie Seite  | Consumer
+     TEST-017    | Melanie Seite  | Consumer
+     AJ-10780    | Anthony Jacobs | Corporate
+    ```
+
+    What would this statement do?
+
+    ```sql
+    DELETE FROM customers
+    WHERE name = 'Melanie Seite';
+    ```
+  one_of:
+    - "It would delete the test record and respond with `DELETE 1`."
+    - "It would delete both Melanies and respond with `DELETE 2`."
+    - "PostgreSQL would refuse because the condition matches more than one row."
+    - "It would delete the first Melanie it finds."
+  answer: "It would delete both Melanies and respond with `DELETE 2`."
+
+- ask: |-
+    Which statement would remove the record with the ID `TEST-017` and nothing else?
+  one_of:
+    - "`DELETE * FROM customers WHERE customer_id = 'TEST-017';`"
+    - "`DELETE customer_id FROM customers WHERE customer_id = 'TEST-017';`"
+    - "`DELETE FROM customers;`"
+    - "`DELETE FROM customers WHERE customer_id = 'TEST-017';`"
+  answer: "`DELETE FROM customers WHERE customer_id = 'TEST-017';`"
+
+- ask: |-
+    Why don't we write any column names between `DELETE` and `FROM`?
+  one_of:
+    - "`DELETE` always removes entire rows."
+    - "PostgreSQL deletes the first column by default."
+    - "The column names go after the `WHERE` clause."
+    - "We can, but they're optional."
+  answer: "`DELETE` always removes entire rows."
+
+- ask: |-
+    We're about to execute this statement. Which query would show us exactly the rows it's going to remove?
+
+    ```sql
+    DELETE FROM customers
+    WHERE customer_id = 'TEST-017';
+    ```
+  one_of:
+    - "`SELECT * FROM customers;`"
+    - "`SELECT * FROM customers WHERE customer_id = 'TEST-017';`"
+    - "`SELECT * FROM customers WHERE name = 'Melanie Seite';`"
+    - "`SELECT customer_id FROM customers;`"
+  answer: "`SELECT * FROM customers WHERE customer_id = 'TEST-017';`"
+
+- ask: |-
+    Our table contains these three records.
+
+    ```text
+     customer_id |      name      |  segment
+    -------------+----------------+-----------
+     MS-17830    | Melanie Seite  | Consumer
+     TEST-017    | Melanie Seite  | Consumer
+     AJ-10780    | Anthony Jacobs | Corporate
+    ```
+
+    We execute the same statement twice. What does PostgreSQL respond?
+
+    ```sql
+    DELETE FROM customers WHERE customer_id = 'TEST-017';
+    DELETE FROM customers WHERE customer_id = 'TEST-017';
+    ```
+  one_of:
+    - "`DELETE 1` twice."
+    - "`DELETE 1`, followed by `DELETE 0`."
+    - "`DELETE 1`, followed by an error."
+    - "`DELETE 2`."
+  answer: "`DELETE 1`, followed by `DELETE 0`."
+
+- ask: |-
+    Our table contains these three records.
+
+    ```text
+     customer_id |      name      |  segment
+    -------------+----------------+-----------
+     MS-17830    | Melanie Seite  | Consumer
+     TEST-017    | Melanie Seite  | Consumer
+     AJ-10780    | Anthony Jacobs | Corporate
+    ```
+
+    A colleague suggests getting rid of the test record like this. What would our table contain afterwards?
+
+    ```sql
+    UPDATE customers
+    SET segment = NULL
+    WHERE customer_id = 'TEST-017';
+    ```
+  one_of:
+    - "Two rows. The test record would be gone."
+    - "Three rows, all of them without a segment."
+    - "Three rows. The test record would keep its ID and its name, and lose its segment."
+    - "Two rows. A record without a segment is removed automatically."
+  answer: "Three rows. The test record would keep its ID and its name, and lose its segment."
+
+- ask: |-
+    Which statements are true after executing this?
+
+    ```sql
+    DELETE FROM customers;
+    ```
+  any_of:
+    - "The table contains zero rows."
+    - "The table still has its three columns."
+    - "The primary key and the other constraints are still in place."
+    - "We'd have to create the table again before inserting a new customer."
+  answer: ["The table contains zero rows.","The table still has its three columns.","The primary key and the other constraints are still in place."]

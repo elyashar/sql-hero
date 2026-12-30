@@ -1,0 +1,125 @@
+- ask: "We need a table to store information about our customers. Following our naming conventions, what would we call it?"
+  one_of:
+    - "`Customers`"
+    - "`customer`"
+    - "`customers`"
+    - "`CustomerTable`"
+  answer: "`customers`"
+
+- ask: "What would we call the column that stores each customer's ID, following our naming conventions?"
+  one_of:
+    - "`Customer ID`"
+    - "`customerId`"
+    - "`CUSTOMER-ID`"
+    - "`customer_id`"
+  answer: "`customer_id`"
+
+- ask: "Which of these table names follow the conventions we've chosen for our project?"
+  any_of:
+    - "`order_items`"
+    - "`Customers`"
+    - "`products`"
+    - "`customer`"
+  answer: ["`order_items`","`products`"]
+
+- ask: "Would PostgreSQL refuse to create a table if its name didn't follow these conventions?"
+  one_of:
+    - "Yes. PostgreSQL only accepts names written in snake_case."
+    - "Yes, but only when the name is singular."
+    - "No. They're conventions we've chosen ourselves. Following them consistently makes our database easier to understand."
+    - "No, although queries are faster when the names are short."
+  answer: "No. They're conventions we've chosen ourselves. Following them consistently makes our database easier to understand."
+
+- ask: |-
+    Imagine Superstore organised its database like this. How many databases, schemas and tables can you count?
+
+    ```text
+    superstore
+    ├── sales
+    │   ├── customers
+    │   ├── orders
+    │   └── products
+    ├── accounting
+    │   ├── invoices
+    │   └── payments
+    └── human_resources
+        ├── employees
+        └── departments
+    ```
+  one_of:
+    - "One database, three schemas and seven tables."
+    - "Three databases and seven tables."
+    - "One database, seven schemas and three tables."
+    - "Four databases and seven tables."
+  answer: "One database, three schemas and seven tables."
+
+- ask: |-
+    In this database, the `invoices` table lives inside the `accounting` schema. How would we write its schema-qualified name?
+
+    ```text
+    superstore
+    └── accounting
+        ├── invoices
+        └── payments
+    ```
+  one_of:
+    - "`invoices.accounting`"
+    - "`accounting.invoices`"
+    - "`superstore.invoices`"
+    - "`accounting/invoices`"
+  answer: "`accounting.invoices`"
+
+- ask: "In `public.customers`, what does `public` represent?"
+  one_of:
+    - "The database."
+    - "The owner of the table."
+    - "The schema."
+    - "A table that everyone can access."
+  answer: "The schema."
+
+- ask: "When we create a database, PostgreSQL includes a schema that we don't have to create ourselves. What's it called?"
+  one_of:
+    - "`postgres`"
+    - "`default`"
+    - "`public`"
+    - "`superstore`"
+  answer: "`public`"
+
+- ask: |-
+    We've just created the `superstore` database and we haven't created any schemas ourselves. A `psql` command gives us this output. Which statements are true?
+
+    ```text
+          List of schemas
+      Name  |       Owner
+    --------+-------------------
+     public | pg_database_owner
+    (1 row)
+    ```
+  any_of:
+    - 'The command we executed was `\dn`.'
+    - "Our database contains a table called `public`."
+    - "Our database contains one schema."
+    - "PostgreSQL created `public` for us. It's the default schema."
+  answer: ['The command we executed was `\dn`.',"Our database contains one schema.","PostgreSQL created `public` for us. It's the default schema."]
+
+- ask: |-
+    We ask `psql` to list our tables and get this response. What is it telling us?
+
+    ```text
+    superstore=> \dt
+    Did not find any relations.
+    ```
+  one_of:
+    - "We aren't connected to a database."
+    - "The `public` schema is missing."
+    - "We don't have permission to see the tables."
+    - "Our database doesn't contain any tables yet."
+  answer: "Our database doesn't contain any tables yet."
+
+- ask: "You'll come across the word schema with more than one meaning. Which of these can it refer to?"
+  any_of:
+    - "The overall design and structure of a database."
+    - "A single row in a table."
+    - "A named container inside a database that holds tables and other objects."
+    - "A copy of a database kept as a backup."
+  answer: ["The overall design and structure of a database.","A named container inside a database that holds tables and other objects."]

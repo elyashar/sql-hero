@@ -1,0 +1,208 @@
+- ask: |-
+    Here are the three items of Phillina's first order.
+
+    ```text
+     row_id | quantity |  sales
+    --------+----------+---------
+          2 |        2 |    3.54
+          3 |        3 |  11.784
+          4 |        3 | 272.736
+    ```
+
+    Our table has no column for the price of a single unit. What does this query do?
+
+    ```sql
+    SELECT row_id, quantity, sales,
+           sales / quantity AS unit_price
+    FROM order_items
+    WHERE order_id = 'US-2023-112326';
+    ```
+  one_of:
+    - "It adds a `unit_price` column to the `order_items` table."
+    - "It divides `sales` by `quantity` for each row and shows the result in a column called `unit_price`."
+    - "It divides the total sales by the total quantity and returns one number."
+    - "It fails, because `unit_price` doesn't exist."
+  answer: "It divides `sales` by `quantity` for each row and shows the result in a column called `unit_price`."
+
+- ask: |-
+    We calculate `sales / quantity AS unit_price` in a query. What happens to the `order_items` table?
+  one_of:
+    - "Nothing. The calculation only exists in the result of the query."
+    - "It gets a new column called `unit_price`."
+    - "Its `sales` column is replaced by the unit price."
+    - "It's saved as a new table called `unit_price`."
+  answer: "Nothing. The calculation only exists in the result of the query."
+
+- ask: |-
+    Which arithmetic operator multiplies two values?
+  one_of:
+    - "`x`"
+    - "`*`"
+    - "`/`"
+    - "`%`"
+  answer: "`*`"
+
+- ask: |-
+    What does this query return?
+
+    ```sql
+    SELECT ROUND(3.928, 2);
+    ```
+  one_of:
+    - "`3.93`"
+    - "`3.92`"
+    - "`4`"
+    - "`3.9`"
+  answer: "`3.93`"
+
+- ask: |-
+    What does the `2` mean in `ROUND(sales / quantity, 2)`?
+  one_of:
+    - "Divide the result by two."
+    - "Round two rows."
+    - "Keep two decimal places."
+    - "Round up to the next even number."
+  answer: "Keep two decimal places."
+
+- ask: |-
+    The `quantity` column is an `INTEGER`. Row 227 has a quantity of `6`. What does this query return?
+
+    ```sql
+    SELECT quantity / 4
+    FROM order_items
+    WHERE row_id = 227;
+    ```
+  one_of:
+    - "`1`"
+    - "`1.5`"
+    - "`2`"
+    - "`1.50`"
+  answer: "`1`"
+
+- ask: |-
+    Dividing one integer by another gives us an integer, so `6 / 4` returns `1`. How do we keep the decimals?
+  one_of:
+    - "We write `quantity // 4`."
+    - "We add `DESC`."
+    - "We can't. `INTEGER` columns can't be divided."
+    - "We write `quantity / 4.0`."
+  answer: "We write `quantity / 4.0`."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | quantity |  sales
+    --------+----------+----------
+          2 |        2 |     3.54
+        227 |        6 | 22638.48
+       1064 |        8 | 8159.952
+       4846 |        4 | 8399.976
+       5895 |        5 | 17499.95
+    ```
+
+    We can use an alias in `ORDER BY`. Which row does this query return?
+
+    ```sql
+    SELECT row_id, ROUND(sales / quantity, 2) AS unit_price
+    FROM order_items
+    ORDER BY unit_price DESC
+    LIMIT 1;
+    ```
+  one_of:
+    - "Row 2."
+    - "Row 227, with a unit price of 3773.08."
+    - "Row 1064, with the largest quantity."
+    - "Row 5895."
+  answer: "Row 227, with a unit price of 3773.08."
+
+- ask: |-
+    This query fails with `column "unit_price" does not exist`. Why?
+
+    ```sql
+    SELECT row_id, sales / quantity AS unit_price
+    FROM order_items
+    WHERE unit_price > 3000;
+    ```
+  one_of:
+    - "Because an alias can't contain an underscore."
+    - "Because one column can't be divided by another."
+    - "Because PostgreSQL filters the rows before it calculates the columns of the SELECT list, so the alias doesn't exist yet."
+    - "Because we have to create the column with `ALTER TABLE` first."
+  answer: "Because PostgreSQL filters the rows before it calculates the columns of the SELECT list, so the alias doesn't exist yet."
+
+- ask: |-
+    PostgreSQL doesn't process a query in the order we write it. In which order does it process these clauses?
+  one_of:
+    - "`SELECT`, `FROM`, `WHERE`, `ORDER BY`, `LIMIT`."
+    - "`FROM`, `WHERE`, `SELECT`, `ORDER BY`, `LIMIT`."
+    - "`FROM`, `SELECT`, `WHERE`, `LIMIT`, `ORDER BY`."
+    - "`WHERE`, `FROM`, `ORDER BY`, `SELECT`, `LIMIT`."
+  answer: "`FROM`, `WHERE`, `SELECT`, `ORDER BY`, `LIMIT`."
+
+- ask: |-
+    We create the alias `unit_price` in the SELECT list. Which clause can use it?
+  one_of:
+    - "`WHERE`, but not `ORDER BY`."
+    - "`ORDER BY`, but not `WHERE`."
+    - "Both."
+    - "Neither."
+  answer: "`ORDER BY`, but not `WHERE`."
+
+- ask: |-
+    The `WHERE` clause can't see our alias `unit_price`. How do we keep only the lines where a single unit cost more than 3,000 dollars?
+  one_of:
+    - "We put the alias in quotes: `WHERE 'unit_price' > 3000`."
+    - "We move the `WHERE` clause after `ORDER BY`."
+    - "We can't filter by a calculation."
+    - "We repeat the calculation: `WHERE sales / quantity > 3000`."
+  answer: "We repeat the calculation: `WHERE sales / quantity > 3000`."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | quantity |  sales
+    --------+----------+----------
+          2 |        2 |     3.54
+        227 |        6 | 22638.48
+       1064 |        8 | 8159.952
+       4846 |        4 | 8399.976
+       5895 |        5 | 17499.95
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT row_id, ROUND(sales / quantity, 2) AS unit_price
+    FROM order_items
+    WHERE sales / quantity > 3000;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`2`"
+
+- ask: |-
+    We calculate a profit margin by dividing the profit by the sales amount and multiplying the result by 100. A customer pays 200 dollars and Superstore keeps a profit of 50. What's the margin?
+
+    ```sql
+    SELECT ROUND(50.0 / 200 * 100, 1) AS margin;
+    ```
+  one_of:
+    - "`25.0`"
+    - "`4.0`"
+    - "`150.0`"
+    - "`0.25`"
+  answer: "`25.0`"
+
+- ask: |-
+    Row 227 has a margin of `-8.0`. What does that tell us?
+  one_of:
+    - "Superstore kept 8 dollars of every 100 the customer paid."
+    - "The customer got a discount of 8%."
+    - "Superstore lost 8 dollars for every 100 the customer paid."
+    - "The sale was returned 8 days later."
+  answer: "Superstore lost 8 dollars for every 100 the customer paid."

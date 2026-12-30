@@ -1,0 +1,258 @@
+- ask: |-
+    Each line of the worksheet has a product code, such as `OFF-BI-10004632`. Our `order_items` table needs a `product_id`. Why can't we find the `product_id` in the worksheet?
+  one_of:
+    - "Because PostgreSQL generated it when we inserted the product, long after the worksheet was written."
+    - "Because Excel hides it."
+    - "Because we deleted it when we cleaned the data."
+    - "Because it's stored in the Returns worksheet."
+  answer: "Because PostgreSQL generated it when we inserted the product, long after the worksheet was written."
+
+- ask: |-
+    What does a `JOIN` let us do?
+  one_of:
+    - "Join two strings together."
+    - "Combine information from different tables in one query."
+    - "Copy a CSV file into a table."
+    - "Merge two databases into one."
+  answer: "Combine information from different tables in one query."
+
+- ask: |-
+    What is `s` in this query?
+
+    ```sql
+    SELECT s.row_id, p.product_id, p.name
+    FROM staging.orders AS s
+    JOIN products AS p ON s.product_code = p.product_code
+    WHERE s.row_id = 9;
+    ```
+  one_of:
+    - "A column of `staging.orders`."
+    - "A new table that the query creates."
+    - "An alias: a short name for `staging.orders` that only exists in this query."
+    - "The schema of the `products` table."
+  answer: "An alias: a short name for `staging.orders` that only exists in this query."
+
+- ask: |-
+    In this query, `s` is an alias for `staging.orders` and `p` is an alias for `products`. What does `p.name` mean?
+
+    ```sql
+    SELECT s.row_id, p.product_id, p.name
+    FROM staging.orders AS s
+    JOIN products AS p ON s.product_code = p.product_code
+    WHERE s.row_id = 9;
+    ```
+  one_of:
+    - "The `name` column of `staging.orders`."
+    - "A table called `name` in a schema called `p`."
+    - "The name of the alias."
+    - "The `name` column of `products`."
+  answer: "The `name` column of `products`."
+
+- ask: |-
+    What does the part starting with `ON` do in this query?
+
+    ```sql
+    SELECT s.row_id, p.product_id, p.name
+    FROM staging.orders AS s
+    JOIN products AS p ON s.product_code = p.product_code
+    WHERE s.row_id = 9;
+    ```
+  one_of:
+    - "It sorts the result by product code."
+    - "It says which rows of the two tables match: the ones with the same product code."
+    - "It only shows the line with the row ID 9."
+    - "It creates a foreign key between the two tables."
+  answer: "It says which rows of the two tables match: the ones with the same product code."
+
+- ask: |-
+    Here are three lines of `staging.orders`.
+
+    ```text
+     row_id |  product_code   |                product_name
+    --------+-----------------+--------------------------------------------
+          3 | OFF-LA-10003223 | Avery 508
+          9 | OFF-BI-10004632 | Ibico Hi-Tech Manual Binding System
+         62 | FUR-FU-10001025 | Eldon Imàge Series Desk Accessories, Clear
+    ```
+
+    And here's our `products` table.
+
+    ```text
+     product_id |  product_code   |                name
+    ------------+-----------------+-------------------------------------
+              1 | OFF-BI-10004632 | GBC Binding covers
+              2 | OFF-BI-10004632 | Ibico Hi-Tech Manual Binding System
+              4 | OFF-LA-10003223 | Avery 508
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT s.row_id, p.product_id, p.name
+    FROM staging.orders AS s
+    JOIN products AS p ON s.product_code = p.product_code
+    WHERE s.row_id = 9;
+    ```
+  one_of:
+    - "One."
+    - "Two. Line 9 matches both products with the code `OFF-BI-10004632`."
+    - "Three, one for each product."
+    - "None."
+  answer: "Two. Line 9 matches both products with the code `OFF-BI-10004632`."
+
+- ask: |-
+    Here are three lines of `staging.orders`.
+
+    ```text
+     row_id |  product_code   |                product_name
+    --------+-----------------+--------------------------------------------
+          3 | OFF-LA-10003223 | Avery 508
+          9 | OFF-BI-10004632 | Ibico Hi-Tech Manual Binding System
+         62 | FUR-FU-10001025 | Eldon Imàge Series Desk Accessories, Clear
+    ```
+
+    And here's our `products` table.
+
+    ```text
+     product_id |  product_code   |                name
+    ------------+-----------------+-------------------------------------
+              1 | OFF-BI-10004632 | GBC Binding covers
+              2 | OFF-BI-10004632 | Ibico Hi-Tech Manual Binding System
+              4 | OFF-LA-10003223 | Avery 508
+    ```
+
+    This time the product name has to match as well. How many rows does the query return?
+
+    ```sql
+    SELECT s.row_id, p.product_id, p.name
+    FROM staging.orders AS s
+    JOIN products AS p ON s.product_code = p.product_code
+                      AND s.product_name = p.name
+    WHERE s.row_id = 9;
+    ```
+  one_of:
+    - "One: the Ibico Hi-Tech Manual Binding System, with the product ID `2`."
+    - "Two."
+    - "Three."
+    - "None."
+  answer: "One: the Ibico Hi-Tech Manual Binding System, with the product ID `2`."
+
+- ask: |-
+    Here are three lines of `staging.orders`.
+
+    ```text
+     row_id |  product_code   |                product_name
+    --------+-----------------+--------------------------------------------
+          3 | OFF-LA-10003223 | Avery 508
+          9 | OFF-BI-10004632 | Ibico Hi-Tech Manual Binding System
+         62 | FUR-FU-10001025 | Eldon Imàge Series Desk Accessories, Clear
+    ```
+
+    And here's our `products` table.
+
+    ```text
+     product_id |  product_code   |                name
+    ------------+-----------------+-------------------------------------
+              1 | OFF-BI-10004632 | GBC Binding covers
+              2 | OFF-BI-10004632 | Ibico Hi-Tech Manual Binding System
+              4 | OFF-LA-10003223 | Avery 508
+    ```
+
+    This time there's no `WHERE` clause. The product of line 62 isn't in `products`. How many rows does the query return?
+
+    ```sql
+    SELECT s.row_id, p.product_id, p.name
+    FROM staging.orders AS s
+    JOIN products AS p ON s.product_code = p.product_code
+                      AND s.product_name = p.name;
+    ```
+  one_of:
+    - "Three. Line 62 appears with a missing product."
+    - "Two. A plain `JOIN` only returns the rows that have a match."
+    - "None. One missing product makes the whole query fail."
+    - "Nine, every line combined with every product."
+  answer: "Two. A plain `JOIN` only returns the rows that have a match."
+
+- ask: |-
+    Which conditions did we use to match a line of `staging.orders AS s` with its entry in `products AS p`?
+  any_of:
+    - "`s.product_code = p.product_code`"
+    - "`s.row_id = p.product_id`"
+    - "`s.product_name = p.name`"
+    - "`s.customer_id = p.product_id`"
+  answer: ["`s.product_code = p.product_code`","`s.product_name = p.name`"]
+
+- ask: |-
+    Our `products` table has the constraint `UNIQUE (product_code, name)`. We match each line with the products that have the same code and the same name. How many products can a line match?
+  one_of:
+    - "One at most."
+    - "Two at most."
+    - "As many as there are products."
+    - "Exactly 32."
+  answer: "One at most."
+
+- ask: |-
+    In this statement, where does each value of the new order items come from?
+
+    ```sql
+    INSERT INTO order_items
+        (row_id, order_id, product_id, quantity, sales, discount, profit)
+    SELECT s.row_id, s.order_id, p.product_id,
+           s.quantity, s.sales, s.discount, s.profit
+    FROM staging.orders AS s
+    JOIN products AS p ON s.product_code = p.product_code
+                      AND s.product_name = p.name
+    WHERE s.order_id NOT IN (
+        SELECT order_id FROM staging.orders_to_review
+    )
+    ON CONFLICT (row_id) DO NOTHING;
+    ```
+  one_of:
+    - "All of them come from `staging.orders`."
+    - "All of them come from `products`."
+    - "`product_id` comes from `products`. The rest come from `staging.orders`."
+    - "`row_id` is generated by PostgreSQL. The rest come from `staging.orders`."
+  answer: "`product_id` comes from `products`. The rest come from `staging.orders`."
+
+- ask: |-
+    The worksheet has 10,194 lines, and eight of them belong to the two orders under review. How many lines can we migrate to `order_items`?
+  one_of:
+    - "10,194"
+    - "10,186"
+    - "10,202"
+    - "8"
+  answer: "10,186"
+
+- ask: |-
+    We can migrate 10,186 lines. Seven of them are already in `order_items`, and our statement ends with `ON CONFLICT (row_id) DO NOTHING`. What does PostgreSQL respond?
+  one_of:
+    - "`INSERT 0 10186`"
+    - "`INSERT 0 7`"
+    - "An error: seven row IDs already exist."
+    - "`INSERT 0 10179`"
+  answer: "`INSERT 0 10179`"
+
+- ask: |-
+    Before inserting, we counted 10,186 lines that matched a product. After inserting, `order_items` has 10,186 rows. What does that tell us?
+  one_of:
+    - "Every order has exactly one order item."
+    - "The two orders under review were migrated as well."
+    - "Every line we could migrate is now in `order_items`."
+    - "Nothing. Two counts can't be compared."
+  answer: "Every line we could migrate is now in `order_items`."
+
+- ask: |-
+    Here are two lines of the worksheet. They have the same order, the same product and the same quantity. Why could we keep both in `order_items`?
+
+    ```text
+     row_id |    order_id    |  product_code   | quantity
+    --------+----------------+-----------------+----------
+        391 | US-2023-150119 | FUR-CH-10002965 |        2
+        392 | US-2023-150119 | FUR-CH-10002965 |        2
+    ```
+  one_of:
+    - "Because `order_items` doesn't have a primary key."
+    - "Because `ON CONFLICT` merges repeated lines."
+    - "Because PostgreSQL added the two quantities together."
+    - "Because the primary key of `order_items` is `row_id`, and each line has a different one."
+  answer: "Because the primary key of `order_items` is `row_id`, and each line has a different one."

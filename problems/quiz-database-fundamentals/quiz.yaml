@@ -1,11 +1,3 @@
-- ask: "Why is Superstore migrating its data from Excel to a relational database?"
-  one_of:
-    - "Excel cannot store numbers."
-    - "To reduce data duplication and improve data consistency."
-    - "SQL requires Excel to be installed."
-    - "Relational databases automatically generate sales reports."
-  answer: "To reduce data duplication and improve data consistency."
-
 - ask: "What does SQL stand for?"
   one_of:
     - "Standard Question Language"
@@ -13,6 +5,14 @@
     - "Sequential Query Logic"
     - "Structured Question Logic"
   answer: "Structured Query Language"
+
+- ask: "What does RDBMS stand for?"
+  one_of:
+    - "Rapid Database Migration Service"
+    - "Remote Data Backup and Monitoring System"
+    - "Relational Database Management System"
+    - "Relational Data Building and Modelling Software"
+  answer: "Relational Database Management System"
 
 - ask: "Which of the following are relational database management systems?"
   any_of:
@@ -29,6 +29,23 @@
     - "A collection of tables."
     - "A column's data type."
   answer: "A single record."
+
+- ask: |-
+    Which statements about this table are true?
+
+    ```text
+     product_id |      name      |    category     | price
+    ------------+----------------+-----------------+--------
+              1 | Office Chair   | Furniture       | 149.99
+              2 | Wireless Mouse | Technology      |  24.99
+              3 | Notebook       | Office Supplies |   4.50
+    ```
+  any_of:
+    - "`price` is a column."
+    - "`category` is a row."
+    - "The details of the Office Chair are a row."
+    - "`149.99` is a value."
+  answer: ["`price` is a column.","The details of the Office Chair are a row.","`149.99` is a value."]
 
 - ask: "What's the relationship between SQL and PostgreSQL?"
   one_of:

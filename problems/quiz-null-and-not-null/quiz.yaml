@@ -1,0 +1,133 @@
+- ask: "In SQL, what does `NULL` represent?"
+  one_of:
+    - "The number zero."
+    - "An empty string."
+    - "Missing or unknown information."
+    - "An error."
+  answer: "Missing or unknown information."
+
+- ask: |-
+    One of these products is free. We don't know the price of the other one yet. Which is which?
+
+    ```text
+            product        | price
+    -----------------------+--------
+     Promotional Notebook  |   0.00
+     Upcoming Office Chair | [NULL]
+    ```
+  one_of:
+    - "The notebook is free. We don't know the price of the chair yet."
+    - "The chair is free. We don't know the price of the notebook yet."
+    - "Both products are free."
+    - "We don't know the price of either product."
+  answer: "The notebook is free. We don't know the price of the chair yet."
+
+- ask: "Three of these are values that PostgreSQL knows. Which one represents missing information?"
+  one_of:
+    - "`0`"
+    - "`''`"
+    - "`'NULL'`"
+    - "`NULL`"
+  answer: "`NULL`"
+
+- ask: |-
+    The result of this query looks empty. Why?
+
+    ```text
+    superstore=> SELECT NULL AS customer_name;
+     customer_name
+    ---------------
+
+    (1 row)
+    ```
+  one_of:
+    - "The query has caused an error."
+    - "By default, `psql` displays null values as blank spaces."
+    - "The query has returned an empty string."
+    - "The query hasn't returned any rows."
+  answer: "By default, `psql` displays null values as blank spaces."
+
+- ask: |-
+    What does this `psql` command change?
+
+    ```text
+    \pset null '[NULL]'
+    ```
+  one_of:
+    - "It stores the text `[NULL]` in our tables."
+    - "It deletes the null values from our tables."
+    - "It makes every column mandatory."
+    - "It changes how `psql` displays null values in our current session."
+  answer: "It changes how `psql` displays null values in our current session."
+
+- ask: |-
+    We don't know the price of an office chair, so we use `NULL`. What's the total price of three chairs?
+
+    ```sql
+    SELECT 3 * NULL AS total_price;
+    ```
+  one_of:
+    - "`0`"
+    - "`3`"
+    - "`NULL`"
+    - "An error."
+  answer: "`NULL`"
+
+- ask: "What's a constraint?"
+  one_of:
+    - "A rule that restricts the data we can store in a table."
+    - "The data type of a column."
+    - "A `psql` command that inspects a table."
+    - "A table that doesn't have any rows yet."
+  answer: "A rule that restricts the data we can store in a table."
+
+- ask: |-
+    Which columns of this table could we leave without a value?
+
+    ```sql
+    CREATE TABLE customers (
+        customer_id TEXT NOT NULL,
+        name TEXT NOT NULL,
+        segment TEXT
+    );
+    ```
+  one_of:
+    - "`customer_id` and `name`."
+    - "Only `segment`."
+    - "All three."
+    - "None of them."
+  answer: "Only `segment`."
+
+- ask: "Our `customers` table already exists. Which statement makes its `name` column mandatory?"
+  one_of:
+    - "`CREATE TABLE customers (name TEXT NOT NULL);`"
+    - "`ALTER TABLE customers ALTER COLUMN segment SET NOT NULL;`"
+    - "`ALTER TABLE customers ALTER COLUMN name SET NOT NULL;`"
+    - '`\d customers`'
+  answer: "`ALTER TABLE customers ALTER COLUMN name SET NOT NULL;`"
+
+- ask: |-
+    According to this output, which columns have a `NOT NULL` constraint?
+
+    ```text
+                  Table "public.customers"
+       Column    | Type | Collation | Nullable | Default
+    -------------+------+-----------+----------+---------
+     customer_id | text |           | not null |
+     name        | text |           | not null |
+     segment     | text |           |          |
+    ```
+  any_of:
+    - "`customer_id`"
+    - "`name`"
+    - "`segment`"
+  answer: ["`customer_id`","`name`"]
+
+- ask: "The `name` column has a `NOT NULL` constraint. Which of these values would PostgreSQL accept as a customer's name?"
+  any_of:
+    - "`'Darren Powers'`"
+    - "`''`"
+    - "`NULL`"
+    - "`'NULL'`"
+    - "`'   '` (three spaces)"
+  answer: ["`'Darren Powers'`","`''`","`'NULL'`","`'   '` (three spaces)"]

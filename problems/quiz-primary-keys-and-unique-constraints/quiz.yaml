@@ -1,0 +1,186 @@
+- ask: |-
+    Our table only has `NOT NULL` constraints on `customer_id` and `name`. Would PostgreSQL accept both of these rows?
+
+    ```text
+     customer_id |     name      |   segment
+    -------------+---------------+-------------
+     DP-13000    | Darren Powers | Consumer
+     DP-13000    | Phillina Ober | Home Office
+    ```
+  one_of:
+    - "No. A customer ID can never be repeated."
+    - "No. The two rows have different names."
+    - "Yes. Both rows have an ID and a name, and nothing forces the IDs to be different."
+    - "Yes, but only because the segments are different."
+  answer: "Yes. Both rows have an ID and a name, and nothing forces the IDs to be different."
+
+- ask: "What's a primary key?"
+  one_of:
+    - "The first column of a table."
+    - "A column, or a combination of columns, that uniquely identifies each row of a table."
+    - "The password of the user who owns the table."
+    - "A column that contains numbers."
+  answer: "A column, or a combination of columns, that uniquely identifies each row of a table."
+
+- ask: |-
+    Why can't we use `name` as the primary key of our `customers` table?
+
+    ```text
+     customer_id |    name     | segment
+    -------------+-------------+----------
+     HO-15230    | Harry Olson | Consumer
+     HO-15231    | Harry Olson | Consumer
+     HO-15232    | Harry Olson | Consumer
+    ```
+  one_of:
+    - "Several customers can share the same name."
+    - "A primary key can't contain spaces."
+    - "A primary key must be a number."
+    - "Names are too long."
+  answer: "Several customers can share the same name."
+
+- ask: |-
+    `customer_id` is the primary key of this table and `name` has a `NOT NULL` constraint. Would PostgreSQL allow us to add a second customer called Harry Olson?
+
+    ```text
+     customer_id |    name     | segment
+    -------------+-------------+----------
+     HO-15230    | Harry Olson | Consumer
+    ```
+  one_of:
+    - "No. The `NOT NULL` constraint on `name` prevents it."
+    - "No. Every column must contain unique values."
+    - "Yes, but only if they belong to a different segment."
+    - "Yes, as long as the new customer has a different customer ID."
+  answer: "Yes, as long as the new customer has a different customer ID."
+
+- ask: "Superstore's customer IDs look like `DP-13000`. Why did we choose `TEXT` for our primary key?"
+  one_of:
+    - "Primary keys must always be text."
+    - "PostgreSQL doesn't support numeric identifiers."
+    - "The IDs contain letters, numbers and a hyphen."
+    - "The IDs are used in calculations."
+  answer: "The IDs contain letters, numbers and a hyphen."
+
+- ask: "Which statements about primary keys are true?"
+  any_of:
+    - "Two rows can't have the same primary key value."
+    - "A primary key can't contain `NULL`."
+    - "A table can have several primary keys."
+    - "A primary key must be a number."
+  answer: ["Two rows can't have the same primary key value.","A primary key can't contain `NULL`."]
+
+- ask: "`customer_id` is the primary key of `customers`, so each ID appears there once. Can the same customer ID appear several times in a different table, such as a table of orders?"
+  one_of:
+    - "No. Once an ID is a primary key, it can't be repeated anywhere in the database."
+    - "Yes. A primary key only has to be unique within its own table."
+    - "Only if the customer changes their name."
+  answer: "Yes. A primary key only has to be unique within its own table."
+
+- ask: |-
+    In this definition, `customer_id` doesn't have a `NOT NULL` constraint. Could it contain `NULL`?
+
+    ```sql
+    CREATE TABLE customers (
+        customer_id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        segment TEXT
+    );
+    ```
+  one_of:
+    - "Yes. Only `name` is mandatory."
+    - "Yes, but only in one row."
+    - "No. A primary key already guarantees that its values are unique and not null."
+  answer: "No. A primary key already guarantees that its values are unique and not null."
+
+- ask: "What do we call a primary key that consists of more than one column?"
+  one_of:
+    - "A unique constraint."
+    - "A double key."
+    - "A schema."
+    - "A composite primary key."
+  answer: "A composite primary key."
+
+- ask: "Superstore introduces an optional loyalty programme. Two customers can't share a membership number, and a customer can stay out of the programme. Which column definition would we use?"
+  one_of:
+    - "`membership_number TEXT NOT NULL`"
+    - "`membership_number TEXT PRIMARY KEY`"
+    - "`membership_number TEXT UNIQUE`"
+    - "`membership_number TEXT`"
+  answer: "`membership_number TEXT UNIQUE`"
+
+- ask: |-
+    The `membership_number` column has a `UNIQUE` constraint. Mick and Maria haven't joined the loyalty programme, so they both have `NULL`. Does that violate the constraint?
+
+    ```text
+     customer_id |     name      | membership_number
+    -------------+---------------+-------------------
+     DP-13000    | Darren Powers | M-001
+     PO-19195    | Phillina Ober | M-002
+     MB-18085    | Mick Brown    | [NULL]
+     ME-17320    | Maria Etezadi | [NULL]
+    ```
+  one_of:
+    - "No. By default, PostgreSQL considers null values distinct from one another."
+    - "Yes. Two rows have the same value."
+    - "Yes. A `UNIQUE` column can't contain `NULL`."
+  answer: "No. By default, PostgreSQL considers null values distinct from one another."
+
+- ask: |-
+    The `membership_number` column has a `UNIQUE` constraint. A new customer joins the loyalty programme and we try to give them the number `M-001`. What happens?
+
+    ```text
+     customer_id |     name      | membership_number
+    -------------+---------------+-------------------
+     DP-13000    | Darren Powers | M-001
+     PO-19195    | Phillina Ober | M-002
+    ```
+  one_of:
+    - "PostgreSQL accepts it. Only primary keys have to be unique."
+    - "PostgreSQL gives the number to the new customer and removes it from Darren."
+    - "PostgreSQL rejects it. Darren already has that number."
+    - "PostgreSQL changes the number to `M-003`."
+  answer: "PostgreSQL rejects it. Darren already has that number."
+
+- ask: "How many primary keys and how many `UNIQUE` constraints can a table have?"
+  one_of:
+    - "One primary key and one `UNIQUE` constraint."
+    - "One primary key and as many `UNIQUE` constraints as we need."
+    - "As many primary keys as we need and one `UNIQUE` constraint."
+    - "As many as we need of both."
+  answer: "One primary key and as many `UNIQUE` constraints as we need."
+
+- ask: "Our `customers` table already exists. Which statement makes `customer_id` its primary key?"
+  one_of:
+    - "`ALTER TABLE customers ADD PRIMARY KEY (customer_id);`"
+    - "`ALTER TABLE customers ADD PRIMARY KEY (name);`"
+    - "`ALTER TABLE customers ALTER COLUMN customer_id SET NOT NULL;`"
+    - "`SELECT customer_id FROM customers;`"
+  answer: "`ALTER TABLE customers ADD PRIMARY KEY (customer_id);`"
+
+- ask: |-
+    We've added the primary key and inspected our table. What is `customers_pkey`?
+
+    ```text
+       Column    | Type | Collation | Nullable | Default
+    -------------+------+-----------+----------+---------
+     customer_id | text |           | not null |
+     name        | text |           | not null |
+     segment     | text |           |          |
+    Indexes:
+        "customers_pkey" PRIMARY KEY, btree (customer_id)
+    ```
+  one_of:
+    - "A new column."
+    - "A second table."
+    - "The name PostgreSQL has given to our primary key constraint."
+    - "The user who owns the table."
+  answer: "The name PostgreSQL has given to our primary key constraint."
+
+- ask: "What does PostgreSQL create automatically to enforce a primary key?"
+  one_of:
+    - "A new table."
+    - "A schema."
+    - "A `CHECK` constraint."
+    - "A unique index."
+  answer: "A unique index."

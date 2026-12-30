@@ -1,0 +1,164 @@
+- ask: |-
+    Sales would like the name and segment of every customer, and nothing else. Which query should we send them?
+  one_of:
+    - "`SELECT * FROM customers;`"
+    - "`SELECT name, segment FROM customers;`"
+    - "`SELECT name AND segment FROM customers;`"
+    - "`SELECT customers FROM name, segment;`"
+  answer: "`SELECT name, segment FROM customers;`"
+
+- ask: |-
+    Which clause of this query decides which rows are returned?
+
+    ```sql
+    SELECT customer_id, name
+    FROM customers
+    WHERE segment = 'Corporate';
+    ```
+  one_of:
+    - "The `SELECT` clause."
+    - "The `FROM` clause."
+    - "The `WHERE` clause."
+    - "None. A query always returns every row."
+  answer: "The `WHERE` clause."
+
+- ask: |-
+    What do we call `segment = 'Corporate'` in this query?
+
+    ```sql
+    SELECT customer_id, name
+    FROM customers
+    WHERE segment = 'Corporate';
+    ```
+  one_of:
+    - "A constraint."
+    - "A condition. PostgreSQL evaluates it for each row."
+    - "An alias."
+    - "A column list."
+  answer: "A condition. PostgreSQL evaluates it for each row."
+
+- ask: |-
+    A `WHERE` clause returns a row only when its condition is…
+  one_of:
+    - "True."
+    - "False."
+    - "Unknown."
+    - "True or unknown."
+  answer: "True."
+
+- ask: |-
+    Our table contains these five customers.
+
+    ```text
+     customer_id |       name       |   segment
+    -------------+------------------+-------------
+     DP-13000    | Darren Powers    | Consumer
+     PO-19195    | Phillina Ober    | Home Office
+     ME-17320    | Maria Etezadi    | Home Office
+     JO-15145    | Jack O'Briant    | Corporate
+     LS-17230    | Lycoris Saunders | [NULL]
+    ```
+
+    Which statements about the result of this query are true?
+
+    ```sql
+    SELECT customer_id
+    FROM customers
+    WHERE segment = 'Home Office';
+    ```
+  any_of:
+    - "It contains two rows."
+    - "It contains a single column."
+    - "It also displays the segment, because we've used it in the `WHERE` clause."
+    - "PostgreSQL reports an error because `segment` isn't listed after `SELECT`."
+  answer: ["It contains two rows.","It contains a single column."]
+
+- ask: |-
+    We were in a hurry and forgot the single quotes around the segment. What would happen?
+
+    ```sql
+    SELECT name
+    FROM customers
+    WHERE segment = Corporate;
+    ```
+  one_of:
+    - "We'd get the names of the Corporate customers. The quotes are optional for a single word."
+    - "We'd get zero rows."
+    - "We'd get the name of every customer."
+    - "PostgreSQL would report that there's no column called `corporate`."
+  answer: "PostgreSQL would report that there's no column called `corporate`."
+
+- ask: |-
+    Our table contains these five customers. One of them has a missing segment.
+
+    ```text
+     customer_id |       name       |   segment
+    -------------+------------------+-------------
+     DP-13000    | Darren Powers    | Consumer
+     PO-19195    | Phillina Ober    | Home Office
+     ME-17320    | Maria Etezadi    | Home Office
+     JO-15145    | Jack O'Briant    | Corporate
+     LS-17230    | Lycoris Saunders | [NULL]
+    ```
+
+    How many rows would this query return?
+
+    ```sql
+    SELECT *
+    FROM customers
+    WHERE segment = NULL;
+    ```
+  one_of:
+    - "Zero."
+    - "One."
+    - "Five."
+    - "PostgreSQL would report a syntax error."
+  answer: "Zero."
+
+- ask: |-
+    Our table contains these five customers.
+
+    ```text
+     customer_id |       name       |   segment
+    -------------+------------------+-------------
+     DP-13000    | Darren Powers    | Consumer
+     PO-19195    | Phillina Ober    | Home Office
+     ME-17320    | Maria Etezadi    | Home Office
+     JO-15145    | Jack O'Briant    | Corporate
+     LS-17230    | Lycoris Saunders | [NULL]
+    ```
+
+    How many rows would this query return?
+
+    ```sql
+    SELECT name
+    FROM customers
+    WHERE segment IS NOT NULL;
+    ```
+  one_of:
+    - "Zero."
+    - "One."
+    - "Four."
+    - "Five."
+  answer: "Four."
+
+- ask: |-
+    Our table contains these five customers.
+
+    ```text
+     customer_id |       name       |   segment
+    -------------+------------------+-------------
+     DP-13000    | Darren Powers    | Consumer
+     PO-19195    | Phillina Ober    | Home Office
+     ME-17320    | Maria Etezadi    | Home Office
+     JO-15145    | Jack O'Briant    | Corporate
+     LS-17230    | Lycoris Saunders | [NULL]
+    ```
+
+    Which conditions would return Lycoris's row and nothing else?
+  any_of:
+    - "`WHERE segment IS NULL`"
+    - "`WHERE segment = NULL`"
+    - "`WHERE customer_id = 'LS-17230'`"
+    - "`WHERE segment = ''`"
+  answer: ["`WHERE segment IS NULL`","`WHERE customer_id = 'LS-17230'`"]

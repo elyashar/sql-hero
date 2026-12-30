@@ -1,0 +1,165 @@
+- ask: |-
+    What's a transaction?
+  one_of:
+    - "A group of SQL statements treated as a single unit. We keep all of their changes or none of them."
+    - "A copy of the database kept as a backup."
+    - "A statement that inserts several rows at once."
+    - "A connection between a client and a server."
+  answer: "A group of SQL statements treated as a single unit. We keep all of their changes or none of them."
+
+- ask: |-
+    Which statement saves the changes made during a transaction and ends it?
+  one_of:
+    - "`BEGIN;`"
+    - "`ROLLBACK;`"
+    - "`COMMIT;`"
+    - "`\\q`"
+  answer: "`COMMIT;`"
+
+- ask: |-
+    Which statement discards the changes made during a transaction and ends it?
+  one_of:
+    - "`BEGIN;`"
+    - "`ROLLBACK;`"
+    - "`COMMIT;`"
+    - "`DELETE;`"
+  answer: "`ROLLBACK;`"
+
+- ask: |-
+    Our prompt looks like this. Which statements are true?
+
+    ```text
+    superstore=*>
+    ```
+  any_of:
+    - "We're inside a transaction."
+    - "The changes we've made since `BEGIN` haven't been saved yet."
+    - "Executing `ROLLBACK;` would discard those changes."
+    - "The last statement we executed has failed."
+  answer: ["We're inside a transaction.","The changes we've made since `BEGIN` haven't been saved yet.","Executing `ROLLBACK;` would discard those changes."]
+
+- ask: |-
+    We aren't inside a transaction. We execute the first statement, see `DELETE 1` and realise we've picked the wrong customer. We quickly type `ROLLBACK;`. Is Anthony back?
+
+    ```sql
+    DELETE FROM customers WHERE customer_id = 'AJ-10780';
+    ROLLBACK;
+    ```
+  one_of:
+    - "Yes. `ROLLBACK` undoes the last statement we executed."
+    - "Yes, as long as we haven't closed `psql`."
+    - "No. The deletion was committed as soon as it succeeded, so there's no transaction to roll back."
+    - "No. `ROLLBACK` can undo an `INSERT`, but it can't undo a `DELETE`."
+  answer: "No. The deletion was committed as soon as it succeeded, so there's no transaction to roll back."
+
+- ask: |-
+    Our table contains these three records.
+
+    ```text
+     customer_id |      name      |  segment
+    -------------+----------------+-----------
+     MS-17830    | Melanie Seite  | Consumer
+     TEST-017    | Melanie Seite  | Consumer
+     AJ-10780    | Anthony Jacobs | Corporate
+    ```
+
+    How many rows would the last query return?
+
+    ```sql
+    BEGIN;
+    DELETE FROM customers WHERE customer_id = 'TEST-017';
+    SELECT * FROM customers WHERE name = 'Melanie Seite';
+    ```
+  one_of:
+    - "Two. Nothing is deleted until we commit."
+    - "One. We can already see the deletion in our own session."
+    - "Zero."
+    - "None. We can't execute a query inside a transaction."
+  answer: "One. We can already see the deletion in our own session."
+
+- ask: |-
+    Our table contains these three records.
+
+    ```text
+     customer_id |      name      |  segment
+    -------------+----------------+-----------
+     MS-17830    | Melanie Seite  | Consumer
+     TEST-017    | Melanie Seite  | Consumer
+     AJ-10780    | Anthony Jacobs | Corporate
+    ```
+
+    Which statements are true once all four statements have finished?
+
+    ```sql
+    BEGIN;
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('SV-20365', 'Seth Vernon', 'Consumer');
+    DELETE FROM customers WHERE customer_id = 'TEST-017';
+    ROLLBACK;
+    ```
+  any_of:
+    - "Seth Vernon isn't in the table."
+    - "The test record is still in the table."
+    - "Seth stays in the table because his `INSERT` succeeded before the `ROLLBACK`."
+    - "The table contains the same three rows we started with."
+  answer: ["Seth Vernon isn't in the table.","The test record is still in the table.","The table contains the same three rows we started with."]
+
+- ask: |-
+    Anthony Jacobs is already in our table, so the second insert fails and the prompt changes to `superstore=!>`. What should we do?
+
+    ```sql
+    BEGIN;
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('SV-20365', 'Seth Vernon', 'Consumer');
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('AJ-10780', 'Anthony Jacobs', 'Corporate');
+    ```
+  one_of:
+    - "Execute `ROLLBACK;` and start again. Seth's insert is discarded as well."
+    - "Execute `COMMIT;` to keep Seth, because his insert succeeded."
+    - "Carry on. PostgreSQL skips the statement that failed and continues with the transaction."
+    - "Execute `BEGIN;` again to repair the transaction."
+  answer: "Execute `ROLLBACK;` and start again. Seth's insert is discarded as well."
+
+- ask: |-
+    We add Seth, see `INSERT 0 1` and leave `psql`. When we connect again, will Seth be in the table?
+
+    ```sql
+    BEGIN;
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('SV-20365', 'Seth Vernon', 'Consumer');
+    \q
+    ```
+  one_of:
+    - "Yes. `INSERT 0 1` means the row has been saved."
+    - "Yes. `psql` commits any open transaction when we quit."
+    - "Only if we connect as the same user."
+    - "No. We never executed `COMMIT;`, so our changes were discarded when the session ended."
+  answer: "No. We never executed `COMMIT;`, so our changes were discarded when the session ended."
+
+- ask: |-
+    Our table contains these three customers.
+
+    ```text
+     customer_id |       name       |  segment
+    -------------+------------------+-----------
+     JO-15145    | Jack O'Briant    | Corporate
+     LS-17230    | Lycoris Saunders | [NULL]
+     VS-21820    | Vivek Sundaresam | [NULL]
+    ```
+
+    A colleague executes the following statements. Which statements about the result are true?
+
+    ```sql
+    BEGIN;
+    UPDATE customers
+    SET segment = 'Consumer'
+    WHERE segment IS NULL;
+    COMMIT;
+    ```
+  any_of:
+    - "Lycoris and Vivek now belong to the Consumer segment."
+    - "Jack still belongs to the Corporate segment."
+    - "Executing `ROLLBACK;` now would bring back the two missing segments."
+    - "A new connection will see the updated segments."
+  answer: ["Lycoris and Vivek now belong to the Consumer segment.","Jack still belongs to the Corporate segment.","A new connection will see the updated segments."]

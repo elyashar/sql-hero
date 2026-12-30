@@ -1,0 +1,293 @@
+- ask: "What does a `CHECK` constraint allow us to do?"
+  one_of:
+    - "Specify a condition that the data stored in a table must satisfy."
+    - "Check whether a table exists."
+    - "Check which user we're connected as."
+    - "Make a column the primary key."
+  answer: "Specify a condition that the data stored in a table must satisfy."
+
+- ask: "Superstore has a business rule: a product's price can't be negative. Sometimes it gives products away for free. Which condition expresses the rule?"
+  one_of:
+    - "`price > 0`"
+    - "`price <= 0`"
+    - "`price >= 0`"
+    - "`price IN (0)`"
+  answer: "`price >= 0`"
+
+- ask: |-
+    What does this query return?
+
+    ```sql
+    SELECT 'Consumer' IN ('Consumer', 'Corporate', 'Home Office');
+    ```
+  one_of:
+    - "`t`, which means TRUE."
+    - "`f`, which means FALSE."
+    - "`Consumer`"
+    - "`NULL`"
+  answer: "`t`, which means TRUE."
+
+- ask: |-
+    What does this query return? Pay attention to the first letter.
+
+    ```sql
+    SELECT 'consumer' IN ('Consumer', 'Corporate', 'Home Office');
+    ```
+  one_of:
+    - "`t`, which means TRUE."
+    - "`f`, which means FALSE."
+    - "`Consumer`"
+    - "`NULL`"
+  answer: "`f`, which means FALSE."
+
+- ask: |-
+    We don't know a customer's segment. What does this query return?
+
+    ```sql
+    SELECT NULL IN ('Consumer', 'Corporate', 'Home Office');
+    ```
+  one_of:
+    - "`t`, which means TRUE."
+    - "`f`, which means FALSE."
+    - "`NULL`"
+    - "An error."
+  answer: "`NULL`"
+
+- ask: "PostgreSQL evaluates the condition of a `CHECK` constraint for each new value. For which results does it accept the value?"
+  any_of:
+    - "`TRUE`"
+    - "`FALSE`"
+    - "`NULL`"
+  answer: ["`TRUE`","`NULL`"]
+
+- ask: |-
+    Which of these segments would this table accept?
+
+    ```sql
+    CREATE TABLE customers (
+        customer_id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        segment TEXT CHECK (
+            segment IN ('Consumer', 'Corporate', 'Home Office')
+        )
+    );
+    ```
+  any_of:
+    - "`'Corporate'`"
+    - "`'Banana'`"
+    - "`NULL`"
+    - "`''`"
+  answer: ["`'Corporate'`","`NULL`"]
+
+- ask: "Our `CHECK` constraint accepts `NULL`, so a customer's segment is optional. What would we do to make it mandatory as well?"
+  one_of:
+    - "Add `NULL` to the list of permitted segments."
+    - "Combine `NOT NULL` and `CHECK` on the same column."
+    - "Make `segment` the primary key."
+    - "Nothing. A `CHECK` constraint already rejects `NULL`."
+  answer: "Combine `NOT NULL` and `CHECK` on the same column."
+
+- ask: |-
+    What is `customers_segment_check` in this statement?
+
+    ```sql
+    ALTER TABLE customers
+    ADD CONSTRAINT customers_segment_check
+    CHECK (segment IN ('Consumer', 'Corporate', 'Home Office'));
+    ```
+  one_of:
+    - "The table we're modifying."
+    - "The column we're restricting."
+    - "A data type."
+    - "The name we've chosen for the constraint."
+  answer: "The name we've chosen for the constraint."
+
+- ask: |-
+    We name our constraints following this convention. What would we call a `CHECK` constraint on the `price` column of the `products` table?
+
+    ```text
+    <table_name>_<column_name>_<constraint_type>
+    ```
+  one_of:
+    - "`price_products_check`"
+    - "`check_products_price`"
+    - "`products_price_check`"
+    - "`products_check`"
+  answer: "`products_price_check`"
+
+- ask: |-
+    Our table doesn't have a `CHECK` constraint yet, and it already contains a row with a misspelled segment.
+
+    ```text
+     customer_id |   name   | segment
+    -------------+----------+----------
+     JD-15200    | Jane Doe | Comsumer
+    ```
+
+    What happens if we add the constraint now?
+
+    ```sql
+    ALTER TABLE customers
+    ADD CONSTRAINT customers_segment_check
+    CHECK (segment IN ('Consumer', 'Corporate', 'Home Office'));
+    ```
+  one_of:
+    - "PostgreSQL corrects the spelling mistake."
+    - "PostgreSQL deletes Jane's row."
+    - "PostgreSQL adds the constraint and only applies it to new rows."
+    - "PostgreSQL rejects the statement, because an existing row violates the constraint."
+  answer: "PostgreSQL rejects the statement, because an existing row violates the constraint."
+
+- ask: |-
+    Here's our finished `customers` table. Which statements are true?
+
+    ```text
+                  Table "public.customers"
+       Column    | Type | Collation | Nullable | Default
+    -------------+------+-----------+----------+---------
+     customer_id | text |           | not null |
+     name        | text |           | not null |
+     segment     | text |           |          |
+    Indexes:
+        "customers_pkey" PRIMARY KEY, btree (customer_id)
+    Check constraints:
+        "customers_segment_check" CHECK (segment = ANY (ARRAY['Consumer'::text, 'Corporate'::text, 'Home Office'::text]))
+    ```
+  any_of:
+    - "`customer_id` is the primary key."
+    - "A customer can be stored without a name."
+    - "A customer can be stored without a segment."
+    - "The table lives in the `public` schema."
+  answer: ["`customer_id` is the primary key.","A customer can be stored without a segment.","The table lives in the `public` schema."]
+
+- ask: |-
+    Our `customers` table is defined like this and contains one customer.
+
+    ```sql
+    CREATE TABLE customers (
+        customer_id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        segment TEXT CHECK (
+            segment IN ('Consumer', 'Corporate', 'Home Office')
+        )
+    );
+    ```
+
+    ```text
+     customer_id |     name      | segment
+    -------------+---------------+----------
+     DP-13000    | Darren Powers | Consumer
+    ```
+
+    Which constraint would reject this new customer?
+
+    ```text
+    customer_id: 'HO-15230'
+    name:        'Harry Olson'
+    segment:     'Banana'
+    ```
+  one_of:
+    - "The primary key."
+    - "The `NOT NULL` constraint on `name`."
+    - "The `CHECK` constraint on `segment`."
+    - "None. PostgreSQL would accept this customer."
+  answer: "The `CHECK` constraint on `segment`."
+
+- ask: |-
+    Our `customers` table is defined like this and contains one customer.
+
+    ```sql
+    CREATE TABLE customers (
+        customer_id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        segment TEXT CHECK (
+            segment IN ('Consumer', 'Corporate', 'Home Office')
+        )
+    );
+    ```
+
+    ```text
+     customer_id |     name      | segment
+    -------------+---------------+----------
+     DP-13000    | Darren Powers | Consumer
+    ```
+
+    Which constraint would reject this new customer?
+
+    ```text
+    customer_id: 'JD-15200'
+    name:        'Jane Doe'
+    segment:     NULL
+    ```
+  one_of:
+    - "The primary key."
+    - "The `NOT NULL` constraint on `name`."
+    - "The `CHECK` constraint on `segment`."
+    - "None. PostgreSQL would accept this customer."
+  answer: "None. PostgreSQL would accept this customer."
+
+- ask: |-
+    Our `customers` table is defined like this and contains one customer.
+
+    ```sql
+    CREATE TABLE customers (
+        customer_id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        segment TEXT CHECK (
+            segment IN ('Consumer', 'Corporate', 'Home Office')
+        )
+    );
+    ```
+
+    ```text
+     customer_id |     name      | segment
+    -------------+---------------+----------
+     DP-13000    | Darren Powers | Consumer
+    ```
+
+    Which constraint would reject this new customer?
+
+    ```text
+    customer_id: 'DP-13000'
+    name:        'Jane Doe'
+    segment:     'Corporate'
+    ```
+  one_of:
+    - "The primary key."
+    - "The `NOT NULL` constraint on `name`."
+    - "The `CHECK` constraint on `segment`."
+    - "None. PostgreSQL would accept this customer."
+  answer: "The primary key."
+
+- ask: |-
+    Our `customers` table is defined like this and contains one customer.
+
+    ```sql
+    CREATE TABLE customers (
+        customer_id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        segment TEXT CHECK (
+            segment IN ('Consumer', 'Corporate', 'Home Office')
+        )
+    );
+    ```
+
+    ```text
+     customer_id |     name      | segment
+    -------------+---------------+----------
+     DP-13000    | Darren Powers | Consumer
+    ```
+
+    Which constraint would reject this new customer?
+
+    ```text
+    customer_id: 'MB-18085'
+    name:        NULL
+    segment:     'Consumer'
+    ```
+  one_of:
+    - "The primary key."
+    - "The `NOT NULL` constraint on `name`."
+    - "The `CHECK` constraint on `segment`."
+    - "None. PostgreSQL would accept this customer."
+  answer: "The `NOT NULL` constraint on `name`."

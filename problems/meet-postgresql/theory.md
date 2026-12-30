@@ -44,6 +44,14 @@ For our Superstore migration project, we've chosen **PostgreSQL**, often referre
 
 You can learn more about it on the [official PostgreSQL website](https://www.postgresql.org/).
 
+> [!NOTE]
+> Technically, PostgreSQL is known as an **RDBMS**. Each letter stands for a word:
+>
+> - **R**elational
+> - **D**ata**B**ase
+> - **M**anagement
+> - **S**ystem
+
 ## Where does PostgreSQL run?
 
 PostgreSQL is a piece of software that you can install on your computer, just like many other applications. However, once installed, PostgreSQL typically runs in the **background**, waiting for other applications or users to send it instructions. This is what we call a **database server**, and there are several ways to run one.

@@ -1,0 +1,218 @@
+- ask: |-
+    Here are our customers.
+
+    ```text
+     customer_id |     name      |   segment
+    -------------+---------------+-------------
+     DP-13000    | Darren Powers | Consumer
+     PO-19195    | Phillina Ober | Home Office
+     MB-18085    | Mick Brown    | Consumer
+    ```
+
+    `orders.customer_id` is a foreign key that references `customers.customer_id`. What would happen if we executed this statement?
+
+    ```sql
+    INSERT INTO orders (order_id, customer_id, order_date)
+    VALUES ('TEST-001', 'PO-19159', '2023-01-04');
+    ```
+  one_of:
+    - "PostgreSQL would add a customer with the ID `PO-19159`."
+    - "PostgreSQL would store the order with a missing customer ID."
+    - "The foreign key would reject the order, because there's no customer with the ID `PO-19159`."
+    - "PostgreSQL would correct the ID to `PO-19195`."
+  answer: "The foreign key would reject the order, because there's no customer with the ID `PO-19159`."
+
+- ask: |-
+    PostgreSQL rejects an order with this error. What does the line starting with `DETAIL` tell us?
+
+    ```text
+    ERROR:  insert or update on table "orders" violates foreign key constraint "orders_customer_id_fkey"
+    DETAIL:  Key (customer_id)=(PO-19159) is not present in table "customers".
+    ```
+  one_of:
+    - "The order `PO-19159` already exists."
+    - "There's no customer with the ID `PO-19159` in `customers`."
+    - "The `customers` table doesn't exist."
+    - "The customer `PO-19159` has placed too many orders."
+  answer: "There's no customer with the ID `PO-19159` in `customers`."
+
+- ask: |-
+    We try to insert the order `TEST-001` and the foreign key rejects it. Do we have to delete `TEST-001` afterwards?
+  one_of:
+    - "Yes. A rejected order is stored without its customer."
+    - "Yes. Otherwise it stays in `orders` until we exit `psql`."
+    - "No. The order was never inserted."
+    - "No. PostgreSQL moved it to the `customers` table."
+  answer: "No. The order was never inserted."
+
+- ask: |-
+    A foreign key keeps the references between two tables valid: an order can't point to a customer who doesn't exist. What is this called?
+  one_of:
+    - "Normalisation."
+    - "Referential integrity."
+    - "Data duplication."
+    - "Authentication."
+  answer: "Referential integrity."
+
+- ask: |-
+    Here are our customers.
+
+    ```text
+     customer_id |     name      |   segment
+    -------------+---------------+-------------
+     DP-13000    | Darren Powers | Consumer
+     PO-19195    | Phillina Ober | Home Office
+     MB-18085    | Mick Brown    | Consumer
+    ```
+
+    Phillina placed the order below, but we typed Darren's ID by mistake. `orders.customer_id` is a foreign key that references `customers.customer_id`. Would the foreign key reject the order?
+
+    ```sql
+    INSERT INTO orders (order_id, customer_id, order_date)
+    VALUES ('TEST-001', 'DP-13000', '2023-01-04');
+    ```
+  one_of:
+    - "Yes. The foreign key knows that the order belongs to Phillina."
+    - "Yes. Darren can't place an order on that date."
+    - "No. `DP-13000` exists in `customers`, and that's all a foreign key checks."
+    - "No. A foreign key only checks the order ID."
+  answer: "No. `DP-13000` exists in `customers`, and that's all a foreign key checks."
+
+- ask: |-
+    Here are two of our customers.
+
+    ```text
+     customer_id |     name      |   segment
+    -------------+---------------+-------------
+     PO-19195    | Phillina Ober | Home Office
+     MB-18085    | Mick Brown    | Consumer
+    ```
+
+    And here's the only order in `orders`.
+
+    ```text
+        order_id    | customer_id | order_date | ship_date
+    ----------------+-------------+------------+------------
+     US-2023-112326 | PO-19195    | 2023-01-04 | 2023-01-08
+    ```
+
+    `orders.customer_id` is a foreign key that references `customers.customer_id`. What would happen if we tried to delete Phillina?
+
+    ```sql
+    DELETE FROM customers
+    WHERE customer_id = 'PO-19195';
+    ```
+  one_of:
+    - "Phillina and her order would both be deleted."
+    - "Phillina would be deleted and her order would be left without a customer ID."
+    - "Her order would be assigned to Mick Brown."
+    - "PostgreSQL would reject the deletion, because an order still references Phillina."
+  answer: "PostgreSQL would reject the deletion, because an order still references Phillina."
+
+- ask: |-
+    Here are two of our customers.
+
+    ```text
+     customer_id |     name      |   segment
+    -------------+---------------+-------------
+     PO-19195    | Phillina Ober | Home Office
+     MB-18085    | Mick Brown    | Consumer
+    ```
+
+    And here's the only order in `orders`.
+
+    ```text
+        order_id    | customer_id | order_date | ship_date
+    ----------------+-------------+------------+------------
+     US-2023-112326 | PO-19195    | 2023-01-04 | 2023-01-08
+    ```
+
+    `orders.customer_id` is a foreign key that references `customers.customer_id`. What would happen if we tried to delete Mick?
+
+    ```sql
+    DELETE FROM customers
+    WHERE customer_id = 'MB-18085';
+    ```
+  one_of:
+    - "Mick would be deleted. No order references him."
+    - "PostgreSQL would reject the deletion, because `orders` isn't empty."
+    - "Mick and Phillina's order would both be deleted."
+    - "PostgreSQL would reject the deletion, because a customer can never be deleted."
+  answer: "Mick would be deleted. No order references him."
+
+- ask: |-
+    Our foreign key rejects the deletion of a customer who still has orders. We could have declared it with `ON DELETE CASCADE` instead. What would deleting a customer do then?
+  one_of:
+    - "It would still be rejected."
+    - "It would delete the customer's orders as well."
+    - "It would keep the orders and leave their customer ID missing."
+    - "It would delete every customer in the table."
+  answer: "It would delete the customer's orders as well."
+
+- ask: |-
+    With `ON DELETE CASCADE`, deleting a customer would delete their orders as well. Why didn't we use it?
+  one_of:
+    - "Because PostgreSQL doesn't support it for `TEXT` columns."
+    - "Because it only works inside a transaction."
+    - "Because we want to keep Superstore's order history."
+    - "Because it would make our queries slower."
+  answer: "Because we want to keep Superstore's order history."
+
+- ask: |-
+    We start a transaction with `BEGIN;` and a `DELETE` statement fails. The prompt changes to `superstore=!>`. Which statement ends the failed transaction?
+  one_of:
+    - "`BEGIN;`"
+    - "`ROLLBACK;`"
+    - "`UNDO;`"
+    - "`RETRY;`"
+  answer: "`ROLLBACK;`"
+
+- ask: |-
+    A new customer, who isn't in `customers` yet, places their first order. `orders.customer_id` is a foreign key that references `customers.customer_id`. Which record do we have to insert first?
+  one_of:
+    - "The order. PostgreSQL adds the customer automatically."
+    - "The customer. The order can't reference a customer who doesn't exist yet."
+    - "Either one. The order doesn't matter."
+    - "Neither. Both must be added with a single `INSERT` statement."
+  answer: "The customer. The order can't reference a customer who doesn't exist yet."
+
+- ask: |-
+    Phillina (`PO-19195`) and Vivek (`VS-21820`) are both in `customers`. We add a new order for each of them. Do we have to insert the two customers again?
+
+    ```sql
+    INSERT INTO orders (order_id, customer_id, order_date, ship_date)
+    VALUES
+        ('US-2024-110891', 'PO-19195', '2024-11-20', '2024-11-24'),
+        ('US-2024-165512', 'VS-21820', '2024-05-24', '2024-05-26');
+    ```
+  one_of:
+    - "Yes, once for every order they place."
+    - "Yes, but only Vivek, because it's his first order."
+    - "No. They're already in `customers`, and the new orders point to them."
+    - "No, because an order doesn't need a customer."
+  answer: "No. They're already in `customers`, and the new orders point to them."
+
+- ask: |-
+    Here are our three orders.
+
+    ```text
+        order_id    | customer_id | order_date
+    ----------------+-------------+------------
+     US-2024-110891 | PO-19195    | 2024-11-20
+     US-2024-165512 | VS-21820    | 2024-05-24
+     US-2023-112326 | PO-19195    | 2023-01-04
+    ```
+
+    Which order would this query show first?
+
+    ```sql
+    SELECT order_id, customer_id, order_date
+    FROM orders
+    ORDER BY order_date;
+    ```
+  one_of:
+    - "`US-2024-110891`, because it's the first row of the table."
+    - "`US-2024-110891`, because it's the most recent order."
+    - "`US-2024-165512`, because Vivek comes after Phillina."
+    - "`US-2023-112326`, because it's the oldest order."
+  answer: "`US-2023-112326`, because it's the oldest order."

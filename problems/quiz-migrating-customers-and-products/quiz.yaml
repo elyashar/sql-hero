@@ -1,0 +1,247 @@
+- ask: |-
+    `orders.customer_id` is a foreign key that references `customers`, and `order_items.product_id` is a foreign key that references `products`. Why do we migrate the customers and the products first?
+  one_of:
+    - "Because they're the smallest tables."
+    - "Because an order can't reference a customer who isn't in the database yet, and an order item can't reference a missing product."
+    - "Because PostgreSQL fills tables in alphabetical order."
+    - "Because customers and products can't be imported after the orders."
+  answer: "Because an order can't reference a customer who isn't in the database yet, and an order item can't reference a missing product."
+
+- ask: |-
+    Here are three rows of `staging.orders`.
+
+    ```text
+     row_id | customer_id | customer_name |   segment
+    --------+-------------+---------------+-------------
+          2 | PO-19195    | Phillina Ober | Home Office
+          3 | PO-19195    | Phillina Ober | Home Office
+          4 | PO-19195    | Phillina Ober | Home Office
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT DISTINCT customer_id, customer_name, segment
+    FROM staging.orders
+    WHERE row_id IN (2, 3, 4);
+    ```
+  one_of:
+    - "One. The three rows have the same customer ID, name and segment."
+    - "Two."
+    - "Three."
+    - "None."
+  answer: "One. The three rows have the same customer ID, name and segment."
+
+- ask: |-
+    Here are three rows of `staging.orders`.
+
+    ```text
+     row_id | customer_id | customer_name |   segment
+    --------+-------------+---------------+-------------
+          2 | PO-19195    | Phillina Ober | Home Office
+          3 | PO-19195    | Phillina Ober | Home Office
+          4 | PO-19195    | Phillina Ober | Home Office
+    ```
+
+    This time we've added `row_id` to the SELECT list. How many rows does the query return?
+
+    ```sql
+    SELECT DISTINCT row_id, customer_id, customer_name, segment
+    FROM staging.orders
+    WHERE row_id IN (2, 3, 4);
+    ```
+  one_of:
+    - "One."
+    - "Three. `DISTINCT` looks at the combination of the columns we select, and every row has a different `row_id`."
+    - "Four, one for each column."
+    - "None."
+  answer: "Three. `DISTINCT` looks at the combination of the columns we select, and every row has a different `row_id`."
+
+- ask: |-
+    Here are the four rows of the order `CA-2025-121465`.
+
+    ```text
+     row_id | customer_id | customer_name
+    --------+-------------+---------------
+       5010 | HO-15234    | Harry Olson
+       5011 | HO-15233    | Harry Olson
+       5012 | HO-15232    | Harry Olson
+       5013 | HO-15231    | Harry Olson
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT DISTINCT customer_id, customer_name
+    FROM staging.orders
+    WHERE order_id = 'CA-2025-121465';
+    ```
+  one_of:
+    - "One, because all four rows say Harry Olson."
+    - "Two, because we selected two columns."
+    - "Four, because each Harry has a different customer ID."
+    - "None."
+  answer: "Four, because each Harry has a different customer ID."
+
+- ask: |-
+    We add `DISTINCT` to a query and three identical rows become one. What happens to the rows of `staging.orders`?
+  one_of:
+    - "Two of them are deleted."
+    - "Nothing. `DISTINCT` only removes the repetitions from the result of the query."
+    - "They're merged into a single row."
+    - "They're moved to another table."
+  answer: "Nothing. `DISTINCT` only removes the repetitions from the result of the query."
+
+- ask: |-
+    Until now, we've supplied the values of an `INSERT` statement ourselves with `VALUES`. Where do the values come from in this statement?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    SELECT DISTINCT customer_id, customer_name, segment
+    FROM staging.orders
+    ON CONFLICT (customer_id) DO NOTHING;
+    ```
+  one_of:
+    - "From the CSV file."
+    - "From the `customers` table."
+    - "PostgreSQL generates them."
+    - "From the rows returned by the `SELECT` statement."
+  answer: "From the rows returned by the `SELECT` statement."
+
+- ask: |-
+    In this statement, the column list says `name` and the SELECT list says `customer_name`. How does PostgreSQL know where each value goes?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    SELECT DISTINCT customer_id, customer_name, segment
+    FROM staging.orders
+    ON CONFLICT (customer_id) DO NOTHING;
+    ```
+  one_of:
+    - "By position. The second value of each row goes into the second column of the column list."
+    - "By name. It looks for the most similar column name."
+    - "By data type. Each value goes into the first column of the same type."
+    - "It doesn't. The statement fails because the names are different."
+  answer: "By position. The second value of each row goes into the second column of the column list."
+
+- ask: |-
+    Phillina is already in `customers`.
+
+    ```text
+     customer_id |     name      |   segment
+    -------------+---------------+-------------
+     PO-19195    | Phillina Ober | Home Office
+    ```
+
+    What would happen if we executed this statement?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('PO-19195', 'Another Name', 'Consumer')
+    ON CONFLICT (customer_id) DO NOTHING;
+    ```
+  one_of:
+    - "Her name and segment would be overwritten."
+    - "PostgreSQL would create a second customer with a new ID."
+    - "PostgreSQL would delete the existing record."
+    - "The existing record would remain unchanged."
+  answer: "The existing record would remain unchanged."
+
+- ask: |-
+    Phillina is already in `customers`, so this statement doesn't insert anything. What does PostgreSQL respond?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('PO-19195', 'Phillina Ober', 'Home Office')
+    ON CONFLICT (customer_id) DO NOTHING;
+    ```
+  one_of:
+    - "`INSERT 0 0`"
+    - "`INSERT 0 1`"
+    - "An error: the customer ID already exists."
+    - "`UPDATE 1`"
+  answer: "`INSERT 0 0`"
+
+- ask: |-
+    Phillina is already in `customers`, and `customer_id` is the primary key. This time we've left out the `ON CONFLICT` clause. What happens?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('PO-19195', 'Phillina Ober', 'Home Office');
+    ```
+  one_of:
+    - "PostgreSQL skips the insert and responds with `INSERT 0 0`."
+    - "Phillina is stored twice."
+    - "PostgreSQL rejects the statement, because the customer ID already exists."
+    - "The existing record is replaced."
+  answer: "PostgreSQL rejects the statement, because the customer ID already exists."
+
+- ask: |-
+    Our statement uses both `DISTINCT` and `ON CONFLICT`. Which statements are true?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    SELECT DISTINCT customer_id, customer_name, segment
+    FROM staging.orders
+    ON CONFLICT (customer_id) DO NOTHING;
+    ```
+  any_of:
+    - "`DISTINCT` removes the repeated customers from the rows we read from `staging.orders`."
+    - "`ON CONFLICT (customer_id) DO NOTHING` skips the customers whose ID is already in `customers`."
+    - "`DISTINCT` deletes the repeated customers from `staging.orders`."
+    - "`ON CONFLICT (customer_id) DO NOTHING` updates the name of the customers who are already in `customers`."
+  answer: ["`DISTINCT` removes the repeated customers from the rows we read from `staging.orders`.","`ON CONFLICT (customer_id) DO NOTHING` skips the customers whose ID is already in `customers`."]
+
+- ask: |-
+    `staging.orders` contains 804 different customers, and 13 of them were already in `customers`. How many customers did our statement insert?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    SELECT DISTINCT customer_id, customer_name, segment
+    FROM staging.orders
+    ON CONFLICT (customer_id) DO NOTHING;
+    ```
+  one_of:
+    - "804"
+    - "817"
+    - "791"
+    - "13"
+  answer: "791"
+
+- ask: |-
+    Our `products` table has the constraint `UNIQUE (product_code, name)`. `staging.orders` contains these two products, and neither is in `products` yet.
+
+    ```text
+      product_code   |            product_name
+    -----------------+-------------------------------------
+     OFF-BI-10004632 | GBC Binding covers
+     OFF-BI-10004632 | Ibico Hi-Tech Manual Binding System
+    ```
+
+    How many of them does a statement ending like this insert?
+
+    ```sql
+    ON CONFLICT (product_code, name) DO NOTHING;
+    ```
+  one_of:
+    - "None."
+    - "One. They have the same product code."
+    - "Two. A conflict needs the same product code and the same name."
+    - "Two, and PostgreSQL gives them the same `product_id`."
+  answer: "Two. A conflict needs the same product code and the same name."
+
+- ask: |-
+    This statement doesn't provide a value for `product_id`. Where does it come from?
+
+    ```sql
+    INSERT INTO products (product_code, name, category, sub_category)
+    SELECT DISTINCT product_code, product_name, category, sub_category
+    FROM staging.orders
+    ON CONFLICT (product_code, name) DO NOTHING;
+    ```
+  one_of:
+    - "From the `row_id` column of `staging.orders`."
+    - "It's left as `NULL`."
+    - "From the product code."
+    - "PostgreSQL generates it, because `product_id` is an identity column."
+  answer: "PostgreSQL generates it, because `product_id` is an identity column."

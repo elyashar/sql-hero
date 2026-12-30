@@ -1,0 +1,254 @@
+- ask: |-
+    Here are our three orders. An order can contain many products, and a product can appear in many orders. What do we call this relationship?
+
+    ```text
+        Order ID    |     Customer     |              Products
+    ----------------+------------------+------------------------------------
+     US-2023-112326 | Phillina Ober    | Binding combs, labels and shelving
+     US-2024-110891 | Phillina Ober    | Chairs
+     US-2024-165512 | Vivek Sundaresam | Chairs and a binder
+    ```
+  one_of:
+    - "A one-to-one relationship."
+    - "A one-to-many relationship."
+    - "A many-to-many relationship."
+    - "A foreign key."
+  answer: "A many-to-many relationship."
+
+- ask: |-
+    How do we store a many-to-many relationship between `orders` and `products`?
+  one_of:
+    - "With a `product_id` column in `orders`."
+    - "With an `order_id` column in `products`."
+    - "With a third table, `order_items`, where each row connects one order to one product."
+    - "With a single table that has one column for every product."
+  answer: "With a third table, `order_items`, where each row connects one order to one product."
+
+- ask: |-
+    An order has many order items, and so does a product. What has our many-to-many relationship turned into?
+  one_of:
+    - "Two one-to-one relationships."
+    - "Two one-to-many relationships."
+    - "One one-to-many relationship."
+    - "Two primary keys."
+  answer: "Two one-to-many relationships."
+
+- ask: |-
+    Here's our `order_items` table. How many foreign keys does it have?
+
+    ```sql
+    CREATE TABLE order_items (
+        row_id INTEGER PRIMARY KEY,
+        order_id TEXT NOT NULL REFERENCES orders (order_id),
+        product_id INTEGER NOT NULL REFERENCES products (product_id),
+        quantity INTEGER NOT NULL CHECK (quantity > 0),
+        sales NUMERIC NOT NULL CHECK (sales >= 0),
+        discount NUMERIC NOT NULL CHECK (discount BETWEEN 0 AND 1),
+        profit NUMERIC NOT NULL
+    );
+    ```
+  one_of:
+    - "None."
+    - "One: `row_id`."
+    - "Two: `order_id` and `product_id`."
+    - "Seven, one for each column."
+  answer: "Two: `order_id` and `product_id`."
+
+- ask: |-
+    `order_items` has two foreign keys: `order_id` references `orders` and `product_id` references `products`. Which records must exist before we can execute this statement?
+
+    ```sql
+    INSERT INTO order_items (row_id, order_id, product_id, quantity, sales, discount, profit)
+    VALUES (3719, 'US-2024-110891', 4, 4, 344.372, 0.3, -93.4724);
+    ```
+  any_of:
+    - "The order `US-2024-110891` in `orders`."
+    - "The product with the ID `4` in `products`."
+    - "Another order item of the same order."
+    - "An order item with the `row_id` `3718`."
+  answer: ["The order `US-2024-110891` in `orders`.","The product with the ID `4` in `products`."]
+
+- ask: |-
+    Here are two rows of the **Orders** worksheet. Could the combination of `order_id` and `product_id` be the primary key of `order_items`?
+
+    ```text
+     Row ID |    Order ID    |   Product ID    | Quantity
+    --------+----------------+-----------------+----------
+        391 | US-2023-150119 | FUR-CH-10002965 |        2
+        392 | US-2023-150119 | FUR-CH-10002965 |        2
+    ```
+  one_of:
+    - "Yes. The two rows have different quantities."
+    - "Yes. A primary key ignores repeated rows."
+    - "No. Both rows have the same order and the same product, and a primary key can't repeat."
+    - "No. A primary key can only have one column."
+  answer: "No. Both rows have the same order and the same product, and a primary key can't repeat."
+
+- ask: |-
+    Each of the 10,194 rows of the Orders worksheet has a different Row ID. Which column did we choose as the primary key of `order_items`?
+  one_of:
+    - "`order_id`"
+    - "`product_id`"
+    - "`row_id`"
+    - "`quantity`"
+  answer: "`row_id`"
+
+- ask: |-
+    Here's our `order_items` table.
+
+    ```sql
+    CREATE TABLE order_items (
+        row_id INTEGER PRIMARY KEY,
+        order_id TEXT NOT NULL REFERENCES orders (order_id),
+        product_id INTEGER NOT NULL REFERENCES products (product_id),
+        quantity INTEGER NOT NULL CHECK (quantity > 0),
+        sales NUMERIC NOT NULL CHECK (sales >= 0),
+        discount NUMERIC NOT NULL CHECK (discount BETWEEN 0 AND 1),
+        profit NUMERIC NOT NULL
+    );
+    ```
+
+    The order `US-2024-110891` is in `orders` and `order_items` is empty. The product with the ID `4` is in `products`. Which constraint would reject this order item?
+
+    ```sql
+    INSERT INTO order_items (row_id, order_id, product_id, quantity, sales, discount, profit)
+    VALUES (3719, 'US-2024-110891', 4, 0, 344.372, 0.3, -93.4724);
+    ```
+  one_of:
+    - "The foreign key on `product_id`."
+    - "The `CHECK` constraint on `quantity`."
+    - "The `CHECK` constraint on `discount`."
+    - "None. PostgreSQL would accept it."
+  answer: "The `CHECK` constraint on `quantity`."
+
+- ask: |-
+    Here's our `order_items` table.
+
+    ```sql
+    CREATE TABLE order_items (
+        row_id INTEGER PRIMARY KEY,
+        order_id TEXT NOT NULL REFERENCES orders (order_id),
+        product_id INTEGER NOT NULL REFERENCES products (product_id),
+        quantity INTEGER NOT NULL CHECK (quantity > 0),
+        sales NUMERIC NOT NULL CHECK (sales >= 0),
+        discount NUMERIC NOT NULL CHECK (discount BETWEEN 0 AND 1),
+        profit NUMERIC NOT NULL
+    );
+    ```
+
+    The order `US-2024-110891` is in `orders` and `order_items` is empty. There's no product with the ID `99` in `products`. Which constraint would reject this order item?
+
+    ```sql
+    INSERT INTO order_items (row_id, order_id, product_id, quantity, sales, discount, profit)
+    VALUES (3719, 'US-2024-110891', 99, 4, 344.372, 0.3, -93.4724);
+    ```
+  one_of:
+    - "The foreign key on `product_id`."
+    - "The `CHECK` constraint on `quantity`."
+    - "The `CHECK` constraint on `discount`."
+    - "None. PostgreSQL would accept it."
+  answer: "The foreign key on `product_id`."
+
+- ask: |-
+    Here's our `order_items` table.
+
+    ```sql
+    CREATE TABLE order_items (
+        row_id INTEGER PRIMARY KEY,
+        order_id TEXT NOT NULL REFERENCES orders (order_id),
+        product_id INTEGER NOT NULL REFERENCES products (product_id),
+        quantity INTEGER NOT NULL CHECK (quantity > 0),
+        sales NUMERIC NOT NULL CHECK (sales >= 0),
+        discount NUMERIC NOT NULL CHECK (discount BETWEEN 0 AND 1),
+        profit NUMERIC NOT NULL
+    );
+    ```
+
+    The order `US-2024-110891` is in `orders` and `order_items` is empty. The product with the ID `4` is in `products`. Superstore lost money on this sale, so its profit is negative. Which constraint would reject this order item?
+
+    ```sql
+    INSERT INTO order_items (row_id, order_id, product_id, quantity, sales, discount, profit)
+    VALUES (3719, 'US-2024-110891', 4, 4, 344.372, 0.3, -93.4724);
+    ```
+  one_of:
+    - "The foreign key on `product_id`."
+    - "The `CHECK` constraint on `quantity`."
+    - "The `CHECK` constraint on `discount`."
+    - "None. PostgreSQL would accept it."
+  answer: "None. PostgreSQL would accept it."
+
+- ask: |-
+    Our constraint says that a discount must be `BETWEEN 0 AND 1`, including both ends. Which of these discounts would it accept?
+
+    ```sql
+    discount NUMERIC NOT NULL CHECK (discount BETWEEN 0 AND 1)
+    ```
+  any_of:
+    - "`0`"
+    - "`0.2`"
+    - "`1`"
+    - "`1.5`"
+  answer: ["`0`","`0.2`","`1`"]
+
+- ask: |-
+    A discount must be between `0` and `1`. A product is sold with a 20% discount. What do we store in `discount`?
+  one_of:
+    - "`20`"
+    - "`2`"
+    - "`0.2`"
+    - "`'20%'`"
+  answer: "`0.2`"
+
+- ask: |-
+    Vivek ordered seven burgundy chairs. Which of these facts belong in `order_items` and not in `products`?
+  any_of:
+    - "The number of chairs Vivek ordered."
+    - "The name of the chair."
+    - "The discount on Vivek's purchase."
+    - "The profit on that line of the order."
+  answer: ["The number of chairs Vivek ordered.","The discount on Vivek's purchase.","The profit on that line of the order."]
+
+- ask: |-
+    Here are the order items of Phillina's first order. How many order items and how many units did she buy?
+
+    ```text
+     row_id |    order_id    | product_id | quantity
+    --------+----------------+------------+----------
+          2 | US-2023-112326 |          1 |        2
+          3 | US-2023-112326 |          2 |        3
+          4 | US-2023-112326 |          3 |        3
+    ```
+  one_of:
+    - "Three order items and three units."
+    - "Three order items and eight units."
+    - "Eight order items and three units."
+    - "One order item and eight units."
+  answer: "Three order items and eight units."
+
+- ask: |-
+    Here's our `order_items` table. The burgundy chair has the product ID `4`.
+
+    ```text
+     row_id |    order_id    | product_id | quantity
+    --------+----------------+------------+----------
+          2 | US-2023-112326 |          1 |        2
+          3 | US-2023-112326 |          2 |        3
+          4 | US-2023-112326 |          3 |        3
+       2575 | US-2024-165512 |          4 |        7
+       2576 | US-2024-165512 |          5 |        6
+       3719 | US-2024-110891 |          4 |        4
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT order_id, quantity
+    FROM order_items
+    WHERE product_id = 4;
+    ```
+  one_of:
+    - "One."
+    - "Two."
+    - "Six."
+    - "Eleven."
+  answer: "Two."

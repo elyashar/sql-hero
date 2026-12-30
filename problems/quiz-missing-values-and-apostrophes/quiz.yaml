@@ -1,0 +1,121 @@
+- ask: |-
+    Which string literal would we use to store Jack O'Briant's name?
+  one_of:
+    - "`'Jack O'Briant'`"
+    - "`\"Jack O'Briant\"`"
+    - "`'Jack O Briant'`"
+    - "`'Jack O''Briant'`"
+  answer: "`'Jack O''Briant'`"
+
+- ask: |-
+    What does this query display?
+
+    ```sql
+    SELECT 'Sarah O''Connor' AS name;
+    ```
+  one_of:
+    - "`Sarah O''Connor`"
+    - "`Sarah O'Connor`"
+    - "`Sarah OConnor`"
+    - "An error."
+  answer: "`Sarah O'Connor`"
+
+- ask: |-
+    We type the following statement and press **Enter**. PostgreSQL doesn't respond with `INSERT 0 1`. Our prompt changes to `superstore'>`. What's going on?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('JO-15145', 'Jack O'Briant', 'Corporate');
+    ```
+  one_of:
+    - "Jack has been inserted and `psql` is waiting for the next customer."
+    - "The `CHECK` constraint has rejected `Corporate`."
+    - "We've started a transaction."
+    - "`psql` is waiting for us to close a string. The apostrophe in `O'Briant` ended Jack's name too soon."
+  answer: "`psql` is waiting for us to close a string. The apostrophe in `O'Briant` ended Jack's name too soon."
+
+- ask: |-
+    The column list of this statement leaves out `segment`, a column that allows `NULL` and has no default value. What does PostgreSQL store as Vivek's segment?
+
+    ```sql
+    INSERT INTO customers (customer_id, name)
+    VALUES ('VS-21820', 'Vivek Sundaresam');
+    ```
+  one_of:
+    - "`NULL`"
+    - "An empty string."
+    - "`Consumer`"
+    - "Nothing. PostgreSQL rejects the row."
+  answer: "`NULL`"
+
+- ask: |-
+    The column list has three columns and we've supplied two values. What would happen?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('VS-21820', 'Vivek Sundaresam');
+    ```
+  one_of:
+    - "Vivek would be inserted with a missing segment."
+    - "Vivek would be inserted in the Consumer segment."
+    - "PostgreSQL would reject the statement."
+    - "`psql` would wait for us to type the third value."
+  answer: "PostgreSQL would reject the statement."
+
+- ask: |-
+    Our `CHECK` constraint only accepts `Consumer`, `Corporate` or `Home Office` as a segment. We don't know Lycoris's segment yet, so we try this. What would happen?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('LS-17230', 'Lycoris Saunders', 'NULL');
+    ```
+  one_of:
+    - "Lycoris would be inserted with a missing segment."
+    - "PostgreSQL would reject the row. `'NULL'` is a string of four letters, and it isn't one of the three segments."
+    - "Lycoris would be inserted in a segment called NULL."
+    - "PostgreSQL would report a syntax error."
+  answer: "PostgreSQL would reject the row. `'NULL'` is a string of four letters, and it isn't one of the three segments."
+
+- ask: |-
+    We'd like to add a customer without assigning them a segment. The `segment` column allows `NULL`, has no default value and only accepts `Consumer`, `Corporate` or `Home Office`. Which of these would work?
+  any_of:
+    - "Leave `segment` out of the column list."
+    - "Supply the string `'NULL'` for the segment."
+    - "Supply `NULL`, without quotes, for the segment."
+    - "Supply an empty string for the segment."
+  answer: ["Leave `segment` out of the column list.","Supply `NULL`, without quotes, for the segment."]
+
+- ask: |-
+    We'd like to add a test customer and we don't know their name yet. The `name` column has a `NOT NULL` constraint and no default value. What would happen if we left it out of the column list?
+
+    ```sql
+    INSERT INTO customers (customer_id, segment)
+    VALUES ('TEST-002', 'Consumer');
+    ```
+  one_of:
+    - "The customer would be inserted with an empty name."
+    - "PostgreSQL would reject the row because a customer can't have a missing name."
+    - "PostgreSQL would reject the statement because we must always list all three columns."
+    - "The customer would be inserted and `psql` would ask us for the name."
+  answer: "PostgreSQL would reject the row because a customer can't have a missing name."
+
+- ask: |-
+    We look up Lycoris and the **segment** column shows a blank space. Which statements are true?
+
+    ```sql
+    SELECT * FROM customers
+    WHERE customer_id = 'LS-17230';
+    ```
+
+    ```text
+     customer_id |       name       | segment
+    -------------+------------------+---------
+     LS-17230    | Lycoris Saunders |
+    (1 row)
+    ```
+  any_of:
+    - "Her segment is `NULL`. By default, `psql` displays missing values as blanks."
+    - "Her segment contains an empty string."
+    - "`\\pset null '[NULL]'` would make missing values easier to spot for the rest of our session."
+    - "`\\pset null '[NULL]'` would store the text `[NULL]` in her record."
+  answer: ["Her segment is `NULL`. By default, `psql` displays missing values as blanks.","`\\pset null '[NULL]'` would make missing values easier to spot for the rest of our session."]

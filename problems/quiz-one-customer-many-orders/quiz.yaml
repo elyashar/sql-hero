@@ -1,0 +1,145 @@
+- ask: |-
+    Here are four rows of the **Orders** worksheet. They all belong to Phillina Ober. How many orders did she place?
+
+    ```text
+     Row ID |    Order ID    | Order Date  |  Ship Date
+    --------+----------------+-------------+-------------
+          2 | US-2023-112326 | 4 Jan 2023  | 8 Jan 2023
+          3 | US-2023-112326 | 4 Jan 2023  | 8 Jan 2023
+          4 | US-2023-112326 | 4 Jan 2023  | 8 Jan 2023
+       3719 | US-2024-110891 | 20 Nov 2024 | 24 Nov 2024
+    ```
+  one_of:
+    - "One."
+    - "Two. Rows 2, 3 and 4 share the same order ID."
+    - "Three."
+    - "Four. Every row is a different order."
+  answer: "Two. Rows 2, 3 and 4 share the same order ID."
+
+- ask: |-
+    Why did we design an `orders` table instead of adding `order_id`, `order_date` and `ship_date` columns to `customers`?
+  one_of:
+    - "A customer can place many orders, and their row in `customers` would only have room for one."
+    - "A table can't have more than three columns."
+    - "Dates and text can't be stored in the same table."
+    - "Every column of a worksheet needs a table of its own."
+  answer: "A customer can place many orders, and their row in `customers` would only have room for one."
+
+- ask: |-
+    In our design, what does one row of `orders` represent?
+  one_of:
+    - "One customer."
+    - "One order placed by a customer."
+    - "One product in an order."
+    - "One day of sales."
+  answer: "One order placed by a customer."
+
+- ask: |-
+    In our design, what does one row of `order_items` represent?
+  one_of:
+    - "One order."
+    - "One customer."
+    - "One line on an order: a product and the quantity bought."
+    - "One worksheet of the workbook."
+  answer: "One line on an order: a product and the quantity bought."
+
+- ask: |-
+    Here are the three rows of the **Orders** worksheet for order `US-2023-112326`. How many records do we need for this purchase?
+
+    ```text
+     Row ID |    Order ID    | Customer ID |    Product    | Quantity
+    --------+----------------+-------------+---------------+----------
+          2 | US-2023-112326 | PO-19195    | Binding combs |        2
+          3 | US-2023-112326 | PO-19195    | Labels        |        3
+          4 | US-2023-112326 | PO-19195    | Shelving      |        3
+    ```
+  one_of:
+    - "Three customers, three orders and three order items."
+    - "One customer, one order and three order items."
+    - "One customer, three orders and one order item."
+    - "One customer, one order and eight order items."
+  answer: "One customer, one order and three order items."
+
+- ask: |-
+    Here's Phillina's record in `customers`.
+
+    ```text
+     customer_id |     name      |   segment
+    -------------+---------------+-------------
+     PO-19195    | Phillina Ober | Home Office
+    ```
+
+    And here are her two orders in `orders`.
+
+    ```text
+        order_id    | customer_id | order_date | ship_date
+    ----------------+-------------+------------+------------
+     US-2023-112326 | PO-19195    | 2023-01-04 | 2023-01-08
+     US-2024-110891 | PO-19195    | 2024-11-20 | 2024-11-24
+    ```
+
+    Phillina tells us she's changed her name. How many rows do we have to update?
+  one_of:
+    - "One, in `customers`."
+    - "Two, in `orders`."
+    - "Three: one in `customers` and two in `orders`."
+    - "None. A name can't be changed."
+  answer: "One, in `customers`."
+
+- ask: |-
+    Here are Phillina's two orders. Her customer ID appears in both of them. Why do we store it in `orders`?
+
+    ```text
+        order_id    | customer_id | order_date | ship_date
+    ----------------+-------------+------------+------------
+     US-2023-112326 | PO-19195    | 2023-01-04 | 2023-01-08
+     US-2024-110891 | PO-19195    | 2024-11-20 | 2024-11-24
+    ```
+  one_of:
+    - "By mistake. Repeating an ID is data duplication."
+    - "So that each order tells us which customer placed it."
+    - "So that we don't need the `customers` table any more."
+    - "Because every order ID must contain a customer ID."
+  answer: "So that each order tells us which customer placed it."
+
+- ask: |-
+    A customer can place many orders, but each order belongs to one customer. What do we call this relationship?
+  one_of:
+    - "A one-to-one relationship."
+    - "A one-to-many relationship."
+    - "A many-to-many relationship."
+    - "A primary key."
+  answer: "A one-to-many relationship."
+
+- ask: |-
+    In this diagram, the two vertical lines next to `customers` mean **exactly one**. The circle and the three branches next to `orders` mean **zero or many**. Which statements does the diagram make?
+
+    ```mermaid
+    erDiagram
+        accTitle: One customer can place many orders
+        customers ||--o{ orders : places
+    ```
+  any_of:
+    - "Each order belongs to exactly one customer."
+    - "A customer can have no orders yet."
+    - "A customer can have many orders."
+    - "An order can belong to many customers."
+  answer: ["Each order belongs to exactly one customer.","A customer can have no orders yet.","A customer can have many orders."]
+
+- ask: |-
+    We store each fact, such as a customer's name, in one place, so that we only have to update it there. This is one of the goals of…
+  one_of:
+    - "Normalisation."
+    - "Data duplication."
+    - "Authentication."
+    - "Migration."
+  answer: "Normalisation."
+
+- ask: |-
+    Order `US-2023-167199` takes up seven rows of the Orders worksheet. Its customer, Maria Etezadi, is already in `customers`. Which records would we still have to insert?
+  one_of:
+    - "One customer, one order and seven order items."
+    - "One order and seven order items."
+    - "Seven orders and seven order items."
+    - "Seven customers, seven orders and seven order items."
+  answer: "One order and seven order items."

@@ -1,0 +1,247 @@
+- ask: |-
+    `order_items` has 10,186 rows. What does `LIMIT 3` do in this query?
+
+    ```sql
+    SELECT row_id, order_id, quantity, sales
+    FROM order_items
+    LIMIT 3;
+    ```
+  one_of:
+    - "It only shows the first three columns."
+    - "It returns three rows at most."
+    - "It deletes all the rows except three."
+    - "It shows the rows three at a time."
+  answer: "It returns three rows at most."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id |  sales
+    --------+----------
+          2 |     3.54
+        227 | 22638.48
+       1064 | 8159.952
+       4846 | 8399.976
+       5895 | 17499.95
+    ```
+
+    What can we say about the result of this query?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    LIMIT 2;
+    ```
+  one_of:
+    - "It always returns rows 2 and 227."
+    - "It returns the two rows with the smallest sales."
+    - "It returns two rows, and PostgreSQL is free to choose which ones."
+    - "It fails, because `LIMIT` requires `ORDER BY`."
+  answer: "It returns two rows, and PostgreSQL is free to choose which ones."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id |  sales
+    --------+----------
+          2 |     3.54
+        227 | 22638.48
+       1064 | 8159.952
+       4846 | 8399.976
+       5895 | 17499.95
+    ```
+
+    Which row does this query return?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    ORDER BY sales
+    LIMIT 1;
+    ```
+  one_of:
+    - "Row 2."
+    - "Row 227."
+    - "Row 4846."
+    - "Row 5895."
+  answer: "Row 2."
+
+- ask: |-
+    Unless we say otherwise, `ORDER BY` sorts from the smallest value to the largest. What is this order called?
+  one_of:
+    - "Descending order."
+    - "Alphabetical order."
+    - "Insertion order."
+    - "Ascending order."
+  answer: "Ascending order."
+
+- ask: |-
+    We want the largest values first. What do we add after the name of the column in `ORDER BY`?
+  one_of:
+    - "`LIMIT`"
+    - "`DESC`"
+    - "`ASC`"
+    - "`TOP`"
+  answer: "`DESC`"
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id |   profit
+    --------+------------
+          2 |     -5.487
+        227 | -1811.0784
+       1064 |  -1359.992
+       4846 |  1119.9968
+       5895 |   8399.976
+    ```
+
+    Finance would like the two most profitable lines. Which rows does this query return?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    ORDER BY profit DESC
+    LIMIT 2;
+    ```
+  one_of:
+    - "Rows 227 and 1064."
+    - "Rows 227 and 5895."
+    - "Rows 5895 and 4846."
+    - "Rows 2 and 1064."
+  answer: "Rows 5895 and 4846."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id |   profit
+    --------+------------
+          2 |     -5.487
+        227 | -1811.0784
+       1064 |  -1359.992
+       4846 |  1119.9968
+       5895 |   8399.976
+    ```
+
+    A line that lost money has a negative profit. Which row does this query return?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    ORDER BY profit
+    LIMIT 1;
+    ```
+  one_of:
+    - "Row 2, because `-5.487` is the smallest loss."
+    - "Row 227, because `-1811.0784` is the smallest value."
+    - "Row 5895, because it has the largest profit."
+    - "Row 1064, because it's in the middle."
+  answer: "Row 227, because `-1811.0784` is the smallest value."
+
+- ask: |-
+    PostgreSQL sorts all the rows first and only then hands us the first five. Which query has its clauses in the right order?
+  one_of:
+    - "`SELECT row_id FROM order_items LIMIT 5 ORDER BY sales DESC;`"
+    - "`SELECT row_id FROM order_items ORDER BY sales DESC LIMIT 5;`"
+    - "`SELECT row_id ORDER BY sales DESC FROM order_items LIMIT 5;`"
+    - "`LIMIT 5 SELECT row_id FROM order_items ORDER BY sales DESC;`"
+  answer: "`SELECT row_id FROM order_items ORDER BY sales DESC LIMIT 5;`"
+
+- ask: |-
+    Five orders were placed on 30 December 2026. We sort by `order_date` and nothing else. In which order do those five orders come?
+
+    ```sql
+    SELECT order_id, order_date
+    FROM orders
+    ORDER BY order_date DESC
+    LIMIT 5;
+    ```
+  one_of:
+    - "In any order. When rows share the same date, PostgreSQL is free to choose."
+    - "In the order they were inserted."
+    - "Sorted by `order_id`."
+    - "The query fails, because the dates aren't unique."
+  answer: "In any order. When rows share the same date, PostgreSQL is free to choose."
+
+- ask: |-
+    Imagine `orders` only contained these three rows.
+
+    ```text
+        order_id    | order_date
+    ----------------+------------
+     US-2026-126221 | 2026-12-30
+     US-2026-138618 | 2026-12-01
+     CA-2026-143500 | 2026-12-30
+    ```
+
+    In which order does this query return them?
+
+    ```sql
+    SELECT order_id, order_date
+    FROM orders
+    ORDER BY order_date DESC, order_id;
+    ```
+  one_of:
+    - "`CA-2026-143500`, `US-2026-126221`, `US-2026-138618`."
+    - "`US-2026-126221`, `CA-2026-143500`, `US-2026-138618`."
+    - "`US-2026-138618`, `US-2026-126221`, `CA-2026-143500`."
+    - "`US-2026-138618`, `CA-2026-143500`, `US-2026-126221`."
+  answer: "`CA-2026-143500`, `US-2026-126221`, `US-2026-138618`."
+
+- ask: |-
+    Which columns does this query sort in descending order?
+
+    ```sql
+    SELECT order_id, order_date
+    FROM orders
+    ORDER BY order_date DESC, order_id;
+    ```
+  one_of:
+    - "Both. `DESC` applies to the whole `ORDER BY` clause."
+    - "Only `order_id`. `DESC` applies to the column right after it."
+    - "Neither. `DESC` needs parentheses."
+    - "Only `order_date`. `DESC` applies to the column right before it."
+  answer: "Only `order_date`. `DESC` applies to the column right before it."
+
+- ask: |-
+    A query returns thousands of rows and `psql` shows them one page at a time. How do we return to the prompt?
+  one_of:
+    - "We type `\\q` and press Enter."
+    - "We execute `ROLLBACK;`."
+    - "We press `q`."
+    - "We close the terminal."
+  answer: "We press `q`."
+
+- ask: |-
+    We save the result of a query that returns ten rows. What does PostgreSQL respond?
+
+    ```sql
+    CREATE TABLE reports.biggest_losses AS
+    SELECT row_id, order_id, sales, profit
+    FROM order_items
+    ORDER BY profit
+    LIMIT 10;
+    ```
+  one_of:
+    - "`CREATE TABLE`"
+    - "`INSERT 0 10`"
+    - "`SELECT 10`"
+    - "`COPY 10`"
+  answer: "`SELECT 10`"
+
+- ask: |-
+    What does this statement do?
+
+    ```sql
+    DROP TABLE reports.biggest_losses;
+    ```
+  one_of:
+    - "It deletes the rows of the table and keeps the empty table."
+    - "It deletes the `reports` schema."
+    - "It removes the table from the result of the next query."
+    - "It deletes the table and everything in it."
+  answer: "It deletes the table and everything in it."

@@ -1,0 +1,288 @@
+- ask: |-
+    What does `DISTINCT` do in this query?
+
+    ```sql
+    SELECT COUNT(DISTINCT order_id) FROM staging.orders;
+    ```
+  one_of:
+    - "It counts every row of the table."
+    - "It counts each different order ID just once."
+    - "It deletes the repeated order IDs."
+    - "It sorts the order IDs."
+  answer: "It counts each different order ID just once."
+
+- ask: |-
+    Imagine `staging.orders` only contained these seven rows.
+
+    ```text
+     row_id |    order_id    | customer_id | customer_name
+    --------+----------------+-------------+---------------
+          2 | US-2023-112326 | PO-19195    | Phillina Ober
+          3 | US-2023-112326 | PO-19195    | Phillina Ober
+          4 | US-2023-112326 | PO-19195    | Phillina Ober
+       5010 | CA-2025-121465 | HO-15234    | Harry Olson
+       5011 | CA-2025-121465 | HO-15233    | Harry Olson
+       5012 | CA-2025-121465 | HO-15232    | Harry Olson
+       5013 | CA-2025-121465 | HO-15231    | Harry Olson
+    ```
+
+    What does this query return?
+
+    ```sql
+    SELECT COUNT(*) FROM staging.orders;
+    ```
+  one_of:
+    - "`2`"
+    - "`5`"
+    - "`7`"
+    - "`4`"
+  answer: "`7`"
+
+- ask: |-
+    Imagine `staging.orders` only contained these seven rows.
+
+    ```text
+     row_id |    order_id    | customer_id | customer_name
+    --------+----------------+-------------+---------------
+          2 | US-2023-112326 | PO-19195    | Phillina Ober
+          3 | US-2023-112326 | PO-19195    | Phillina Ober
+          4 | US-2023-112326 | PO-19195    | Phillina Ober
+       5010 | CA-2025-121465 | HO-15234    | Harry Olson
+       5011 | CA-2025-121465 | HO-15233    | Harry Olson
+       5012 | CA-2025-121465 | HO-15232    | Harry Olson
+       5013 | CA-2025-121465 | HO-15231    | Harry Olson
+    ```
+
+    What does this query return?
+
+    ```sql
+    SELECT COUNT(DISTINCT order_id) FROM staging.orders;
+    ```
+  one_of:
+    - "`2`"
+    - "`5`"
+    - "`7`"
+    - "`4`"
+  answer: "`2`"
+
+- ask: |-
+    Imagine `staging.orders` only contained these seven rows.
+
+    ```text
+     row_id |    order_id    | customer_id | customer_name
+    --------+----------------+-------------+---------------
+          2 | US-2023-112326 | PO-19195    | Phillina Ober
+          3 | US-2023-112326 | PO-19195    | Phillina Ober
+          4 | US-2023-112326 | PO-19195    | Phillina Ober
+       5010 | CA-2025-121465 | HO-15234    | Harry Olson
+       5011 | CA-2025-121465 | HO-15233    | Harry Olson
+       5012 | CA-2025-121465 | HO-15232    | Harry Olson
+       5013 | CA-2025-121465 | HO-15231    | Harry Olson
+    ```
+
+    What does this query return?
+
+    ```sql
+    SELECT COUNT(DISTINCT customer_id) FROM staging.orders;
+    ```
+  one_of:
+    - "`2`"
+    - "`5`"
+    - "`7`"
+    - "`4`"
+  answer: "`5`"
+
+- ask: |-
+    What does `GROUP BY order_id` do in this query?
+
+    ```sql
+    SELECT order_id, COUNT(DISTINCT customer_id) AS customers
+    FROM staging.orders
+    GROUP BY order_id;
+    ```
+  one_of:
+    - "It sorts the rows by order ID."
+    - "It deletes the orders that appear more than once."
+    - "It only keeps the first row of each order."
+    - "It puts the rows that belong to the same order together, so we get one group per order."
+  answer: "It puts the rows that belong to the same order together, so we get one group per order."
+
+- ask: |-
+    Imagine `staging.orders` only contained these seven rows.
+
+    ```text
+     row_id |    order_id    | customer_id | customer_name
+    --------+----------------+-------------+---------------
+          2 | US-2023-112326 | PO-19195    | Phillina Ober
+          3 | US-2023-112326 | PO-19195    | Phillina Ober
+          4 | US-2023-112326 | PO-19195    | Phillina Ober
+       5010 | CA-2025-121465 | HO-15234    | Harry Olson
+       5011 | CA-2025-121465 | HO-15233    | Harry Olson
+       5012 | CA-2025-121465 | HO-15232    | Harry Olson
+       5013 | CA-2025-121465 | HO-15231    | Harry Olson
+    ```
+
+    What does this query return?
+
+    ```sql
+    SELECT order_id, COUNT(DISTINCT customer_id) AS customers
+    FROM staging.orders
+    GROUP BY order_id;
+    ```
+  one_of:
+    - "One row for each of the seven rows."
+    - "Two rows: `US-2023-112326` with 1 customer and `CA-2025-121465` with 4."
+    - "Two rows: `US-2023-112326` with 3 customers and `CA-2025-121465` with 4."
+    - "One row with the number 5."
+  answer: "Two rows: `US-2023-112326` with 1 customer and `CA-2025-121465` with 4."
+
+- ask: |-
+    Imagine `staging.orders` only contained these seven rows.
+
+    ```text
+     row_id |    order_id    | customer_id | customer_name
+    --------+----------------+-------------+---------------
+          2 | US-2023-112326 | PO-19195    | Phillina Ober
+          3 | US-2023-112326 | PO-19195    | Phillina Ober
+          4 | US-2023-112326 | PO-19195    | Phillina Ober
+       5010 | CA-2025-121465 | HO-15234    | Harry Olson
+       5011 | CA-2025-121465 | HO-15233    | Harry Olson
+       5012 | CA-2025-121465 | HO-15232    | Harry Olson
+       5013 | CA-2025-121465 | HO-15231    | Harry Olson
+    ```
+
+    This time we've added a `HAVING` clause. What does the query return?
+
+    ```sql
+    SELECT order_id, COUNT(DISTINCT customer_id) AS customers
+    FROM staging.orders
+    GROUP BY order_id
+    HAVING COUNT(DISTINCT customer_id) > 1;
+    ```
+  one_of:
+    - "Both orders."
+    - "Only `US-2023-112326`."
+    - "Only `CA-2025-121465`, the order with more than one customer ID."
+    - "No rows."
+  answer: "Only `CA-2025-121465`, the order with more than one customer ID."
+
+- ask: |-
+    What does this query tell us?
+
+    ```sql
+    SELECT order_id
+    FROM staging.orders
+    GROUP BY order_id
+    HAVING COUNT(DISTINCT customer_id) > 1;
+    ```
+  one_of:
+    - "Which orders have more than one customer ID."
+    - "Which customers placed more than one order."
+    - "Which orders contain more than one product."
+    - "Which customer names appear more than once."
+  answer: "Which orders have more than one customer ID."
+
+- ask: |-
+    What's the difference between `WHERE` and `HAVING`?
+  one_of:
+    - "`WHERE` filters individual rows. `HAVING` filters groups."
+    - "`WHERE` filters groups. `HAVING` filters individual rows."
+    - "None. They're two names for the same clause."
+    - "`WHERE` is for text and `HAVING` is for numbers."
+  answer: "`WHERE` filters individual rows. `HAVING` filters groups."
+
+- ask: |-
+    Imagine `staging.orders` only contained these seven rows.
+
+    ```text
+     row_id |    order_id    | customer_id | customer_name
+    --------+----------------+-------------+---------------
+          2 | US-2023-112326 | PO-19195    | Phillina Ober
+          3 | US-2023-112326 | PO-19195    | Phillina Ober
+          4 | US-2023-112326 | PO-19195    | Phillina Ober
+       5010 | CA-2025-121465 | HO-15234    | Harry Olson
+       5011 | CA-2025-121465 | HO-15233    | Harry Olson
+       5012 | CA-2025-121465 | HO-15232    | Harry Olson
+       5013 | CA-2025-121465 | HO-15231    | Harry Olson
+    ```
+
+    This time we count customer names instead of customer IDs. What does the query return?
+
+    ```sql
+    SELECT order_id, COUNT(DISTINCT customer_name) AS customers
+    FROM staging.orders
+    GROUP BY order_id
+    HAVING COUNT(DISTINCT customer_name) > 1;
+    ```
+  one_of:
+    - "Only `CA-2025-121465`."
+    - "Both orders."
+    - "No rows. Every row of each order has the same customer name, so we'd miss the four Harry Olsons."
+    - "Only `US-2023-112326`."
+  answer: "No rows. Every row of each order has the same customer name, so we'd miss the four Harry Olsons."
+
+- ask: |-
+    Here are the four rows of the order `CA-2025-121465`. What would happen if we migrated the order with the first customer ID, `HO-15234`?
+
+    ```text
+     row_id | customer_id | customer_name
+    --------+-------------+---------------
+       5010 | HO-15234    | Harry Olson
+       5011 | HO-15233    | Harry Olson
+       5012 | HO-15232    | Harry Olson
+       5013 | HO-15231    | Harry Olson
+    ```
+  one_of:
+    - "The foreign key would reject it."
+    - "PostgreSQL would pick the right Harry for us."
+    - "The order would be stored four times."
+    - "The foreign key would accept it, but we might store the wrong customer."
+  answer: "The foreign key would accept it, but we might store the wrong customer."
+
+- ask: |-
+    What does this statement do?
+
+    ```sql
+    CREATE TABLE staging.orders_to_review AS
+    SELECT order_id
+    FROM staging.orders
+    GROUP BY order_id
+    HAVING COUNT(DISTINCT customer_id) > 1;
+    ```
+  one_of:
+    - "It creates an empty table called `staging.orders_to_review`."
+    - "It deletes the orders that need reviewing from `staging.orders`."
+    - "It renames `staging.orders`."
+    - "It creates a table and populates it with the rows returned by the query."
+  answer: "It creates a table and populates it with the rows returned by the query."
+
+- ask: |-
+    We create a table with `CREATE TABLE … AS` and PostgreSQL responds like this. What does it mean?
+
+    ```text
+    SELECT 2
+    ```
+  one_of:
+    - "The new table has two columns."
+    - "The new table was populated with two rows."
+    - "Two tables were created."
+    - "The statement failed twice."
+  answer: "The new table was populated with two rows."
+
+- ask: |-
+    We've saved the IDs of two orders in `staging.orders_to_review`. Those two orders take up eight lines of `staging.orders`. What happened to the eight lines?
+  one_of:
+    - "They were moved to `staging.orders_to_review`."
+    - "They were deleted."
+    - "Nothing. They're still in `staging.orders`."
+    - "Their customer IDs were set to `NULL`."
+  answer: "Nothing. They're still in `staging.orders`."
+
+- ask: |-
+    `staging.orders_to_review` holds the result of a query we ran today. Tomorrow, someone corrects the customer IDs in `staging.orders`. Does our list update itself?
+  one_of:
+    - "Yes. The table runs its query again every time we read it."
+    - "No. It's a snapshot of what we found, so we'd have to review the list again."
+    - "Yes, but only after we exit `psql`."
+    - "No. A table can never be changed once it's created."
+  answer: "No. It's a snapshot of what we found, so we'd have to review the list again."

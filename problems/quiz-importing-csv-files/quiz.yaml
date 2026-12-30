@@ -1,0 +1,176 @@
+- ask: |-
+    We typed two commands in the Linux terminal before connecting to PostgreSQL. What do `ls` and `cat` do?
+
+    ```bash
+    ls data
+    cat data/people.csv
+    ```
+  one_of:
+    - "`ls` lists the contents of a directory and `cat` displays the contents of a file."
+    - "`ls` displays the contents of a file and `cat` lists the contents of a directory."
+    - "`ls` imports a file and `cat` deletes it."
+    - "Both connect to PostgreSQL."
+  answer: "`ls` lists the contents of a directory and `cat` displays the contents of a file."
+
+- ask: |-
+    What does this statement do?
+
+    ```sql
+    CREATE SCHEMA staging;
+    ```
+  one_of:
+    - "It creates a table called `staging`."
+    - "It creates a schema called `staging`, where we can create tables."
+    - "It creates a database called `staging`."
+    - "It imports a file called `staging`."
+  answer: "It creates a schema called `staging`, where we can create tables."
+
+- ask: |-
+    Which statement creates a table called `people` inside the `staging` schema?
+  one_of:
+    - "`CREATE TABLE people.staging (…);`"
+    - "`CREATE TABLE staging.people (…);`"
+    - "`CREATE SCHEMA staging.people (…);`"
+    - "`CREATE TABLE people (…);`"
+  answer: "`CREATE TABLE staging.people (…);`"
+
+- ask: |-
+    Which statements about this command are correct?
+
+    ```text
+    \copy staging.people FROM 'data/people.csv' WITH (FORMAT csv, HEADER MATCH)
+    ```
+  any_of:
+    - "It creates the table if it doesn't exist."
+    - "The `psql` client reads the file and sends the data to PostgreSQL."
+    - "`HEADER MATCH` checks that the names in the header match the table's column names, in the same order."
+    - "The header is inserted as another regional manager."
+  answer: ["The `psql` client reads the file and sends the data to PostgreSQL.","`HEADER MATCH` checks that the names in the header match the table's column names, in the same order."]
+
+- ask: |-
+    Which part of this command tells the client where to find our file?
+
+    ```text
+    \copy staging.people FROM 'data/people.csv' WITH (FORMAT csv, HEADER MATCH)
+    ```
+  one_of:
+    - "`staging.people`"
+    - "`FROM 'data/people.csv'`"
+    - "`FORMAT csv`"
+    - "`HEADER MATCH`"
+  answer: "`FROM 'data/people.csv'`"
+
+- ask: |-
+    In this command, what is `staging.people`?
+
+    ```text
+    \copy staging.people FROM 'data/people.csv' WITH (FORMAT csv, HEADER MATCH)
+    ```
+  one_of:
+    - "The file we're reading."
+    - "The user who runs the import."
+    - "The table we're going to populate."
+    - "The name of the database."
+  answer: "The table we're going to populate."
+
+- ask: |-
+    `\copy` starts with a backslash. What kind of command is it?
+  one_of:
+    - "A SQL statement, like `SELECT`. It needs a semicolon at the end."
+    - "A Linux command, like `ls`."
+    - "A constraint."
+    - "A psql command, like `\\d` and `\\conninfo`. It doesn't need a semicolon at the end."
+  answer: "A psql command, like `\\d` and `\\conninfo`. It doesn't need a semicolon at the end."
+
+- ask: |-
+    We import a file and `psql` responds like this. What does the `4` mean?
+
+    ```text
+    COPY 4
+    ```
+  one_of:
+    - "The file has four columns."
+    - "Four rows were imported."
+    - "The import took four seconds."
+    - "Four errors occurred."
+  answer: "Four rows were imported."
+
+- ask: |-
+    The columns of `staging.people` are called `regional_manager` and `region`. The header of this file says `manager` instead of `regional_manager`. What happens when we import it with `HEADER MATCH`?
+
+    ```csv
+    manager,region
+    Sadie Pawthorne,West
+    ```
+  one_of:
+    - "The import fails and no rows are imported."
+    - "The row is imported and the column is renamed to `manager`."
+    - "The header is imported as a regional manager."
+    - "The row is imported with a missing regional manager."
+  answer: "The import fails and no rows are imported."
+
+- ask: |-
+    Here are three lines of `orders.csv`. Why did we choose `row_id`, and not `order_id`, as the primary key of `staging.orders`?
+
+    ```text
+     row_id |    order_id    |                product_name
+    --------+----------------+--------------------------------------------
+          2 | US-2023-112326 | GBC Standard Plastic Binding Systems Combs
+          3 | US-2023-112326 | Avery 508
+          4 | US-2023-112326 | SAFCO Boltless Steel Shelving
+    ```
+  one_of:
+    - "Because a primary key must be a number."
+    - "Because `order_id` contains `NULL` values."
+    - "Because the same order ID appears on several lines, and every line has a different row ID."
+    - "Because `row_id` is the first column of the file."
+  answer: "Because the same order ID appears on several lines, and every line has a different row ID."
+
+- ask: |-
+    Most postal codes in the file look like `60540`, but Toronto's is `M7A`. Why did we define `postal_code` as `TEXT` and not as `INTEGER`?
+  one_of:
+    - "Because `INTEGER` can't store five digits."
+    - "Because `TEXT` columns are imported faster."
+    - "Because CSV files can only contain text."
+    - "Because a value such as `M7A` isn't a number."
+  answer: "Because a value such as `M7A` isn't a number."
+
+- ask: |-
+    `region` is the primary key of `staging.people`, and we've already imported `people.csv`. What happens if we import the same file a second time?
+  one_of:
+    - "The import fails, because the four regions are already in the table."
+    - "The four regional managers are stored twice."
+    - "The new rows replace the old ones."
+    - "Nothing. PostgreSQL remembers which files it has imported."
+  answer: "The import fails, because the four regions are already in the table."
+
+- ask: |-
+    We execute `BEGIN;`, create the `staging` schema and its tables, and import two files. The third import fails, so we execute `ROLLBACK;`. What's left?
+  one_of:
+    - "The schema and the tables, without any rows."
+    - "The schema, the tables and the rows of the first two files."
+    - "Nothing. The schema, the tables and the imported rows are all undone."
+    - "Only the rows of the first file."
+  answer: "Nothing. The schema, the tables and the imported rows are all undone."
+
+- ask: |-
+    `public.orders` contains four orders. We import the 10,194 lines of `orders.csv` into `staging.orders`. How many rows does `public.orders` have now?
+  one_of:
+    - "Four. We imported the file into a different table."
+    - "10,194."
+    - "10,198."
+    - "None. The import replaced them."
+  answer: "Four. We imported the file into a different table."
+
+- ask: |-
+    We imported 10,194 lines into `staging.orders`, which has 21 columns. What does this query return?
+
+    ```sql
+    SELECT COUNT(*) FROM staging.orders;
+    ```
+  one_of:
+    - "`21`, the number of columns."
+    - "`10194`, the number of rows."
+    - "Every row of the table."
+    - "`1`, because there's one table."
+  answer: "`10194`, the number of rows."

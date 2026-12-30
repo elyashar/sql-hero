@@ -1,0 +1,143 @@
+- ask: "Where does Superstore currently keep its data?"
+  one_of:
+    - "In a relational database."
+    - "In Excel worksheets."
+    - "In a PostgreSQL server."
+    - "On paper."
+  answer: "In Excel worksheets."
+
+- ask: "Why is Superstore migrating its data from Excel to a relational database?"
+  one_of:
+    - "Excel cannot store numbers."
+    - "To reduce data duplication and improve data consistency."
+    - "SQL requires Excel to be installed."
+    - "Relational databases automatically generate sales reports."
+  answer: "To reduce data duplication and improve data consistency."
+
+- ask: |-
+    Here are the first four rows of the **Orders** worksheet. How can we tell that the last three rows belong to the same order?
+
+    ```text
+        Order ID    | Order Date | Customer Name | Sub-Category | Quantity
+    ----------------+------------+---------------+--------------+----------
+     US-2023-103800 | 3 Jan 2023 | Darren Powers | Paper        |        2
+     US-2023-112326 | 4 Jan 2023 | Phillina Ober | Binders      |        2
+     US-2023-112326 | 4 Jan 2023 | Phillina Ober | Labels       |        3
+     US-2023-112326 | 4 Jan 2023 | Phillina Ober | Storage      |        3
+    ```
+  one_of:
+    - "They have the same order ID."
+    - "They have the same quantity."
+    - "They have the same sub-category."
+    - "They come one after another."
+  answer: "They have the same order ID."
+
+- ask: |-
+    Each product in an order gets its own row. How many orders were placed on 4 January 2023?
+
+    ```text
+        Order ID    | Order Date | Customer Name | Sub-Category | Quantity
+    ----------------+------------+---------------+--------------+----------
+     US-2023-103800 | 3 Jan 2023 | Darren Powers | Paper        |        2
+     US-2023-112326 | 4 Jan 2023 | Phillina Ober | Binders      |        2
+     US-2023-112326 | 4 Jan 2023 | Phillina Ober | Labels       |        3
+     US-2023-112326 | 4 Jan 2023 | Phillina Ober | Storage      |        3
+    ```
+  one_of:
+    - "Four."
+    - "Three."
+    - "Two."
+    - "One."
+  answer: "One."
+
+- ask: |-
+    Phillina's order ID, the date of her order and her name are stored three times. What do we call this?
+
+    ```text
+        Order ID    | Order Date | Customer Name | Sub-Category
+    ----------------+------------+---------------+--------------
+     US-2023-112326 | 4 Jan 2023 | Phillina Ober | Binders
+     US-2023-112326 | 4 Jan 2023 | Phillina Ober | Labels
+     US-2023-112326 | 4 Jan 2023 | Phillina Ober | Storage
+    ```
+  one_of:
+    - "Data migration."
+    - "Data duplication."
+    - "A relationship."
+    - "A relational database."
+  answer: "Data duplication."
+
+- ask: "Which problems are we trying to solve by migrating Superstore's data to an SQL database?"
+  any_of:
+    - "Data duplication."
+    - "Excel can't store dates."
+    - "Inconsistent information about the same customer."
+    - "Superstore sells too many products."
+  answer: ["Data duplication.","Inconsistent information about the same customer."]
+
+- ask: "What does SQL use to organise data and avoid data duplication?"
+  one_of:
+    - "Tables."
+    - "Chairs."
+    - "Worksheets."
+    - "Rows."
+  answer: "Tables."
+
+- ask: "What does relational mean in a relational database?"
+  one_of:
+    - "Every customer must be related to another customer."
+    - "The data is stored in one big table."
+    - "The data is organised into tables that can be connected to one another."
+    - "Only people who work together can use it."
+  answer: "The data is organised into tables that can be connected to one another."
+
+- ask: |-
+    Here's a table with some of Superstore's products. How many rows and columns does it have?
+
+    ```text
+     product_id |      name      |    category     | price
+    ------------+----------------+-----------------+--------
+              1 | Office Chair   | Furniture       | 149.99
+              2 | Wireless Mouse | Technology      |  24.99
+              3 | Notebook       | Office Supplies |   4.50
+    ```
+  one_of:
+    - "4 rows, 3 columns"
+    - "4 rows, 4 columns"
+    - "3 rows, 4 columns"
+    - "3 rows, 3 columns"
+  answer: "3 rows, 4 columns"
+
+- ask: |-
+    What does each row of this table represent?
+
+    ```text
+     product_id |      name      |    category     | price
+    ------------+----------------+-----------------+--------
+              1 | Office Chair   | Furniture       | 149.99
+              2 | Wireless Mouse | Technology      |  24.99
+              3 | Notebook       | Office Supplies |   4.50
+    ```
+  one_of:
+    - "One category."
+    - "One product."
+    - "One order."
+    - "One price."
+  answer: "One product."
+
+- ask: |-
+    What's the price of the product with `product_id` 3?
+
+    ```text
+     product_id |      name      |    category     | price
+    ------------+----------------+-----------------+--------
+              1 | Office Chair   | Furniture       | 149.99
+              2 | Wireless Mouse | Technology      |  24.99
+              3 | Notebook       | Office Supplies |   4.50
+    ```
+  one_of:
+    - "`3`"
+    - "`149.99`"
+    - "`24.99`"
+    - "`4.50`"
+  answer: "`4.50`"

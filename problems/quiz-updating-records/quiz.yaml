@@ -1,0 +1,211 @@
+- ask: |-
+    Lycoris is already in our table and `customer_id` is the primary key.
+
+    ```text
+     customer_id |       name       | segment
+    -------------+------------------+---------
+     LS-17230    | Lycoris Saunders | [NULL]
+    ```
+
+    Sales confirms that she belongs to Consumer. What would happen if we tried to fix her record with an `INSERT`?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('LS-17230', 'Lycoris Saunders', 'Consumer');
+    ```
+  one_of:
+    - "Her segment would change to Consumer."
+    - "We'd have two records for Lycoris."
+    - "PostgreSQL would reject the row because her customer ID already exists. To modify a record, we use `UPDATE`."
+    - "PostgreSQL would delete her old record first."
+  answer: "PostgreSQL would reject the row because her customer ID already exists. To modify a record, we use `UPDATE`."
+
+- ask: |-
+    Which clause of this statement says which column changes and what its new value is?
+
+    ```sql
+    UPDATE customers
+    SET segment = 'Corporate'
+    WHERE customer_id = 'ME-17320';
+    ```
+  one_of:
+    - "The `UPDATE` clause."
+    - "The `SET` clause."
+    - "The `WHERE` clause."
+    - "The `VALUES` clause."
+  answer: "The `SET` clause."
+
+- ask: |-
+    Our table contains these five customers.
+
+    ```text
+     customer_id |       name       |   segment
+    -------------+------------------+-------------
+     DP-13000    | Darren Powers    | Consumer
+     PO-19195    | Phillina Ober    | Home Office
+     ME-17320    | Maria Etezadi    | Home Office
+     JO-15145    | Jack O'Briant    | Corporate
+     LS-17230    | Lycoris Saunders | [NULL]
+    ```
+
+    Maria has moved to the Corporate segment. Which statement changes her record and nobody else's?
+  one_of:
+    - "`UPDATE customers SET segment = 'Corporate';`"
+    - "`UPDATE customers SET segment = 'Corporate' WHERE segment = 'Home Office';`"
+    - "`UPDATE customers SET segment = 'Corporate' WHERE customer_id = 'ME-17320';`"
+    - "`INSERT INTO customers (segment) VALUES ('Corporate');`"
+  answer: "`UPDATE customers SET segment = 'Corporate' WHERE customer_id = 'ME-17320';`"
+
+- ask: |-
+    Why should we choose the record to update using `WHERE customer_id = 'ME-17320'` rather than `WHERE name = 'Maria Etezadi'`?
+  one_of:
+    - "A `WHERE` clause can't compare names."
+    - "`UPDATE` only accepts conditions that use the primary key."
+    - "Our primary key guarantees that the ID matches at most one customer. Nothing prevents two customers from sharing a name."
+    - "A condition can't contain a string with a space in it."
+  answer: "Our primary key guarantees that the ID matches at most one customer. Nothing prevents two customers from sharing a name."
+
+- ask: |-
+    We're about to execute this statement. Which query would show us exactly the rows it's going to change?
+
+    ```sql
+    UPDATE customers
+    SET segment = 'Corporate'
+    WHERE segment = 'Home Office';
+    ```
+  one_of:
+    - "`SELECT * FROM customers WHERE segment = 'Home Office';`"
+    - "`SELECT * FROM customers WHERE segment = 'Corporate';`"
+    - "`SELECT * FROM customers;`"
+    - "`SELECT * FROM customers WHERE segment IS NOT NULL;`"
+  answer: "`SELECT * FROM customers WHERE segment = 'Home Office';`"
+
+- ask: |-
+    Our table contains these five customers.
+
+    ```text
+     customer_id |       name       |   segment
+    -------------+------------------+-------------
+     DP-13000    | Darren Powers    | Consumer
+     PO-19195    | Phillina Ober    | Home Office
+     ME-17320    | Maria Etezadi    | Home Office
+     JO-15145    | Jack O'Briant    | Corporate
+     LS-17230    | Lycoris Saunders | [NULL]
+    ```
+
+    What would PostgreSQL respond to this statement?
+
+    ```sql
+    UPDATE customers
+    SET segment = 'Corporate'
+    WHERE segment = 'Home Office';
+    ```
+  one_of:
+    - "`UPDATE 1`"
+    - "`UPDATE 2`"
+    - "`UPDATE 5`"
+    - "`UPDATE 0`"
+  answer: "`UPDATE 2`"
+
+- ask: |-
+    Our table contains these five customers.
+
+    ```text
+     customer_id |       name       |   segment
+    -------------+------------------+-------------
+     DP-13000    | Darren Powers    | Consumer
+     PO-19195    | Phillina Ober    | Home Office
+     ME-17320    | Maria Etezadi    | Home Office
+     JO-15145    | Jack O'Briant    | Corporate
+     LS-17230    | Lycoris Saunders | [NULL]
+    ```
+
+    We meant to change one customer's segment and forgot the `WHERE` clause. What would happen?
+
+    ```sql
+    UPDATE customers
+    SET segment = 'Consumer';
+    ```
+  one_of:
+    - "Only Lycoris would be updated, because her segment is missing."
+    - "PostgreSQL would reject the statement because the `WHERE` clause is missing."
+    - "PostgreSQL would ask us which customers we'd like to update."
+    - "All five customers would belong to the Consumer segment."
+  answer: "All five customers would belong to the Consumer segment."
+
+- ask: |-
+    Our `CHECK` constraint only accepts `Consumer`, `Corporate` or `Home Office` as a segment. What would happen if we executed this statement on a table with five customers?
+
+    ```sql
+    UPDATE customers
+    SET segment = 'Retail';
+    ```
+  one_of:
+    - "All five customers would move to a new segment called Retail."
+    - "Only the customers with a missing segment would be updated."
+    - "PostgreSQL would ask us which customers we'd like to update."
+    - "PostgreSQL would reject the statement and nobody's segment would change."
+  answer: "PostgreSQL would reject the statement and nobody's segment would change."
+
+- ask: |-
+    Our table contains these five customers.
+
+    ```text
+     customer_id |       name       |   segment
+    -------------+------------------+-------------
+     DP-13000    | Darren Powers    | Consumer
+     PO-19195    | Phillina Ober    | Home Office
+     ME-17320    | Maria Etezadi    | Home Office
+     JO-15145    | Jack O'Briant    | Corporate
+     LS-17230    | Lycoris Saunders | [NULL]
+    ```
+
+    Sales has confirmed that every customer without a segment belongs to Consumer. What would PostgreSQL respond to this statement?
+
+    ```sql
+    UPDATE customers
+    SET segment = 'Consumer'
+    WHERE segment = NULL;
+    ```
+  one_of:
+    - "`UPDATE 1`"
+    - "`UPDATE 0`"
+    - "`UPDATE 5`"
+    - "A syntax error."
+  answer: "`UPDATE 0`"
+
+- ask: |-
+    Sales believes that Jack's segment is wrong and would like us to leave it unassigned for now. A segment must be `Consumer`, `Corporate` or `Home Office`. It can also be missing. Which statement would do that?
+  one_of:
+    - "`UPDATE customers SET segment IS NULL WHERE customer_id = 'JO-15145';`"
+    - "`UPDATE customers SET segment = 'NULL' WHERE customer_id = 'JO-15145';`"
+    - "`UPDATE customers SET segment = NULL WHERE customer_id = 'JO-15145';`"
+    - "`UPDATE customers SET segment = '' WHERE customer_id = 'JO-15145';`"
+  answer: "`UPDATE customers SET segment = NULL WHERE customer_id = 'JO-15145';`"
+
+- ask: |-
+    Our table contains these five customers.
+
+    ```text
+     customer_id |       name       |   segment
+    -------------+------------------+-------------
+     DP-13000    | Darren Powers    | Consumer
+     PO-19195    | Phillina Ober    | Home Office
+     ME-17320    | Maria Etezadi    | Home Office
+     JO-15145    | Jack O'Briant    | Corporate
+     LS-17230    | Lycoris Saunders | [NULL]
+    ```
+
+    Which statements are true after executing this update?
+
+    ```sql
+    UPDATE customers
+    SET segment = 'Consumer'
+    WHERE customer_id IN ('DP-13000', 'LS-17230');
+    ```
+  any_of:
+    - "PostgreSQL responds with `UPDATE 2`."
+    - "PostgreSQL responds with `UPDATE 1`, because Darren already belonged to Consumer."
+    - "Lycoris now belongs to the Consumer segment."
+    - "A query using `WHERE segment IS NULL` no longer finds anyone."
+  answer: ["PostgreSQL responds with `UPDATE 2`.","Lycoris now belongs to the Consumer segment.","A query using `WHERE segment IS NULL` no longer finds anyone."]

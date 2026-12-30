@@ -1,0 +1,165 @@
+- ask: |-
+    What does CSV stand for?
+  one_of:
+    - "Column-Sorted Values."
+    - "Comma-Separated Values."
+    - "Copied Spreadsheet Version."
+    - "Compressed SQL Values."
+  answer: "Comma-Separated Values."
+
+- ask: |-
+    What do we call the first line of this CSV file?
+
+    ```csv
+    regional_manager,region
+    Sadie Pawthorne,West
+    Chuck Magee,East
+    Roxanne Rodriguez,Central
+    Fred Suzuki,South
+    ```
+  one_of:
+    - "The header. It contains the column names."
+    - "The primary key."
+    - "The delimiter."
+    - "The first record."
+  answer: "The header. It contains the column names."
+
+- ask: |-
+    How many records does this CSV file contain?
+
+    ```csv
+    regional_manager,region
+    Sadie Pawthorne,West
+    Chuck Magee,East
+    Roxanne Rodriguez,Central
+    Fred Suzuki,South
+    ```
+  one_of:
+    - "Two, one for each column."
+    - "Four. The first line is the header."
+    - "Five, one for each line."
+    - "Ten, one for each value."
+  answer: "Four. The first line is the header."
+
+- ask: |-
+    The name of this chair contains a comma, and we haven't enclosed it in quotation marks. How many values would a programme find in the second line?
+
+    ```csv
+    product_code,product_name
+    FUR-CH-10002880,Global High-Back Leather Tilter, Burgundy
+    ```
+  one_of:
+    - "One."
+    - "Two."
+    - "Three."
+    - "Four."
+  answer: "Three."
+
+- ask: |-
+    This time the name of the chair is enclosed in double quotation marks. How many values does the second line contain?
+
+    ```csv
+    product_code,product_name
+    FUR-CH-10002880,"Global High-Back Leather Tilter, Burgundy"
+    ```
+  one_of:
+    - "One."
+    - "Two. The comma inside the quotation marks is part of the name."
+    - "Three."
+    - "Four."
+  answer: "Two. The comma inside the quotation marks is part of the name."
+
+- ask: |-
+    In a CSV file, we enclose a value that contains a comma in double quotation marks. Which quotation marks do we use around a string in a SQL statement?
+  one_of:
+    - "Double quotation marks, as in `\"Avery 508\"`."
+    - "Single quotation marks, as in `'Avery 508'`."
+    - "Either. PostgreSQL treats them the same."
+    - "None. Strings don't need quotation marks."
+  answer: "Single quotation marks, as in `'Avery 508'`."
+
+- ask: |-
+    Superstore's workbook has three worksheets: Orders, People and Returns. How many CSV files do we need for them?
+  one_of:
+    - "One. A CSV file holds a whole workbook."
+    - "Two."
+    - "Three. A CSV file can only hold one table."
+    - "Twenty-one, one for each column."
+  answer: "Three. A CSV file can only hold one table."
+
+- ask: |-
+    What is UTF-8?
+  one_of:
+    - "A version of Excel."
+    - "A type of CSV file that uses semicolons."
+    - "A PostgreSQL data type for long text."
+    - "A character encoding: a set of rules for storing text as numbers."
+  answer: "A character encoding: a set of rules for storing text as numbers."
+
+- ask: |-
+    Excel writes a file using UTF-8, and the programme reading it assumes a different encoding. What might happen to the surname `Häberlin`?
+  one_of:
+    - "It might be displayed as `HÃ¤berlin`."
+    - "Nothing. Every encoding stores text in the same way."
+    - "It would be translated into English."
+    - "The whole file would be empty."
+  answer: "It might be displayed as `HÃ¤berlin`."
+
+- ask: |-
+    What do we call the character that separates the values of a CSV file?
+  one_of:
+    - "The header."
+    - "The delimiter."
+    - "The encoding."
+    - "The alias."
+  answer: "The delimiter."
+
+- ask: |-
+    Here are the first two lines of a CSV file exported with different regional settings. Which character is the delimiter, and what's the sales amount?
+
+    ```csv
+    Row ID;Sales
+    2;3,54
+    ```
+  one_of:
+    - "The comma. The sales amount is 54."
+    - "The semicolon. The sales amount is 354."
+    - "The space. The sales amount is 2."
+    - "The semicolon. The sales amount is 3.54, written with a decimal comma."
+  answer: "The semicolon. The sales amount is 3.54, written with a decimal comma."
+
+- ask: |-
+    Our `orders` table has four columns and one row per order. The file `orders.csv` has 21 columns, and Phillina's first order takes up three of its lines. Why can't we import the file straight into `orders`?
+  any_of:
+    - "The file has more columns than the table."
+    - "The same order appears on several lines, and the primary key only lets us store it once."
+    - "PostgreSQL can't read CSV files."
+    - "A table that already contains rows can't receive any more."
+  answer: ["The file has more columns than the table.","The same order appears on several lines, and the primary key only lets us store it once."]
+
+- ask: |-
+    We import the three files into a separate place, where we can check the data before adding it to our tables. What is such a place often called?
+  one_of:
+    - "A staging area."
+    - "A primary key."
+    - "A worksheet."
+    - "A character encoding."
+  answer: "A staging area."
+
+- ask: |-
+    `staging.orders` and `public.orders` are two different tables in our `superstore` database. What are `staging` and `public`?
+  one_of:
+    - "Users."
+    - "Databases."
+    - "Schemas."
+    - "Columns."
+  answer: "Schemas."
+
+- ask: |-
+    What does one row represent in each of our two `orders` tables?
+  one_of:
+    - "`staging.orders` has one row per order. `public.orders` has one row per line of the file."
+    - "Both have one row per customer."
+    - "Both have one row per line of the file."
+    - "`staging.orders` has one row per line of the file. `public.orders` has one row per order."
+  answer: "`staging.orders` has one row per line of the file. `public.orders` has one row per order."

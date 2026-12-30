@@ -4,7 +4,7 @@ A **database** is an organised collection of data that makes it possible to stor
 
 <p align="center"><img src="../../assets/database-logos.png" width="420" alt="The puzzled SQL Hero cat is surrounded by the logos of MySQL, PostgreSQL, SQLite, MongoDB, CouchDB, Redis, Amazon DynamoDB, Neo4j and Amazon Neptune."></p>
 
-## What's a database?
+## Types of databases
 
 There are multiple types of databases:
 

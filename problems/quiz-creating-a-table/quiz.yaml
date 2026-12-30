@@ -1,0 +1,177 @@
+- ask: |-
+    Each line between the parentheses is a column definition. What are the two parts of a column definition?
+
+    ```sql
+    CREATE TABLE customers (
+        customer_id TEXT,
+        name TEXT,
+        segment TEXT
+    );
+    ```
+  one_of:
+    - "The name of the table and its schema."
+    - "The name of the column and its data type."
+    - "A keyword and a semicolon."
+    - "A value and an alias."
+  answer: "The name of the column and its data type."
+
+- ask: |-
+    PostgreSQL rejects this statement with a syntax error. What's wrong with it?
+
+    ```sql
+    CREATE TABLE customers (
+        customer_id TEXT,
+        name TEXT,
+        segment TEXT,
+    );
+    ```
+  one_of:
+    - "The data types should be written in lowercase."
+    - "A table can't have three columns of the same data type."
+    - "There's a comma after the last column definition."
+    - "The semicolon should go before the closing parenthesis."
+  answer: "There's a comma after the last column definition."
+
+- ask: |-
+    This statement doesn't mention a schema. With the default configuration of our database, in which schema does PostgreSQL create the table?
+
+    ```sql
+    CREATE TABLE customers (
+        customer_id TEXT,
+        name TEXT,
+        segment TEXT
+    );
+    ```
+  one_of:
+    - "`superstore`"
+    - "`analyst`"
+    - "`customers`"
+    - "`public`"
+  answer: "`public`"
+
+- ask: |-
+    We're typing a statement one line at a time and the prompt has changed. What is `psql` waiting for?
+
+    ```text
+    superstore=> CREATE TABLE customers (
+    superstore(>     customer_id TEXT,
+    superstore(>
+    ```
+  one_of:
+    - "A closing parenthesis."
+    - "A closing single quote."
+    - "A password."
+    - "Nothing. The table has been created."
+  answer: "A closing parenthesis."
+
+- ask: "We've made a mistake halfway through a statement. How do we cancel it and return to a fresh prompt?"
+  one_of:
+    - 'Type `\q`.'
+    - "Close the terminal."
+    - "Press Ctrl+C."
+    - "Type a semicolon."
+  answer: "Press Ctrl+C."
+
+- ask: |-
+    We list our tables and get this output. Which statements are true?
+
+    ```text
+    superstore=> \dt
+              List of relations
+     Schema |   Name    | Type  |  Owner
+    --------+-----------+-------+---------
+     public | customers | table | analyst
+    (1 row)
+    ```
+  any_of:
+    - "Our database contains one table."
+    - "The table lives in the `public` schema."
+    - "The table belongs to the user `postgres`."
+    - "The table belongs to the user `analyst`."
+  answer: ["Our database contains one table.","The table lives in the `public` schema.","The table belongs to the user `analyst`."]
+
+- ask: "Which command shows us the structure of the `customers` table, in other words its columns and their data types?"
+  one_of:
+    - '`\dt`'
+    - '`\l`'
+    - '`\conninfo`'
+    - '`\d customers`'
+  answer: '`\d customers`'
+
+- ask: |-
+    What does the asterisk mean in this query?
+
+    ```sql
+    SELECT * FROM customers;
+    ```
+  one_of:
+    - "All the tables."
+    - "All the columns."
+    - "Multiply."
+    - "Zero rows."
+  answer: "All the columns."
+
+- ask: |-
+    We've just created the table. Why does our query return zero rows?
+
+    ```text
+    superstore=> SELECT * FROM customers;
+     customer_id | name | segment
+    -------------+------+---------
+    (0 rows)
+    ```
+  one_of:
+    - "The table hasn't been created."
+    - "We don't have permission to read the table."
+    - "The table has its columns, but we haven't inserted any data yet."
+    - "The query has caused an error."
+  answer: "The table has its columns, but we haven't inserted any data yet."
+
+- ask: |-
+    We try to create the `customers` table a second time and get this error. What does the word relation refer to?
+
+    ```text
+    ERROR:  relation "customers" already exists
+    ```
+  one_of:
+    - "The `public` schema."
+    - "Our `customers` table. In PostgreSQL, a table is a type of relation."
+    - "The user `analyst`."
+    - "The connection between two customers."
+  answer: "Our `customers` table. In PostgreSQL, a table is a type of relation."
+
+- ask: |-
+    The `customers` table already exists. What does PostgreSQL do with this statement?
+
+    ```text
+    superstore=> CREATE TABLE IF NOT EXISTS customers (
+    superstore(>     customer_id TEXT,
+    superstore(>     name TEXT,
+    superstore(>     segment TEXT
+    superstore(> );
+    NOTICE:  relation "customers" already exists, skipping
+    CREATE TABLE
+    ```
+  one_of:
+    - "It replaces our table with a new, empty one."
+    - "It creates a second table with the same name."
+    - "It deletes our table."
+    - "It notices that the table already exists and skips its creation."
+  answer: "It notices that the table already exists and skips its creation."
+
+- ask: |-
+    Our `customers` table already exists with three columns. We execute this statement, which has a fourth one. Will our table get an `email` column?
+
+    ```sql
+    CREATE TABLE IF NOT EXISTS customers (
+        customer_id TEXT,
+        name TEXT,
+        segment TEXT,
+        email TEXT
+    );
+    ```
+  one_of:
+    - "Yes. PostgreSQL adds the column that's missing."
+    - "No. `IF NOT EXISTS` only checks whether a table with that name already exists."
+    - "Yes, but only if the table is empty."
+  answer: "No. `IF NOT EXISTS` only checks whether a table with that name already exists."

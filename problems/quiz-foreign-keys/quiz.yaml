@@ -1,0 +1,228 @@
+- ask: |-
+    What is a foreign key?
+  one_of:
+    - "A column whose values PostgreSQL generates for us."
+    - "A column, or a combination of columns, that references a key in another table."
+    - "A column that can't contain `NULL`."
+    - "A primary key that was copied from an Excel worksheet."
+  answer: "A column, or a combination of columns, that references a key in another table."
+
+- ask: |-
+    Which part of this column definition makes `customer_id` a foreign key?
+
+    ```sql
+    customer_id TEXT NOT NULL REFERENCES customers (customer_id)
+    ```
+  one_of:
+    - "`TEXT`"
+    - "`NOT NULL`"
+    - "`REFERENCES customers (customer_id)`"
+    - "Its name. It's called the same as the column in `customers`."
+  answer: "`REFERENCES customers (customer_id)`"
+
+- ask: |-
+    What are `customers` and `customer_id` in `REFERENCES customers (customer_id)`?
+  one_of:
+    - "Two columns of `orders`."
+    - "The table and the column that the foreign key points to."
+    - "A schema and a table."
+    - "A user and a database."
+  answer: "The table and the column that the foreign key points to."
+
+- ask: |-
+    Both tables have a column called `customer_id`. To tell them apart, we write `customers.customer_id` and `orders.customer_id`. What comes before the dot?
+  one_of:
+    - "The name of the database."
+    - "The name of the table the column belongs to."
+    - "The data type of the column."
+    - "The name of the user who created the column."
+  answer: "The name of the table the column belongs to."
+
+- ask: |-
+    `customers` and `orders` both have a column called `customer_id`. Is sharing a name enough to connect the two tables?
+  one_of:
+    - "Yes. Columns with the same name are connected automatically."
+    - "Yes, as long as both columns are of type `TEXT`."
+    - "No. PostgreSQL only connects them if we declare a foreign key."
+    - "No. Two tables can never be connected."
+  answer: "No. PostgreSQL only connects them if we declare a foreign key."
+
+- ask: |-
+    The same customer ID plays a different role in each table. Which statements are true?
+  any_of:
+    - "`customers.customer_id` is the primary key of `customers`."
+    - "`orders.customer_id` is a foreign key in `orders`."
+    - "`orders.customer_id` is the primary key of `orders`."
+    - "`customers.customer_id` is a foreign key in `customers`."
+  answer: ["`customers.customer_id` is the primary key of `customers`.","`orders.customer_id` is a foreign key in `orders`."]
+
+- ask: |-
+    Here's our `orders` table. Which statements about its `customer_id` column are true?
+
+    ```sql
+    CREATE TABLE orders (
+        order_id TEXT PRIMARY KEY,
+        customer_id TEXT NOT NULL REFERENCES customers (customer_id),
+        order_date DATE NOT NULL,
+        ship_date DATE,
+        CHECK (ship_date >= order_date)
+    );
+    ```
+  any_of:
+    - "It must be different for every order."
+    - "The same customer ID can appear in several rows."
+    - "Its values must exist in `customers.customer_id`."
+    - "It can be left without a value."
+  answer: ["The same customer ID can appear in several rows.","Its values must exist in `customers.customer_id`."]
+
+- ask: |-
+    A primary key can't contain the same value twice. If we'd made `customer_id` the primary key of `orders`, how many orders could each customer place?
+  one_of:
+    - "None."
+    - "One."
+    - "Two."
+    - "As many as they want."
+  answer: "One."
+
+- ask: |-
+    We know the order date as soon as a customer places an order, but we might not know yet when it will ship. Which column of `orders` allows `NULL`?
+  one_of:
+    - "`order_id`"
+    - "`customer_id`"
+    - "`order_date`"
+    - "`ship_date`"
+  answer: "`ship_date`"
+
+- ask: |-
+    We write dates in the `YYYY-MM-DD` format. Which of these is 4 January 2023?
+  one_of:
+    - "`'2023-04-01'`"
+    - "`'2023-01-04'`"
+    - "`'04-01-2023'`"
+    - "`'2023-Jan-4'`"
+  answer: "`'2023-01-04'`"
+
+- ask: |-
+    What does the `>=` operator mean in this constraint?
+
+    ```sql
+    CHECK (ship_date >= order_date)
+    ```
+  one_of:
+    - "Greater than."
+    - "Greater than or equal to."
+    - "Different from."
+    - "Equal to."
+  answer: "Greater than or equal to."
+
+- ask: |-
+    Here's our `orders` table.
+
+    ```sql
+    CREATE TABLE orders (
+        order_id TEXT PRIMARY KEY,
+        customer_id TEXT NOT NULL REFERENCES customers (customer_id),
+        order_date DATE NOT NULL,
+        ship_date DATE,
+        CHECK (ship_date >= order_date)
+    );
+    ```
+
+    Phillina Ober (`PO-19195`) is in `customers` and `orders` is empty. Which constraint would reject this order?
+
+    ```sql
+    INSERT INTO orders (order_id, customer_id, order_date, ship_date)
+    VALUES ('TEST-001', 'PO-19195', '2023-01-04', '2023-01-02');
+    ```
+  one_of:
+    - "The primary key on `order_id`."
+    - "The `NOT NULL` constraint on `customer_id`."
+    - "The `CHECK` constraint on the two dates."
+    - "None. PostgreSQL would accept it."
+  answer: "The `CHECK` constraint on the two dates."
+
+- ask: |-
+    Here's our `orders` table.
+
+    ```sql
+    CREATE TABLE orders (
+        order_id TEXT PRIMARY KEY,
+        customer_id TEXT NOT NULL REFERENCES customers (customer_id),
+        order_date DATE NOT NULL,
+        ship_date DATE,
+        CHECK (ship_date >= order_date)
+    );
+    ```
+
+    Phillina Ober (`PO-19195`) is in `customers` and `orders` is empty. Which constraint would reject this order?
+
+    ```sql
+    INSERT INTO orders (order_id, customer_id, order_date, ship_date)
+    VALUES ('TEST-001', 'PO-19195', '2023-01-04', '2023-01-04');
+    ```
+  one_of:
+    - "The primary key on `order_id`."
+    - "The `NOT NULL` constraint on `customer_id`."
+    - "The `CHECK` constraint on the two dates."
+    - "None. PostgreSQL would accept it."
+  answer: "None. PostgreSQL would accept it."
+
+- ask: |-
+    Here's our `orders` table.
+
+    ```sql
+    CREATE TABLE orders (
+        order_id TEXT PRIMARY KEY,
+        customer_id TEXT NOT NULL REFERENCES customers (customer_id),
+        order_date DATE NOT NULL,
+        ship_date DATE,
+        CHECK (ship_date >= order_date)
+    );
+    ```
+
+    Phillina Ober (`PO-19195`) is in `customers` and `orders` is empty. Which constraint would reject this order?
+
+    ```sql
+    INSERT INTO orders (order_id, order_date, ship_date)
+    VALUES ('TEST-001', '2023-01-04', '2023-01-08');
+    ```
+  one_of:
+    - "The primary key on `order_id`."
+    - "The `NOT NULL` constraint on `customer_id`."
+    - "The `CHECK` constraint on the two dates."
+    - "None. PostgreSQL would accept it."
+  answer: "The `NOT NULL` constraint on `customer_id`."
+
+- ask: |-
+    This order hasn't shipped yet, so we leave `ship_date` out and it will be `NULL`. What does the `CHECK` constraint do with it?
+
+    ```sql
+    CHECK (ship_date >= order_date)
+    ```
+
+    ```sql
+    INSERT INTO orders (order_id, customer_id, order_date)
+    VALUES ('TEST-001', 'PO-19195', '2023-01-04');
+    ```
+  one_of:
+    - "It rejects the order. `NULL` is smaller than any date."
+    - "It rejects the order. Every column in a `CHECK` constraint needs a value."
+    - "It accepts the order. Comparing with `NULL` gives an unknown result, and a `CHECK` constraint only rejects a row when its condition is false."
+    - "It accepts the order and stores the order date as the shipping date."
+  answer: "It accepts the order. Comparing with `NULL` gives an unknown result, and a `CHECK` constraint only rejects a row when its condition is false."
+
+- ask: |-
+    Here's our `orders` table. Phillina's customer ID is `PO-19195`. Which query tells us when her orders were shipped?
+
+    ```text
+        order_id    | customer_id | order_date | ship_date
+    ----------------+-------------+------------+------------
+     US-2023-112326 | PO-19195    | 2023-01-04 | 2023-01-08
+     US-2024-110891 | PO-19195    | 2024-11-20 | 2024-11-24
+    ```
+  one_of:
+    - "`SELECT ship_date FROM customers WHERE customer_id = 'PO-19195';`"
+    - "`SELECT ship_date FROM orders WHERE customer_id = 'PO-19195';`"
+    - "`SELECT ship_date FROM orders WHERE name = 'Phillina Ober';`"
+    - "`SELECT customer_id FROM orders WHERE ship_date = 'PO-19195';`"
+  answer: "`SELECT ship_date FROM orders WHERE customer_id = 'PO-19195';`"

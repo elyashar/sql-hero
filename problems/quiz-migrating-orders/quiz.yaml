@@ -1,0 +1,273 @@
+- ask: |-
+    What do we call the `SELECT` statement inside the parentheses?
+
+    ```sql
+    SELECT COUNT(*)
+    FROM staging.orders
+    WHERE order_id IN (
+        SELECT order_id FROM staging.orders_to_review
+    );
+    ```
+  one_of:
+    - "A subquery."
+    - "A constraint."
+    - "An alias."
+    - "A column list."
+  answer: "A subquery."
+
+- ask: |-
+    This query contains another query. What does each one do?
+
+    ```sql
+    SELECT COUNT(*)
+    FROM staging.orders
+    WHERE order_id IN (
+        SELECT order_id FROM staging.orders_to_review
+    );
+    ```
+  one_of:
+    - "The outer query supplies the order IDs. The inner query counts them."
+    - "The inner query supplies the order IDs. The outer query counts the lines of `staging.orders` that belong to those orders."
+    - "Both queries count the rows of `staging.orders_to_review`."
+    - "The inner query deletes the orders and the outer query counts what's left."
+  answer: "The inner query supplies the order IDs. The outer query counts the lines of `staging.orders` that belong to those orders."
+
+- ask: |-
+    We could write the two order IDs ourselves or use a subquery. What's the advantage of the subquery?
+
+    ```sql
+    WHERE order_id IN ('CA-2025-121465', 'CA-2026-130494')
+    ```
+
+    ```sql
+    WHERE order_id IN (
+        SELECT order_id FROM staging.orders_to_review
+    )
+    ```
+  one_of:
+    - "It's shorter."
+    - "It's the only way to use `IN`."
+    - "If the list of orders to review changes, we don't have to edit our SQL."
+    - "It deletes the orders from the list once we've used them."
+  answer: "If the list of orders to review changes, we don't have to edit our SQL."
+
+- ask: |-
+    Imagine `staging.orders` only contained these seven rows.
+
+    ```text
+     row_id |    order_id    | customer_id | customer_name
+    --------+----------------+-------------+---------------
+          2 | US-2023-112326 | PO-19195    | Phillina Ober
+          3 | US-2023-112326 | PO-19195    | Phillina Ober
+          4 | US-2023-112326 | PO-19195    | Phillina Ober
+       5010 | CA-2025-121465 | HO-15234    | Harry Olson
+       5011 | CA-2025-121465 | HO-15233    | Harry Olson
+       5012 | CA-2025-121465 | HO-15232    | Harry Olson
+       5013 | CA-2025-121465 | HO-15231    | Harry Olson
+    ```
+
+    And `staging.orders_to_review` contained one order ID.
+
+    ```text
+        order_id
+    ----------------
+     CA-2025-121465
+    ```
+
+    What does this query return?
+
+    ```sql
+    SELECT COUNT(*)
+    FROM staging.orders
+    WHERE order_id IN (
+        SELECT order_id FROM staging.orders_to_review
+    );
+    ```
+  one_of:
+    - "`1`"
+    - "`3`"
+    - "`4`"
+    - "`7`"
+  answer: "`4`"
+
+- ask: |-
+    Imagine `staging.orders` only contained these seven rows.
+
+    ```text
+     row_id |    order_id    | customer_id | customer_name
+    --------+----------------+-------------+---------------
+          2 | US-2023-112326 | PO-19195    | Phillina Ober
+          3 | US-2023-112326 | PO-19195    | Phillina Ober
+          4 | US-2023-112326 | PO-19195    | Phillina Ober
+       5010 | CA-2025-121465 | HO-15234    | Harry Olson
+       5011 | CA-2025-121465 | HO-15233    | Harry Olson
+       5012 | CA-2025-121465 | HO-15232    | Harry Olson
+       5013 | CA-2025-121465 | HO-15231    | Harry Olson
+    ```
+
+    And `staging.orders_to_review` contained one order ID.
+
+    ```text
+        order_id
+    ----------------
+     CA-2025-121465
+    ```
+
+    This time we've added `NOT` before `IN`. What does the query return?
+
+    ```sql
+    SELECT COUNT(*)
+    FROM staging.orders
+    WHERE order_id NOT IN (
+        SELECT order_id FROM staging.orders_to_review
+    );
+    ```
+  one_of:
+    - "`1`"
+    - "`3`"
+    - "`4`"
+    - "`7`"
+  answer: "`3`"
+
+- ask: |-
+    Imagine `staging.orders` only contained these seven rows.
+
+    ```text
+     row_id |    order_id    | customer_id | customer_name
+    --------+----------------+-------------+---------------
+          2 | US-2023-112326 | PO-19195    | Phillina Ober
+          3 | US-2023-112326 | PO-19195    | Phillina Ober
+          4 | US-2023-112326 | PO-19195    | Phillina Ober
+       5010 | CA-2025-121465 | HO-15234    | Harry Olson
+       5011 | CA-2025-121465 | HO-15233    | Harry Olson
+       5012 | CA-2025-121465 | HO-15232    | Harry Olson
+       5013 | CA-2025-121465 | HO-15231    | Harry Olson
+    ```
+
+    And `staging.orders_to_review` contained one order ID.
+
+    ```text
+        order_id
+    ----------------
+     CA-2025-121465
+    ```
+
+    This time we count distinct order IDs. What does the query return?
+
+    ```sql
+    SELECT COUNT(DISTINCT order_id)
+    FROM staging.orders
+    WHERE order_id NOT IN (
+        SELECT order_id FROM staging.orders_to_review
+    );
+    ```
+  one_of:
+    - "`1`"
+    - "`3`"
+    - "`4`"
+    - "`7`"
+  answer: "`1`"
+
+- ask: |-
+    Why do we have to make sure that the list we use with `NOT IN` doesn't contain `NULL`?
+  one_of:
+    - "Because `NULL` is the biggest value."
+    - "Because PostgreSQL rejects any list that contains `NULL`."
+    - "Because `NULL` would be inserted into every row."
+    - "Because a missing value can turn the result of the comparison into unknown, and the query might not return any rows."
+  answer: "Because a missing value can turn the result of the comparison into unknown, and the query might not return any rows."
+
+- ask: |-
+    Here's the statement we used to migrate the orders.
+
+    ```sql
+    INSERT INTO orders (order_id, customer_id, order_date, ship_date)
+    SELECT DISTINCT order_id, customer_id, order_date, ship_date
+    FROM staging.orders
+    WHERE order_id NOT IN (
+        SELECT order_id FROM staging.orders_to_review
+    )
+    ON CONFLICT (order_id) DO NOTHING;
+    ```
+
+    Which part leaves out the two orders that are waiting for review?
+  one_of:
+    - "`SELECT DISTINCT`"
+    - "The `WHERE` clause with `NOT IN`."
+    - "`ON CONFLICT (order_id) DO NOTHING`"
+    - "The column list of the `INSERT` statement."
+  answer: "The `WHERE` clause with `NOT IN`."
+
+- ask: |-
+    Here's the statement we used to migrate the orders.
+
+    ```sql
+    INSERT INTO orders (order_id, customer_id, order_date, ship_date)
+    SELECT DISTINCT order_id, customer_id, order_date, ship_date
+    FROM staging.orders
+    WHERE order_id NOT IN (
+        SELECT order_id FROM staging.orders_to_review
+    )
+    ON CONFLICT (order_id) DO NOTHING;
+    ```
+
+    An order takes up several lines of `staging.orders`. Which part gives us one row per order?
+  one_of:
+    - "`SELECT DISTINCT`"
+    - "The `WHERE` clause with `NOT IN`."
+    - "`ON CONFLICT (order_id) DO NOTHING`"
+    - "The column list of the `INSERT` statement."
+  answer: "`SELECT DISTINCT`"
+
+- ask: |-
+    Here's the statement we used to migrate the orders.
+
+    ```sql
+    INSERT INTO orders (order_id, customer_id, order_date, ship_date)
+    SELECT DISTINCT order_id, customer_id, order_date, ship_date
+    FROM staging.orders
+    WHERE order_id NOT IN (
+        SELECT order_id FROM staging.orders_to_review
+    )
+    ON CONFLICT (order_id) DO NOTHING;
+    ```
+
+    Four orders were already in `orders`. Which part skips them?
+  one_of:
+    - "`SELECT DISTINCT`"
+    - "The `WHERE` clause with `NOT IN`."
+    - "`ON CONFLICT (order_id) DO NOTHING`"
+    - "The column list of the `INSERT` statement."
+  answer: "`ON CONFLICT (order_id) DO NOTHING`"
+
+- ask: |-
+    The workbook contains 5,111 different order IDs. We leave two of them out, and four of the rest are already in `orders`. What does PostgreSQL respond when we migrate the orders?
+  one_of:
+    - "`INSERT 0 5111`"
+    - "`INSERT 0 5109`"
+    - "`INSERT 0 5105`"
+    - "`INSERT 0 4`"
+  answer: "`INSERT 0 5105`"
+
+- ask: |-
+    After the migration, we look for the orders under review in `orders`. What does this result tell us?
+
+    ```sql
+    SELECT order_id
+    FROM orders
+    WHERE order_id IN (
+        SELECT order_id FROM staging.orders_to_review
+    );
+    ```
+
+    ```text
+     order_id
+    ----------
+    (0 rows)
+    ```
+  one_of:
+    - "The migration failed and `orders` is empty."
+    - "`staging.orders_to_review` is empty."
+    - "Both orders under review were migrated."
+    - "Neither of the orders under review made it into `orders`."
+  answer: "Neither of the orders under review made it into `orders`."

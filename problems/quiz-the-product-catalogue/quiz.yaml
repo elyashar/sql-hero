@@ -1,0 +1,256 @@
+- ask: |-
+    Here are two rows of the **Orders** worksheet. How many records do they need in `products`?
+
+    ```text
+     Row ID |   Product ID    |               Product Name                | Quantity
+    --------+-----------------+-------------------------------------------+----------
+       2575 | FUR-CH-10002880 | Global High-Back Leather Tilter, Burgundy |        7
+       3719 | FUR-CH-10002880 | Global High-Back Leather Tilter, Burgundy |        4
+    ```
+  one_of:
+    - "One. Both rows are about the same chair."
+    - "Two, one for each order."
+    - "Eleven, one for each chair."
+    - "None. A chair isn't a product."
+  answer: "One. Both rows are about the same chair."
+
+- ask: |-
+    Here are two more rows of the **Orders** worksheet. Why can't the worksheet's **Product ID** be the primary key of `products`?
+
+    ```text
+     Row ID |   Product ID    |            Product Name
+    --------+-----------------+-------------------------------------
+          9 | OFF-BI-10004632 | Ibico Hi-Tech Manual Binding System
+       2964 | OFF-BI-10004632 | GBC Binding covers
+    ```
+  one_of:
+    - "Because a primary key can't contain letters."
+    - "Because a primary key must be an integer."
+    - "Because the same Product ID appears with two different product names."
+    - "Because the Product ID is too long."
+  answer: "Because the same Product ID appears with two different product names."
+
+- ask: |-
+    In Superstore's workbook, the same product ID sometimes appears with two different product names. This is an example of…
+  one_of:
+    - "Data inconsistency."
+    - "Referential integrity."
+    - "Normalisation."
+    - "A one-to-many relationship."
+  answer: "Data inconsistency."
+
+- ask: |-
+    Identifying and resolving problems in our data, such as a product ID with two different names, is known as…
+  one_of:
+    - "Data duplication."
+    - "Data cleaning."
+    - "Authentication."
+    - "Referential integrity."
+  answer: "Data cleaning."
+
+- ask: |-
+    Our `products` table has a `product_id` column and a `product_code` column. Where does each value come from?
+  one_of:
+    - "PostgreSQL generates `product_id`. `product_code` is the Product ID from the worksheet."
+    - "PostgreSQL generates `product_code`. `product_id` is the Product ID from the worksheet."
+    - "Both are copied from the worksheet."
+    - "PostgreSQL generates both."
+  answer: "PostgreSQL generates `product_id`. `product_code` is the Product ID from the worksheet."
+
+- ask: |-
+    What does `GENERATED ALWAYS AS IDENTITY` do in this column definition?
+
+    ```sql
+    product_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+    ```
+  one_of:
+    - "It copies the ID from the worksheet."
+    - "It lets PostgreSQL generate a number for each new record."
+    - "It makes the column accept text as well as numbers."
+    - "It makes sure two products can't have the same name."
+  answer: "It lets PostgreSQL generate a number for each new record."
+
+- ask: |-
+    What do we call a column like `product_id`, whose numbers PostgreSQL generates for us?
+  one_of:
+    - "A foreign key."
+    - "An identity column."
+    - "A string literal."
+    - "A column list."
+  answer: "An identity column."
+
+- ask: |-
+    Here's our `products` table. Which column do we leave out of the column list when we insert a product?
+
+    ```sql
+    CREATE TABLE products (
+        product_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        product_code TEXT NOT NULL,
+        name TEXT NOT NULL,
+        category TEXT NOT NULL,
+        sub_category TEXT NOT NULL,
+        UNIQUE (product_code, name)
+    );
+    ```
+  one_of:
+    - "`product_id`"
+    - "`product_code`"
+    - "`name`"
+    - "`category`"
+  answer: "`product_id`"
+
+- ask: |-
+    Here's our `products` table.
+
+    ```sql
+    CREATE TABLE products (
+        product_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        product_code TEXT NOT NULL,
+        name TEXT NOT NULL,
+        category TEXT NOT NULL,
+        sub_category TEXT NOT NULL,
+        UNIQUE (product_code, name)
+    );
+    ```
+
+    It contains one product.
+
+    ```text
+     product_id |  product_code   |   name    |    category     | sub_category
+    ------------+-----------------+-----------+-----------------+--------------
+              1 | OFF-LA-10003223 | Avery 508 | Office Supplies | Labels
+    ```
+
+    Which constraint would reject this new product?
+
+    ```sql
+    INSERT INTO products (product_code, name, category, sub_category)
+    VALUES ('OFF-LA-10003223', 'Avery 508', 'Office Supplies', 'Labels');
+    ```
+  one_of:
+    - "The primary key on `product_id`."
+    - "The `UNIQUE` constraint on `product_code` and `name`."
+    - "The `NOT NULL` constraint on `category`."
+    - "None. PostgreSQL would accept it."
+  answer: "The `UNIQUE` constraint on `product_code` and `name`."
+
+- ask: |-
+    Here's our `products` table.
+
+    ```sql
+    CREATE TABLE products (
+        product_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        product_code TEXT NOT NULL,
+        name TEXT NOT NULL,
+        category TEXT NOT NULL,
+        sub_category TEXT NOT NULL,
+        UNIQUE (product_code, name)
+    );
+    ```
+
+    It contains one product.
+
+    ```text
+     product_id |  product_code   |                name                 |    category     | sub_category
+    ------------+-----------------+-------------------------------------+-----------------+--------------
+              1 | OFF-BI-10004632 | Ibico Hi-Tech Manual Binding System | Office Supplies | Binders
+    ```
+
+    Which constraint would reject this new product?
+
+    ```sql
+    INSERT INTO products (product_code, name, category, sub_category)
+    VALUES ('OFF-BI-10004632', 'GBC Binding covers', 'Office Supplies', 'Binders');
+    ```
+  one_of:
+    - "The primary key on `product_id`."
+    - "The `UNIQUE` constraint on `product_code` and `name`."
+    - "The `NOT NULL` constraint on `category`."
+    - "None. PostgreSQL would accept it."
+  answer: "None. PostgreSQL would accept it."
+
+- ask: |-
+    Here's our `products` table.
+
+    ```sql
+    CREATE TABLE products (
+        product_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        product_code TEXT NOT NULL,
+        name TEXT NOT NULL,
+        category TEXT NOT NULL,
+        sub_category TEXT NOT NULL,
+        UNIQUE (product_code, name)
+    );
+    ```
+
+    It contains one product.
+
+    ```text
+     product_id |  product_code   |   name    |    category     | sub_category
+    ------------+-----------------+-----------+-----------------+--------------
+              1 | OFF-LA-10003223 | Avery 508 | Office Supplies | Labels
+    ```
+
+    Which constraint would reject this new product?
+
+    ```sql
+    INSERT INTO products (product_code, name, sub_category)
+    VALUES ('FUR-CH-10002880', 'Global High-Back Leather Tilter, Burgundy', 'Chairs');
+    ```
+  one_of:
+    - "The primary key on `product_id`."
+    - "The `UNIQUE` constraint on `product_code` and `name`."
+    - "The `NOT NULL` constraint on `category`."
+    - "None. PostgreSQL would accept it."
+  answer: "The `NOT NULL` constraint on `category`."
+
+- ask: |-
+    We insert the same chair twice by mistake. Why can't the primary key on `product_id` stop the second insert?
+  one_of:
+    - "Because a primary key allows duplicates."
+    - "Because PostgreSQL generates a different `product_id` for the second chair."
+    - "Because a primary key only checks the name of the product."
+    - "Because an identity column can't have constraints."
+  answer: "Because PostgreSQL generates a different `product_id` for the second chair."
+
+- ask: |-
+    What does the `RETURNING` clause do in this statement?
+
+    ```sql
+    INSERT INTO products (product_code, name, category, sub_category)
+    VALUES ('OFF-LA-10003223', 'Avery 508', 'Office Supplies', 'Labels')
+    RETURNING product_id, product_code;
+    ```
+
+    ```text
+     product_id |  product_code
+    ------------+-----------------
+              1 | OFF-LA-10003223
+    (1 row)
+
+    INSERT 0 1
+    ```
+  one_of:
+    - "It undoes the insert."
+    - "It inserts the product a second time."
+    - "It shows the columns we list for the row we've just inserted, including the ID PostgreSQL generated."
+    - "It shows every product in the table."
+  answer: "It shows the columns we list for the row we've just inserted, including the ID PostgreSQL generated."
+
+- ask: |-
+    Our products have the IDs `1`, `2` and `3`. PostgreSQL rejects our next insert, and the product we add after that gets the ID `5`. Is the gap a problem?
+  one_of:
+    - "Yes. The IDs must be consecutive."
+    - "Yes. There's a hidden product with the ID `4`."
+    - "No. A rejected insert can use up a number, and the IDs only have to be unique."
+    - "No. PostgreSQL will give the ID `4` to the next product."
+  answer: "No. A rejected insert can use up a number, and the IDs only have to be unique."
+
+- ask: |-
+    Vivek ordered seven burgundy chairs in May 2024. Which of these facts describe the product itself, and so belong in `products`?
+  any_of:
+    - "The name of the chair."
+    - "Its category, Furniture."
+    - "The number of chairs Vivek ordered."
+    - "The date of Vivek's order."
+  answer: ["The name of the chair.","Its category, Furniture."]

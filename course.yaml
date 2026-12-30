@@ -52,12 +52,16 @@ sections:
         problems:
           [
             welcome-to-superstore,
+            quiz-superstore-s-data,
             databases-and-sql,
             meet-postgresql,
             quiz-database-fundamentals,
             connecting-to-postgresql,
+            quiz-connecting-to-postgresql,
             creating-users-and-databases,
-            your-first-sql-query
+            quiz-users-and-databases,
+            your-first-sql-query,
+            quiz-your-first-sql-query
           ]
       },
     {
@@ -65,13 +69,17 @@ sections:
         problems:
           [
             understanding-tables-and-schemas,
+            quiz-tables-and-schemas,
             understanding-data-types,
             quiz-choosing-the-right-data-type,
             creating-your-first-table,
+            quiz-creating-a-table,
             understanding-null-and-not-null,
+            quiz-null-and-not-null,
             primary-keys-and-unique-constraints,
+            quiz-primary-keys-and-unique-constraints,
             the-check-constraint,
-            quiz-tables-data-types-and-constraints
+            quiz-the-check-constraint
           ]
       },
     {
@@ -79,13 +87,18 @@ sections:
         problems:
           [
             inserting-your-first-records,
+            quiz-inserting-records,
             missing-values-and-apostrophes,
+            quiz-missing-values-and-apostrophes,
             finding-specific-records,
+            quiz-finding-specific-records,
             updating-records,
+            quiz-updating-records,
             deleting-records,
+            quiz-deleting-records,
             transactions-and-rollbacks,
-            practical-exercise-customer-maintenance,
-            quiz-working-with-data
+            quiz-transactions-and-rollbacks,
+            practical-exercise-customer-maintenance
           ]
       },
     {
@@ -93,13 +106,18 @@ sections:
         problems:
           [
             one-customer-many-orders,
+            quiz-one-customer-many-orders,
             connecting-tables-with-foreign-keys,
+            quiz-foreign-keys,
             protecting-related-records,
+            quiz-protecting-related-records,
             building-the-product-catalogue,
+            quiz-the-product-catalogue,
             many-to-many-relationships,
+            quiz-many-to-many-relationships,
             recording-returns,
-            practical-exercise-a-returned-order,
-            quiz-building-a-relational-database
+            quiz-recording-returns,
+            practical-exercise-a-returned-order
           ]
       },
     {
@@ -107,14 +125,20 @@ sections:
         problems:
           [
             from-excel-to-csv,
+            quiz-from-excel-to-csv,
             importing-csv-files-with-psql,
+            quiz-importing-csv-files,
             cleaning-postal-codes,
+            quiz-cleaning-postal-codes,
             which-harry-olson,
+            quiz-which-harry-olson,
             migrating-customers-and-products,
+            quiz-migrating-customers-and-products,
             migrating-orders,
+            quiz-migrating-orders,
             matching-products-to-order-items,
-            practical-exercise-finishing-the-migration,
-            quiz-migrating-superstore-s-data
+            quiz-matching-products-to-order-items,
+            practical-exercise-finishing-the-migration
           ]
       },
     {
@@ -122,12 +146,16 @@ sections:
         problems:
           [
             sorting-and-limiting-results,
+            quiz-sorting-and-limiting-results,
             combining-conditions,
+            quiz-combining-conditions,
             ranges-and-dates,
+            quiz-ranges-and-dates,
             searching-text,
+            quiz-searching-text,
             calculating-with-columns,
-            practical-exercise-the-year-end-review,
-            quiz-asking-questions
+            quiz-calculating-with-columns,
+            practical-exercise-the-year-end-review
           ]
       },
     {
@@ -186,4 +214,4 @@ sections:
           ]
       }
   ]
-upstream: https://github.com/Mankee-brain/sql-hero.git
+upstream: https://github.com/mankee-brain/sql-hero.git

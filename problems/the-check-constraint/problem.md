@@ -52,6 +52,9 @@ psql -U analyst -d superstore
 
 <p align="center"><img src="../../assets/hacker-cat.png" width="280" alt="The SQL Hero cat types at a terminal, green code reflected in its sunglasses."></p>
 
+> [!NOTE]
+> In these experiments, we type the value ourselves as a string literal to see how `IN` behaves. In a real constraint, we would use a column name. Column names don't need quotes, so we'd write `segment IN ('Consumer', 'Corporate', 'Home Office')`.
+
 Execute the following query.
 
 ```sql

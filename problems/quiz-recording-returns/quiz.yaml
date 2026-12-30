@@ -1,0 +1,205 @@
+- ask: |-
+    Here are the first rows of the **Returns** worksheet. All of its 296 rows say `Yes`. What would we lose if we didn't store the **Returned** column?
+
+    ```text
+        Order ID    | Returned
+    ----------------+----------
+     US-2023-100762 | Yes
+     US-2023-100867 | Yes
+     US-2023-102652 | Yes
+    ```
+  one_of:
+    - "The orders that weren't returned."
+    - "The date of each return."
+    - "Nothing. If an order is in the list, it was returned."
+    - "The customer who returned each order."
+  answer: "Nothing. If an order is in the list, it was returned."
+
+- ask: |-
+    In our design, how do we record that an order was returned?
+  one_of:
+    - "We set a `returned` column to `Yes` in `orders`."
+    - "We insert the order's ID into `returns`."
+    - "We delete the order from `orders`."
+    - "We set the order's `ship_date` to `NULL`."
+  answer: "We insert the order's ID into `returns`."
+
+- ask: |-
+    An order can have zero or one record in `returns`, and every record in `returns` belongs to exactly one order. What do we call this relationship?
+  one_of:
+    - "A one-to-many relationship."
+    - "A many-to-many relationship."
+    - "An optional one-to-one relationship."
+    - "Referential integrity."
+  answer: "An optional one-to-one relationship."
+
+- ask: |-
+    The only column of `returns` has two jobs. Which ones?
+
+    ```sql
+    CREATE TABLE returns (
+        order_id TEXT PRIMARY KEY REFERENCES orders (order_id)
+    );
+    ```
+  any_of:
+    - "As a primary key, it prevents us from recording the same return twice."
+    - "As a foreign key, it prevents us from recording a return for an order that isn't in `orders`."
+    - "As an identity column, it generates a number for each return."
+    - "As a `CHECK` constraint, it rejects the orders that haven't shipped yet."
+  answer: ["As a primary key, it prevents us from recording the same return twice.","As a foreign key, it prevents us from recording a return for an order that isn't in `orders`."]
+
+- ask: |-
+    Here's our `returns` table.
+
+    ```sql
+    CREATE TABLE returns (
+        order_id TEXT PRIMARY KEY REFERENCES orders (order_id)
+    );
+    ```
+
+    `orders` contains two orders.
+
+    ```text
+        order_id    | customer_id | order_date
+    ----------------+-------------+------------
+     US-2023-112326 | PO-19195    | 2023-01-04
+     US-2024-165512 | VS-21820    | 2024-05-24
+    ```
+
+    `returns` contains one record.
+
+    ```text
+        order_id
+    ----------------
+     US-2023-112326
+    ```
+
+    Which constraint would reject this statement?
+
+    ```sql
+    INSERT INTO returns (order_id)
+    VALUES ('US-2023-112326');
+    ```
+  one_of:
+    - "The primary key on `returns.order_id`."
+    - "The foreign key on `returns.order_id`."
+    - "The `CHECK` constraint on `orders`."
+    - "None. PostgreSQL would accept it."
+  answer: "The primary key on `returns.order_id`."
+
+- ask: |-
+    Here's our `returns` table.
+
+    ```sql
+    CREATE TABLE returns (
+        order_id TEXT PRIMARY KEY REFERENCES orders (order_id)
+    );
+    ```
+
+    `orders` contains two orders.
+
+    ```text
+        order_id    | customer_id | order_date
+    ----------------+-------------+------------
+     US-2023-112326 | PO-19195    | 2023-01-04
+     US-2024-165512 | VS-21820    | 2024-05-24
+    ```
+
+    `returns` contains one record.
+
+    ```text
+        order_id
+    ----------------
+     US-2023-112326
+    ```
+
+    Which constraint would reject this statement?
+
+    ```sql
+    INSERT INTO returns (order_id)
+    VALUES ('US-2023-100762');
+    ```
+  one_of:
+    - "The primary key on `returns.order_id`."
+    - "The foreign key on `returns.order_id`."
+    - "The `CHECK` constraint on `orders`."
+    - "None. PostgreSQL would accept it."
+  answer: "The foreign key on `returns.order_id`."
+
+- ask: |-
+    Here's our `returns` table.
+
+    ```sql
+    CREATE TABLE returns (
+        order_id TEXT PRIMARY KEY REFERENCES orders (order_id)
+    );
+    ```
+
+    `orders` contains two orders.
+
+    ```text
+        order_id    | customer_id | order_date
+    ----------------+-------------+------------
+     US-2023-112326 | PO-19195    | 2023-01-04
+     US-2024-165512 | VS-21820    | 2024-05-24
+    ```
+
+    `returns` contains one record.
+
+    ```text
+        order_id
+    ----------------
+     US-2023-112326
+    ```
+
+    Which constraint would reject this statement?
+
+    ```sql
+    INSERT INTO returns (order_id)
+    VALUES ('US-2024-165512');
+    ```
+  one_of:
+    - "The primary key on `returns.order_id`."
+    - "The foreign key on `returns.order_id`."
+    - "The `CHECK` constraint on `orders`."
+    - "None. PostgreSQL would accept it."
+  answer: "None. PostgreSQL would accept it."
+
+- ask: |-
+    Our `returns` table has a single column, `order_id`. Which of these questions can it answer?
+  any_of:
+    - "Which orders were returned?"
+    - "Which products of an order came back?"
+    - "How many units were returned?"
+    - "When was an order returned?"
+  answer: ["Which orders were returned?"]
+
+- ask: |-
+    The order `US-2023-112326` is in `orders` and `returns` is empty. We execute these four statements, and the second `INSERT` fails because the return is already recorded. How many rows does `returns` have at the end?
+
+    ```sql
+    BEGIN;
+
+    INSERT INTO returns (order_id)
+    VALUES ('US-2023-112326');
+
+    INSERT INTO returns (order_id)
+    VALUES ('US-2023-112326');
+
+    ROLLBACK;
+    ```
+  one_of:
+    - "None. `ROLLBACK` discards the whole transaction, including the first insert."
+    - "One. The first insert succeeded, so it's saved."
+    - "Two. Both statements were executed."
+    - "One, but only until we exit `psql`."
+  answer: "None. `ROLLBACK` discards the whole transaction, including the first insert."
+
+- ask: |-
+    A new customer buys a product that's already in `products`, and returns the order a week later. Which records must exist before we can insert the order item?
+  any_of:
+    - "The customer, in `customers`."
+    - "The order, in `orders`."
+    - "The product, in `products`."
+    - "The return, in `returns`."
+  answer: ["The customer, in `customers`.","The order, in `orders`.","The product, in `products`."]

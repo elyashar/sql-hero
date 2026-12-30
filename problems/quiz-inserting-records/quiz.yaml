@@ -1,0 +1,184 @@
+- ask: |-
+    Here are rows 5, 6 and 7 of the **Orders** worksheet. How many records should we insert into `customers` for them?
+
+    ```text
+     Row ID | Customer ID | Customer Name |   Segment
+    --------+-------------+---------------+-------------
+          5 | MB-18085    | Mick Brown    | Consumer
+          6 | ME-17320    | Maria Etezadi | Home Office
+          7 | ME-17320    | Maria Etezadi | Home Office
+    ```
+  one_of:
+    - "Three. Every row in the worksheet becomes a record."
+    - "Two. We store each customer once, however many products they've bought."
+    - "One. A single `INSERT` statement can only add one record."
+    - "None. Customers are added automatically when we import their orders."
+  answer: "Two. We store each customer once, however many products they've bought."
+
+- ask: |-
+    What do we call `(customer_id, name, segment)` in this statement?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('DP-13000', 'Darren Powers', 'Consumer');
+    ```
+  one_of:
+    - "The column list. It names the columns we're providing values for."
+    - "The values we want to store."
+    - "The name of the table."
+    - "A string literal."
+  answer: "The column list. It names the columns we're providing values for."
+
+- ask: |-
+    Which parts of this statement are SQL keywords?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('DP-13000', 'Darren Powers', 'Consumer');
+    ```
+  any_of:
+    - "`INSERT INTO`"
+    - "`customers`"
+    - "`VALUES`"
+    - "`'Consumer'`"
+  answer: ["`INSERT INTO`","`VALUES`"]
+
+- ask: |-
+    We insert a customer and PostgreSQL responds like this. What does the `1` mean?
+
+    ```text
+    INSERT 0 1
+    ```
+  one_of:
+    - "One error has occurred."
+    - "One row has been inserted."
+    - "The table has one column."
+    - "It's the ID of the new customer."
+  answer: "One row has been inserted."
+
+- ask: |-
+    We insert two customers with a single statement. What will PostgreSQL respond?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES
+        ('MB-18085', 'Mick Brown', 'Consumer'),
+        ('ME-17320', 'Maria Etezadi', 'Home Office');
+    ```
+  one_of:
+    - "`INSERT 0 1`"
+    - "`INSERT 2 0`"
+    - "`INSERT 0 2`"
+    - "`INSERT 1 1`"
+  answer: "`INSERT 0 2`"
+
+- ask: |-
+    Neither Mick nor Maria is in our table yet. Take a close look at the end of each line. What would happen if we executed this?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES
+        ('MB-18085', 'Mick Brown', 'Consumer');
+        ('ME-17320', 'Maria Etezadi', 'Home Office');
+    ```
+  one_of:
+    - "Both customers would be inserted."
+    - "Neither customer would be inserted."
+    - "Mick would be inserted. The line with Maria would cause a syntax error."
+    - "Maria would be inserted. The line with Mick would cause a syntax error."
+  answer: "Mick would be inserted. The line with Maria would cause a syntax error."
+
+- ask: |-
+    Our table defines its columns in this order: `customer_id`, `name` and `segment`. In this statement, the column list uses a different order. What would the statement store?
+
+    ```sql
+    INSERT INTO customers (name, segment, customer_id)
+    VALUES ('Mick Brown', 'Consumer', 'MB-18085');
+    ```
+  one_of:
+    - "A customer whose ID is `Mick Brown`."
+    - "Nothing. The column list must follow the order of the table."
+    - "A customer whose ID is `MB-18085`, with a missing name and segment."
+    - "Mick Brown, with the ID `MB-18085`, in the Consumer segment."
+  answer: "Mick Brown, with the ID `MB-18085`, in the Consumer segment."
+
+- ask: |-
+    We've swapped the customer's ID and name by mistake. Both columns are of type `TEXT`. Would PostgreSQL reject this statement?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('Darren Powers', 'DP-13000', 'Consumer');
+    ```
+  one_of:
+    - "Yes. PostgreSQL knows that `Darren Powers` isn't a customer ID."
+    - "Yes. The values must be in alphabetical order."
+    - "No. Every constraint is satisfied, so we'd store a customer whose ID is `Darren Powers`."
+    - "No. PostgreSQL would put each value in the right column."
+  answer: "No. Every constraint is satisfied, so we'd store a customer whose ID is `Darren Powers`."
+
+- ask: |-
+    Our `CHECK` constraint only accepts `Consumer`, `Corporate` or `Home Office` as a segment. The column list is correct, but we've mixed up the values. What would happen?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('Consumer', 'Mick Brown', 'MB-18085');
+    ```
+  one_of:
+    - "PostgreSQL would reject the row because `MB-18085` isn't one of our three segments."
+    - "PostgreSQL would store a customer whose ID is `Consumer`."
+    - "PostgreSQL would notice the mix-up and put each value in the right column."
+    - "PostgreSQL would reject the row because `Consumer` can't be used as a customer ID."
+  answer: "PostgreSQL would reject the row because `MB-18085` isn't one of our three segments."
+
+- ask: |-
+    Which of the following values would PostgreSQL treat as strings?
+  any_of:
+    - "`'149.99'`"
+    - "`149.99`"
+    - "`'NULL'`"
+    - "`NULL`"
+  answer: ["`'149.99'`","`'NULL'`"]
+
+- ask: |-
+    A colleague who's used to another programming language has typed Phillina's ID between double quotation marks. What would PostgreSQL do?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ("PO-19195", 'Phillina Ober', 'Home Office');
+    ```
+  one_of:
+    - "Insert Phillina. Single and double quotation marks are interchangeable."
+    - "Insert Phillina, keeping the double quotation marks as part of her ID."
+    - "Report that there's no column called `PO-19195`."
+    - "Insert Phillina with a missing customer ID."
+  answer: "Report that there's no column called `PO-19195`."
+
+- ask: |-
+    Our table already contains this record, and `customer_id` is the primary key.
+
+    ```text
+     customer_id |     name      | segment
+    -------------+---------------+----------
+     DP-13000    | Darren Powers | Consumer
+    ```
+
+    What would happen if we executed this statement?
+
+    ```sql
+    INSERT INTO customers (customer_id, name, segment)
+    VALUES ('DP-13000', 'Darren P. Powers', 'Corporate');
+    ```
+  one_of:
+    - "Darren's record would be replaced with the new name and segment."
+    - "PostgreSQL would reject the row because the customer ID already exists."
+    - "We'd end up with two customers sharing the same ID."
+    - "PostgreSQL would only change the columns that are different."
+  answer: "PostgreSQL would reject the row because the customer ID already exists."
+
+- ask: |-
+    We insert Darren first and Phillina second. Will `SELECT * FROM customers;` always return them in that order?
+  one_of:
+    - "Yes. Rows always come back in the order we inserted them."
+    - "Yes, because the rows are sorted by customer ID."
+    - "No. SQL doesn't guarantee an order unless we ask for one with `ORDER BY`."
+  answer: "No. SQL doesn't guarantee an order unless we ask for one with `ORDER BY`."

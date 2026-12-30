@@ -1,0 +1,128 @@
+- ask: "A database client and a database server work together. Which one executes our SQL instructions?"
+  one_of:
+    - "The client."
+    - "The server."
+    - "The terminal."
+    - "The virtual machine."
+  answer: "The server."
+
+- ask: "What kind of program is `psql`?"
+  one_of:
+    - "A database server."
+    - "A database."
+    - "A database client."
+    - "An operating system."
+  answer: "A database client."
+
+- ask: |-
+    Which database would this command connect us to?
+
+    ```bash
+    psql -h database.superstore.example -p 5432 -U analyst -d superstore
+    ```
+  one_of:
+    - "`database.superstore.example`"
+    - "`5432`"
+    - "`analyst`"
+    - "`superstore`"
+  answer: "`superstore`"
+
+- ask: |-
+    What is `database.superstore.example` in this command?
+
+    ```bash
+    psql -h database.superstore.example -p 5432 -U analyst -d superstore
+    ```
+  one_of:
+    - "The host, which is the address of the computer running the database server."
+    - "The port."
+    - "The name of the database."
+    - "The username."
+  answer: "The host, which is the address of the computer running the database server."
+
+- ask: "PostgreSQL is running on the same computer as our client. Which host can we use to connect?"
+  one_of:
+    - "`5432`"
+    - "`localhost`"
+    - "`database.superstore.example`"
+    - "`postgres`"
+  answer: "`localhost`"
+
+- ask: "When a PostgreSQL server is first initialised, it creates a default database and an administrator account. What are they both called?"
+  one_of:
+    - "`superstore`"
+    - "`admin`"
+    - "`root`"
+    - "`postgres`"
+  answer: "`postgres`"
+
+- ask: |-
+    Which `psql` command gives us this information?
+
+    ```text
+    You are connected to database "postgres" as user "postgres"
+    via socket in "/var/run/postgresql" at port "5432".
+    ```
+  one_of:
+    - '`\l`'
+    - '`\q`'
+    - '`\conninfo`'
+    - '`pg_isready`'
+  answer: '`\conninfo`'
+
+- ask: "Which `psql` command lists the databases available on our server?"
+  one_of:
+    - '`\l`'
+    - '`\q`'
+    - '`\conninfo`'
+    - '`ls`'
+  answer: '`\l`'
+
+- ask: 'We leave `psql` with `\q`. What happens to the PostgreSQL server?'
+  one_of:
+    - "It stops."
+    - "It restarts."
+    - "It deletes our databases."
+    - "It keeps running in the background."
+  answer: "It keeps running in the background."
+
+- ask: |-
+    Here are two prompts. In which one can we type `\l`?
+
+    ```text
+    root@machine:/work#
+    postgres=#
+    ```
+  one_of:
+    - "`root@machine:/work#`"
+    - "`postgres=#`"
+    - "In both."
+    - "In neither."
+  answer: "`postgres=#`"
+
+- ask: 'What do we call the `psql` commands that begin with a backslash, such as `\l` and `\q`?'
+  one_of:
+    - "SQL statements."
+    - "Operating system commands."
+    - "Meta-commands."
+    - "Passwords."
+  answer: "Meta-commands."
+
+- ask: |-
+    We run this command in the Linux terminal.
+
+    ```sh
+    pg_isready -U postgres
+    ```
+
+    ```text
+    /var/run/postgresql:5432 - accepting connections
+    ```
+
+    What does the response tell us?
+  one_of:
+    - "The PostgreSQL server is running and ready."
+    - "We're connected to the `postgres` database."
+    - "The PostgreSQL server has stopped."
+    - "`psql` is still open."
+  answer: "The PostgreSQL server is running and ready."

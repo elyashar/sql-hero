@@ -1,0 +1,157 @@
+- ask: "Which kind of program do we need to connect to a database server?"
+  one_of:
+    - "A spreadsheet, such as Excel."
+    - "A database client, such as `psql`."
+    - "A web browser."
+    - "Another database server."
+  answer: "A database client, such as `psql`."
+
+- ask: "A superuser, such as `postgres`, has unrestricted privileges in PostgreSQL. Why isn't it a good idea to do our everyday work as a superuser?"
+  any_of:
+    - "A mistake could delete an entire database."
+    - "A mistake could change the permissions of other users."
+    - "A superuser can only read data, so we couldn't do our work."
+    - "A mistake could remove another user's account."
+  answer: ["A mistake could delete an entire database.","A mistake could change the permissions of other users.","A mistake could remove another user's account."]
+
+- ask: "Each user should only have the permissions they need to do their job. What's this principle called?"
+  one_of:
+    - "Database ownership."
+    - "Password authentication."
+    - "The principle of least privilege."
+    - "The client-server architecture."
+  answer: "The principle of least privilege."
+
+- ask: "Which of these is the SQL statement that creates a user?"
+  one_of:
+    - '`\du`'
+    - "`CREATE DATABASE superstore OWNER analyst;`"
+    - "`psql -U analyst -d superstore`"
+    - "`CREATE USER analyst;`"
+  answer: "`CREATE USER analyst;`"
+
+- ask: |-
+    Which parts of this statement are SQL keywords?
+
+    ```sql
+    CREATE USER analyst;
+    ```
+  any_of:
+    - "`CREATE`"
+    - "`USER`"
+    - "`analyst`"
+    - "`;`"
+  answer: ["`CREATE`","`USER`"]
+
+- ask: |-
+    Would these two statements have the same effect?
+
+    ```sql
+    CREATE USER analyst;
+    create user analyst;
+    ```
+  one_of:
+    - "Yes. SQL keywords aren't case-sensitive."
+    - "No. SQL keywords must be written in uppercase."
+    - "No. The second one would cause an error."
+  answer: "Yes. SQL keywords aren't case-sensitive."
+
+- ask: "SQL keywords work in uppercase and in lowercase. Why do people usually write them in uppercase?"
+  one_of:
+    - "PostgreSQL only understands keywords written in uppercase."
+    - "Statements written in uppercase run faster."
+    - "It's a convention. The keywords stand out from the names we've chosen, which makes a statement easier to read."
+    - "Lowercase keywords are reserved for superusers."
+  answer: "It's a convention. The keywords stand out from the names we've chosen, which makes a statement easier to read."
+
+- ask: |-
+    We type a statement, press **Enter** and the prompt changes. What is `psql` waiting for?
+
+    ```text
+    postgres=# CREATE USER analyst
+    postgres-#
+    ```
+  one_of:
+    - "A password."
+    - "The name of a database."
+    - "A semicolon to end the statement."
+    - "Nothing. The user has been created."
+  answer: "A semicolon to end the statement."
+
+- ask: |-
+    We create a user and PostgreSQL responds with `CREATE ROLE`. Why?
+
+    ```text
+    postgres=# CREATE USER analyst;
+    CREATE ROLE
+    ```
+  one_of:
+    - "In PostgreSQL, a user is a role that can log in."
+    - "It's an error. The user hasn't been created."
+    - "PostgreSQL has created a superuser."
+    - "PostgreSQL has created a database called `role`."
+  answer: "In PostgreSQL, a user is a role that can log in."
+
+- ask: |-
+    Here's the list of roles on our server. Which one is a superuser?
+
+    ```text
+     Role name |                         Attributes
+    -----------+------------------------------------------------------------
+     analyst   |
+     postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS
+    ```
+  one_of:
+    - "`analyst`"
+    - "`postgres`"
+    - "Both."
+    - "Neither."
+  answer: "`postgres`"
+
+- ask: |-
+    Who owns the database that this statement creates?
+
+    ```sql
+    CREATE DATABASE superstore OWNER analyst;
+    ```
+  one_of:
+    - "`postgres`"
+    - "`superstore`"
+    - "`analyst`"
+    - "Nobody."
+  answer: "`analyst`"
+
+- ask: |-
+    We run `CREATE USER analyst;` a second time and get this response. What has happened to the user we already had?
+
+    ```text
+    ERROR:  role "analyst" already exists
+    ```
+  one_of:
+    - "It's been deleted."
+    - "It's been replaced with a new one."
+    - "We now have two users called `analyst`."
+    - "Nothing. It's still there."
+  answer: "Nothing. It's still there."
+
+- ask: "We'd like to connect to the `superstore` database as the user `analyst`. Which command do we type in the Linux terminal?"
+  one_of:
+    - "`psql -U postgres -d postgres`"
+    - "`psql -U superstore -d analyst`"
+    - "`psql -U analyst -d superstore`"
+    - "`CREATE USER analyst;`"
+  answer: "`psql -U analyst -d superstore`"
+
+- ask: |-
+    One of these two prompts tells us we're connected as a superuser. Which one?
+
+    ```text
+    postgres=#
+    superstore=>
+    ```
+  one_of:
+    - "`postgres=#`"
+    - "`superstore=>`"
+    - "Both."
+    - "Neither."
+  answer: "`postgres=#`"

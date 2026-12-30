@@ -1,0 +1,277 @@
+- ask: |-
+    Imagine `customers` only contained these five rows.
+
+    ```text
+     customer_id |     name
+    -------------+---------------
+     HG-14845    | Harry Greene
+     HM-14860    | Harry Marie
+     HO-15230    | Harry Olson
+     DP-13000    | Darren Powers
+     PO-19195    | Phillina Ober
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT customer_id, name
+    FROM customers
+    WHERE name = 'Harry';
+    ```
+  one_of:
+    - "None. The `=` operator compares the entire value, and nobody is called just `Harry`."
+    - "Three, one for each Harry."
+    - "Four, including Darren."
+    - "Five."
+  answer: "None. The `=` operator compares the entire value, and nobody is called just `Harry`."
+
+- ask: |-
+    Imagine `customers` only contained these five rows.
+
+    ```text
+     customer_id |     name
+    -------------+---------------
+     HG-14845    | Harry Greene
+     HM-14860    | Harry Marie
+     HO-15230    | Harry Olson
+     DP-13000    | Darren Powers
+     PO-19195    | Phillina Ober
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT customer_id, name
+    FROM customers
+    WHERE name LIKE 'Harry%';
+    ```
+  one_of:
+    - "None."
+    - "One."
+    - "Three."
+    - "Four."
+  answer: "Three."
+
+- ask: |-
+    What do we call the text we give to `LIKE`, such as `'Harry%'`?
+  one_of:
+    - "An alias."
+    - "A pattern."
+    - "A subquery."
+    - "A delimiter."
+  answer: "A pattern."
+
+- ask: |-
+    What does the percent sign (`%`) stand for in a pattern?
+  one_of:
+    - "Exactly one character."
+    - "Any digit."
+    - "A percentage."
+    - "Any number of characters, including none at all."
+  answer: "Any number of characters, including none at all."
+
+- ask: |-
+    What does the underscore (`_`) stand for in a pattern?
+  one_of:
+    - "Exactly one character."
+    - "Any number of characters, including none at all."
+    - "A space."
+    - "The end of the text."
+  answer: "Exactly one character."
+
+- ask: |-
+    Imagine `customers` only contained these five rows.
+
+    ```text
+     customer_id |     name
+    -------------+---------------
+     HG-14845    | Harry Greene
+     HM-14860    | Harry Marie
+     HO-15230    | Harry Olson
+     DP-13000    | Darren Powers
+     PO-19195    | Phillina Ober
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT name
+    FROM customers
+    WHERE name LIKE '%arr%';
+    ```
+  one_of:
+    - "Three: the names that start with `Harry`."
+    - "Four: the three Harrys and Darren Powers."
+    - "Five."
+    - "None, because no name starts with `arr`."
+  answer: "Four: the three Harrys and Darren Powers."
+
+- ask: |-
+    Which of these patterns match a customer called `Harry Olson` when we use them with `LIKE`?
+  any_of:
+    - "`'Harry%'`"
+    - "`'%Olson'`"
+    - "`'harry%'`"
+    - "`'Harry_'`"
+    - "`'%rr%'`"
+  answer: ["`'Harry%'`","`'%Olson'`","`'%rr%'`"]
+
+- ask: |-
+    Imagine `customers` only contained these three rows.
+
+    ```text
+     customer_id |     name
+    -------------+--------------
+     HG-14845    | Harry Greene
+     HO-15230    | Harry Olson
+     HO-15234    | Harry Olson
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT customer_id, name
+    FROM customers
+    WHERE customer_id LIKE 'HO-1523_';
+    ```
+  one_of:
+    - "None."
+    - "One."
+    - "Two."
+    - "Three."
+  answer: "Two."
+
+- ask: |-
+    Imagine `customers` only contained these five rows.
+
+    ```text
+     customer_id |     name
+    -------------+---------------
+     HG-14845    | Harry Greene
+     HM-14860    | Harry Marie
+     HO-15230    | Harry Olson
+     DP-13000    | Darren Powers
+     PO-19195    | Phillina Ober
+    ```
+
+    There's also `NOT LIKE`. How many rows does this query return?
+
+    ```sql
+    SELECT name
+    FROM customers
+    WHERE name NOT LIKE 'Harry%';
+    ```
+  one_of:
+    - "None."
+    - "One."
+    - "Two."
+    - "Three."
+  answer: "Two."
+
+- ask: |-
+    Imagine `customers` only contained these five rows.
+
+    ```text
+     customer_id |     name
+    -------------+---------------
+     HG-14845    | Harry Greene
+     HM-14860    | Harry Marie
+     HO-15230    | Harry Olson
+     DP-13000    | Darren Powers
+     PO-19195    | Phillina Ober
+    ```
+
+    This pattern has no percent sign and no underscore. How many rows does the query return?
+
+    ```sql
+    SELECT name
+    FROM customers
+    WHERE name LIKE 'Harry';
+    ```
+  one_of:
+    - "None. Without `%` or `_`, `LIKE` behaves just like `=`."
+    - "Three."
+    - "Five."
+    - "The query fails, because a pattern needs a percent sign."
+  answer: "None. Without `%` or `_`, `LIKE` behaves just like `=`."
+
+- ask: |-
+    Imagine `products` only contained these three rows.
+
+    ```text
+                             name
+    ------------------------------------------------------
+     Safco Contoured Stacking Chairs
+     Office Star - Mesh Screen back chair with Vinyl seat
+     Avery 508
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT name
+    FROM products
+    WHERE name LIKE '%chair%';
+    ```
+  one_of:
+    - "None."
+    - "One. `LIKE` is case-sensitive, so `Chairs` doesn't match."
+    - "Two."
+    - "Three."
+  answer: "One. `LIKE` is case-sensitive, so `Chairs` doesn't match."
+
+- ask: |-
+    Imagine `products` only contained these three rows.
+
+    ```text
+                             name
+    ------------------------------------------------------
+     Safco Contoured Stacking Chairs
+     Office Star - Mesh Screen back chair with Vinyl seat
+     Avery 508
+    ```
+
+    This time we use `ILIKE`. How many rows does the query return?
+
+    ```sql
+    SELECT name
+    FROM products
+    WHERE name ILIKE '%chair%';
+    ```
+  one_of:
+    - "None."
+    - "One."
+    - "Two. `ILIKE` doesn't care about capital letters."
+    - "Three."
+  answer: "Two. `ILIKE` doesn't care about capital letters."
+
+- ask: |-
+    What's the difference between `LIKE` and `ILIKE`?
+  one_of:
+    - "`LIKE` is case-sensitive. `ILIKE` ignores the difference between capital and small letters."
+    - "`ILIKE` is case-sensitive. `LIKE` ignores the difference between capital and small letters."
+    - "`ILIKE` only works with numbers."
+    - "None. They're two spellings of the same operator."
+  answer: "`LIKE` is case-sensitive. `ILIKE` ignores the difference between capital and small letters."
+
+- ask: |-
+    `ILIKE` is a PostgreSQL extension. What does that mean for us?
+  one_of:
+    - "We have to install it before using it."
+    - "It only works in `psql`."
+    - "It's slower than `LIKE`, so we should avoid it."
+    - "We won't find it in every database engine."
+  answer: "We won't find it in every database engine."
+
+- ask: |-
+    Marketing wants every product with the word phone in its name, however it's capitalised. Which of these names does this condition match?
+
+    ```sql
+    WHERE name ILIKE '%phone%'
+    ```
+  any_of:
+    - "`AT&T 1080 Corded phone`"
+    - "`AT&T 841000 Phone`"
+    - "`AT&T 17929 Lendline Telephone`"
+    - "`Avery 508`"
+  answer: ["`AT&T 1080 Corded phone`","`AT&T 841000 Phone`","`AT&T 17929 Lendline Telephone`"]

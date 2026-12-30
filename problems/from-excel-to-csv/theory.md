@@ -40,7 +40,8 @@ Roxanne Rodriguez,Central
 Fred Suzuki,South
 ```
 
-**CSV** stands for **Comma-Separated Values**. It's a plain text file. In our example, each line contains one record and a comma separates the two values. The first line contains the column names. We call it the **header**.
+> [!NOTE]
+> **CSV** stands for **Comma-Separated Values**. It's a plain text file. In our example, each line contains one record and a comma separates the two values. The first line contains the column names. We call it the **header**.
 
 Remember when we agreed to use `snake_case`? We've applied the same convention to our headers. That explains why `Regional Manager` has become `regional_manager`.
 
@@ -55,7 +56,29 @@ product_code,product_name
 FUR-CH-10002880,Global High-Back Leather Tilter, Burgundy
 ```
 
-How many values can you see in the second line? We've got **two columns** in the header and **three values** underneath! How do we tell the programme reading the file that the second comma is part of the product's name?
+How many values can you see in the second line? We've got **two columns** in the header and **three values** underneath! 
+
+```mermaid
+block-beta
+    columns 11
+    v1["FUR-CH-10002880"]:3 c1[","]:1 v2["Global High-Back Leather Tilter"]:4 c2[","]:1 v3["Burgundy"]:2
+    space:11
+    h1["product_code"]:3 space:1 h2["product_name"]:4 space:1 h3["no column"]:2
+    v1 --> h1
+    v2 --> h2
+    v3 --> h3
+    classDef first fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+    classDef second fill:#dcfce7,stroke:#34a37b,color:#11543e
+    classDef third fill:#ffe4e6,stroke:#e45a6d,color:#8a142b
+    classDef comma fill:#f4f4f5,stroke:#a1a1aa,color:#3f3f46
+    class v1,h1 first
+    class v2,h2 second
+    class v3,h3 third
+    class c1,c2 comma
+    style h3 stroke-dasharray: 5 5
+```
+
+How do we tell the programme reading the file that the second comma is part of the product's name?
 
 <p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
 
@@ -64,6 +87,22 @@ We enclose the entire name in **double quotation marks**.
 ```csv
 product_code,product_name
 FUR-CH-10002880,"Global High-Back Leather Tilter, Burgundy"
+```
+
+```mermaid
+block-beta
+    columns 11
+    v1["FUR-CH-10002880"]:3 c1[","]:1 v2["#quot;Global High-Back Leather Tilter, Burgundy#quot;"]:7
+    space:11
+    h1["product_code"]:3 space:1 h2["product_name"]:7
+    v1 --> h1
+    v2 --> h2
+    classDef first fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+    classDef second fill:#dcfce7,stroke:#34a37b,color:#11543e
+    classDef comma fill:#f4f4f5,stroke:#a1a1aa,color:#3f3f46
+    class v1,h1 first
+    class v2,h2 second
+    class c1 comma
 ```
 
 > [!NOTE]
@@ -84,17 +123,21 @@ If you have Microsoft Excel installed, you can try exporting the files yourself.
 
 Go back to the original workbook and repeat the process for **People** and **Returns**. Name the files `people.csv` and `returns.csv` respectively.
 
-📖 You can find Microsoft's instructions for [Windows](https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files) and [macOS](https://support.microsoft.com/en-us/excel/file-formats-supported-in-excel-for-mac) here.
+> [!TIP]
+> 📖 You can find Microsoft's instructions for [Windows](https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files) and [macOS](https://support.microsoft.com/en-us/excel/file-formats-supported-in-excel-for-mac) here.
 
 ### What's UTF-8?
 
 Search for `Anna Häberlin` in the **Orders** worksheet. See the little dots above the `a`? How does Excel make sure PostgreSQL can read Anna's surname correctly?
 
-[**UTF-8**](https://www.w3.org/International/questions/qa-what-is-encoding) is a **character encoding**, a set of rules for storing text as numbers. If Excel writes the file using UTF-8 and the programme reading it assumes a different encoding, `Häberlin` might end up looking like `HÃ¤berlin`!
+> [!NOTE]
+> [**UTF-8**](https://www.w3.org/International/questions/qa-what-is-encoding) is a **character encoding**, a set of rules for storing text as numbers. If Excel writes the file using UTF-8 and the programme reading it assumes a different encoding, `Häberlin` might end up looking like `HÃ¤berlin`!
 
 ### Why does my CSV file use semicolons?
 
-Open `orders.csv` in a plain text editor. Depending on your regional settings, you might see semicolons separating the values. But didn't we just say that CSV stands for **Comma-Separated Values**? 🤔
+Open `orders.csv` in a plain text editor. Depending on your regional settings, you might see **semicolons** (`;`) separating the values. But didn't we just say that CSV stands for **Comma-Separated Values**?
+
+<p align="center"><img src="../../assets/thinking-cat.png" width="150" alt="The SQL Hero cat rests a paw on its chin and looks up at a question mark."></p>
 
 Imagine exporting just the **Row ID** and **Sales** columns for Phillina's first purchase. If you write decimal numbers using a full stop, the first two lines might look like this.
 

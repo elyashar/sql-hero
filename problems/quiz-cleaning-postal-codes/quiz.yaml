@@ -1,0 +1,200 @@
+- ask: |-
+    What is data cleaning?
+  one_of:
+    - "Deleting the rows we don't like."
+    - "Identifying problems in our data and deciding how to deal with them."
+    - "Removing the header from a CSV file."
+    - "Exporting a worksheet to a CSV file."
+  answer: "Identifying problems in our data and deciding how to deal with them."
+
+- ask: |-
+    The ZIP code of Linden, New Jersey, is `07036`, but the workbook says `7036`. How did it lose its leading zero?
+  one_of:
+    - "It was stored as a number, and the numbers `07036` and `7036` are the same."
+    - "It was stored as text, and text can't start with a zero."
+    - "PostgreSQL removed it during the import."
+    - "The CSV format doesn't allow zeros."
+  answer: "It was stored as a number, and the numbers `07036` and `7036` are the same."
+
+- ask: |-
+    As numbers, `07036` and `7036` are the same. What's the difference when we store them as text?
+  one_of:
+    - "None."
+    - "`'07036'` has five characters and `'7036'` has four."
+    - "`'7036'` is bigger."
+    - "Text can't contain digits."
+  answer: "`'07036'` has five characters and `'7036'` has four."
+
+- ask: |-
+    What does this query return?
+
+    ```sql
+    SELECT LENGTH('7036');
+    ```
+  one_of:
+    - "`4`, the number of characters in the string."
+    - "`7036`"
+    - "`5`"
+    - "`'four'`"
+  answer: "`4`, the number of characters in the string."
+
+- ask: |-
+    Here are three rows of `staging.orders`.
+
+    ```text
+     row_id |    country    |    city    | postal_code
+    --------+---------------+------------+-------------
+         62 | Canada        | Toronto    | M7A
+         99 | United States | Linden     | 7036
+       3572 | United States | Burlington | 05401
+    ```
+
+    How many of them meet both conditions of this `WHERE` clause?
+
+    ```sql
+    WHERE country = 'United States'
+      AND LENGTH(postal_code) = 4
+    ```
+  one_of:
+    - "None."
+    - "One: Linden."
+    - "Two: Linden and Burlington."
+    - "Three."
+  answer: "One: Linden."
+
+- ask: |-
+    We found 438 rows with a four-character US postal code. Does that mean we found 438 different postal codes?
+  one_of:
+    - "Yes. Every row has a different postal code."
+    - "No. Several rows can have the same postal code."
+    - "Yes. `COUNT(*)` only counts different values."
+    - "No. `COUNT(*)` counts columns, not rows."
+  answer: "No. Several rows can have the same postal code."
+
+- ask: |-
+    What does this query return?
+
+    ```sql
+    SELECT '0' || '7036' AS postal_code;
+    ```
+  one_of:
+    - "`07036`"
+    - "`7036`"
+    - "`70360`"
+    - "The number `7036` plus zero."
+  answer: "`07036`"
+
+- ask: |-
+    The `||` operator joins two strings together. What is this operation called?
+  one_of:
+    - "Normalisation."
+    - "Duplication."
+    - "Concatenation."
+    - "Referential integrity."
+  answer: "Concatenation."
+
+- ask: |-
+    What does `AS corrected` do in this query?
+
+    ```sql
+    SELECT postal_code, '0' || postal_code AS corrected
+    FROM staging.orders
+    WHERE row_id = 99;
+    ```
+
+    ```text
+     postal_code | corrected
+    -------------+-----------
+     7036        | 07036
+    (1 row)
+    ```
+  one_of:
+    - "It saves the corrected postal code in the table."
+    - "It creates a column called `corrected` in `staging.orders`."
+    - "It checks that the postal code is correct."
+    - "It gives the second column of the result the heading `corrected`."
+  answer: "It gives the second column of the result the heading `corrected`."
+
+- ask: |-
+    The postal code of row 99 is `7036`. We execute this query and see `07036` in the result. What's the postal code of row 99 in the table now?
+
+    ```sql
+    SELECT '0' || postal_code AS corrected
+    FROM staging.orders
+    WHERE row_id = 99;
+    ```
+  one_of:
+    - "`07036`. The query corrected it."
+    - "`7036`. A `SELECT` statement doesn't change the table."
+    - "`007036`."
+    - "`NULL`."
+  answer: "`7036`. A `SELECT` statement doesn't change the table."
+
+- ask: |-
+    Here are three rows of `staging.orders`.
+
+    ```text
+     row_id |    country    |    city    | postal_code
+    --------+---------------+------------+-------------
+         62 | Canada        | Toronto    | M7A
+         99 | United States | Linden     | 7036
+       3572 | United States | Burlington | 05401
+    ```
+
+    Which postal codes does this statement change?
+
+    ```sql
+    UPDATE staging.orders
+    SET postal_code = '0' || postal_code
+    WHERE country = 'United States'
+      AND LENGTH(postal_code) = 4;
+    ```
+  one_of:
+    - "Only Linden's, which becomes `07036`."
+    - "Linden's and Burlington's."
+    - "All three."
+    - "None."
+  answer: "Only Linden's, which becomes `07036`."
+
+- ask: |-
+    Here are three rows of `staging.orders`.
+
+    ```text
+     row_id |    country    |    city    | postal_code
+    --------+---------------+------------+-------------
+         62 | Canada        | Toronto    | M7A
+         99 | United States | Linden     | 7036
+       3572 | United States | Burlington | 05401
+    ```
+
+    This time we've forgotten the condition on the length. What happens?
+
+    ```sql
+    UPDATE staging.orders
+    SET postal_code = '0' || postal_code
+    WHERE country = 'United States';
+    ```
+  one_of:
+    - "Only Linden's postal code changes."
+    - "All three postal codes get a zero."
+    - "Linden's becomes `07036` and Burlington's becomes `005401`."
+    - "PostgreSQL rejects the statement."
+  answer: "Linden's becomes `07036` and Burlington's becomes `005401`."
+
+- ask: |-
+    We count 438 rows that need a leading zero. We start a transaction and our `UPDATE` statement responds with `UPDATE 9994`. What should we do?
+  one_of:
+    - "Execute `COMMIT;`. The more rows, the better."
+    - "Execute the `UPDATE` statement again."
+    - "Exit `psql`."
+    - "Execute `ROLLBACK;` and check the condition of our `WHERE` clause."
+  answer: "Execute `ROLLBACK;` and check the condition of our `WHERE` clause."
+
+- ask: |-
+    We've put the leading zero back in 438 rows of `staging.orders`. What happened to the Excel workbook and the CSV files?
+  one_of:
+    - "They were corrected as well."
+    - "They were deleted."
+    - "Nothing. They're unchanged."
+    - "The CSV files were corrected, but the workbook wasn't."
+  answer: "Nothing. They're unchanged."

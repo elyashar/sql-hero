@@ -1,0 +1,224 @@
+- ask: |-
+    What does the `<>` operator mean?
+  one_of:
+    - "Equal to."
+    - "Not equal to."
+    - "Greater than or equal to."
+    - "Less than."
+  answer: "Not equal to."
+
+- ask: |-
+    Which operator means less than or equal to?
+  one_of:
+    - "`<`"
+    - "`=<`"
+    - "`<=`"
+    - "`<>`"
+  answer: "`<=`"
+
+- ask: |-
+    We want the order lines worth more than 10,000 dollars. Which condition is written correctly?
+  one_of:
+    - "`WHERE sales > 10,000`"
+    - "`WHERE sales > 10000`"
+    - "`WHERE sales > '10.000'`"
+    - "`WHERE sales => 10000`"
+  answer: "`WHERE sales > 10000`"
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | discount
+    --------+----------
+          2 |      0.8
+        227 |      0.5
+       1064 |      0.4
+       4846 |      0.4
+       5895 |        0
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    WHERE discount > 0.4;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`2`"
+
+- ask: |-
+    What's the difference between `AND` and `OR`?
+  one_of:
+    - "With `AND`, a row is included if both conditions are true. With `OR`, at least one of them has to be true."
+    - "With `OR`, a row is included if both conditions are true. With `AND`, at least one of them has to be true."
+    - "`AND` is for numbers and `OR` is for text."
+    - "None. They can be swapped freely."
+  answer: "With `AND`, a row is included if both conditions are true. With `OR`, at least one of them has to be true."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id |  sales   |   profit
+    --------+----------+------------
+          2 |     3.54 |     -5.487
+        227 | 22638.48 | -1811.0784
+       1064 | 8159.952 |  -1359.992
+       4846 | 8399.976 |  1119.9968
+       5895 | 17499.95 |   8399.976
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    WHERE sales > 5000 AND profit < 0;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`2`"
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id |  sales   |   profit
+    --------+----------+------------
+          2 |     3.54 |     -5.487
+        227 | 22638.48 | -1811.0784
+       1064 | 8159.952 |  -1359.992
+       4846 | 8399.976 |  1119.9968
+       5895 | 17499.95 |   8399.976
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    WHERE sales > 15000 OR profit < 0;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`4`"
+
+- ask: |-
+    We combine `AND` and `OR` in the same `WHERE` clause without parentheses. Which one does PostgreSQL evaluate first?
+  one_of:
+    - "`AND`, just as multiplication comes before addition."
+    - "`OR`."
+    - "Whichever comes first, from left to right."
+    - "Neither. PostgreSQL rejects the query."
+  answer: "`AND`, just as multiplication comes before addition."
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id |  sales   | discount |   profit
+    --------+----------+----------+------------
+          2 |     3.54 |      0.8 |     -5.487
+        227 | 22638.48 |      0.5 | -1811.0784
+       1064 | 8159.952 |      0.4 |  -1359.992
+       4846 | 8399.976 |      0.4 |  1119.9968
+       5895 | 17499.95 |        0 |   8399.976
+    ```
+
+    How many rows does this query return?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    WHERE sales > 8000 AND discount = 0 OR profit < 0;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`4`"
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id |  sales   | discount |   profit
+    --------+----------+----------+------------
+          2 |     3.54 |      0.8 |     -5.487
+        227 | 22638.48 |      0.5 | -1811.0784
+       1064 | 8159.952 |      0.4 |  -1359.992
+       4846 | 8399.976 |      0.4 |  1119.9968
+       5895 | 17499.95 |        0 |   8399.976
+    ```
+
+    We've added a pair of parentheses. How many rows does the query return now?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    WHERE sales > 8000 AND (discount = 0 OR profit < 0);
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`3`"
+
+- ask: |-
+    We forget the parentheses in a `WHERE` clause that combines `AND` and `OR`. What does PostgreSQL do?
+  one_of:
+    - "It shows an error."
+    - "It adds the parentheses where we meant them."
+    - "It doesn't complain. It simply answers a different question."
+    - "It ignores the `OR` condition."
+  answer: "It doesn't complain. It simply answers a different question."
+
+- ask: |-
+    `NOT` turns a condition around. Which condition means the same as `NOT (discount = 0)`?
+  one_of:
+    - "`discount = 0`"
+    - "`discount <> 0`"
+    - "`discount < 0`"
+    - "`discount IS NULL`"
+  answer: "`discount <> 0`"
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id | discount |   profit
+    --------+----------+------------
+          2 |      0.8 |     -5.487
+        227 |      0.5 | -1811.0784
+       1064 |      0.4 |  -1359.992
+       4846 |      0.4 |  1119.9968
+       5895 |        0 |   8399.976
+    ```
+
+    Does a sale at full price ever lose money in these rows? What does this query return?
+
+    ```sql
+    SELECT COUNT(*)
+    FROM order_items
+    WHERE discount = 0 AND profit < 0;
+    ```
+  one_of:
+    - "`0`"
+    - "`1`"
+    - "`3`"
+    - "`5`"
+  answer: "`0`"

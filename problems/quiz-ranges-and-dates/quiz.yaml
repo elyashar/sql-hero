@@ -1,0 +1,198 @@
+- ask: |-
+    The comparison operators also work with dates. Which date is greater?
+  one_of:
+    - "The earlier one."
+    - "The later one."
+    - "The one with the bigger day number."
+    - "Neither. Dates can only be equal or different."
+  answer: "The later one."
+
+- ask: |-
+    Which condition finds the orders placed on or after 30 December 2026?
+  one_of:
+    - "`WHERE order_date >= '2026-12-30'`"
+    - "`WHERE order_date <= '2026-12-30'`"
+    - "`WHERE order_date > '2026-12-30'`"
+    - "`WHERE order_date = '30 or later'`"
+  answer: "`WHERE order_date >= '2026-12-30'`"
+
+- ask: |-
+    Which condition means the same as this one?
+
+    ```sql
+    WHERE order_date BETWEEN '2026-12-01' AND '2026-12-31'
+    ```
+  one_of:
+    - "`WHERE order_date > '2026-12-01' AND order_date < '2026-12-31'`"
+    - "`WHERE order_date >= '2026-12-01' AND order_date <= '2026-12-31'`"
+    - "`WHERE order_date >= '2026-12-01' OR order_date <= '2026-12-31'`"
+    - "`WHERE order_date = '2026-12-01' AND order_date = '2026-12-31'`"
+  answer: "`WHERE order_date >= '2026-12-01' AND order_date <= '2026-12-31'`"
+
+- ask: |-
+    Which of these order dates does this condition accept?
+
+    ```sql
+    WHERE order_date BETWEEN '2026-12-01' AND '2026-12-31'
+    ```
+  any_of:
+    - "30 November 2026"
+    - "1 December 2026"
+    - "31 December 2026"
+    - "1 January 2027"
+  answer: ["1 December 2026","31 December 2026"]
+
+- ask: |-
+    `BETWEEN` isn't just for dates. Which of these sales amounts does this condition accept?
+
+    ```sql
+    WHERE sales BETWEEN 1000 AND 2000
+    ```
+  any_of:
+    - "`999.99`"
+    - "`1000`"
+    - "`2000`"
+    - "`2000.01`"
+  answer: ["`1000`","`2000`"]
+
+- ask: |-
+    Imagine `order_items` only contained these five rows.
+
+    ```text
+     row_id |  sales
+    --------+----------
+          2 |     3.54
+        227 | 22638.48
+       1064 | 8159.952
+       4846 | 8399.976
+       5895 | 17499.95
+    ```
+
+    `NOT BETWEEN` gives us everything outside a range. How many rows does this query return?
+
+    ```sql
+    SELECT row_id
+    FROM order_items
+    WHERE sales NOT BETWEEN 5000 AND 10000;
+    ```
+  one_of:
+    - "`1`"
+    - "`2`"
+    - "`3`"
+    - "`4`"
+  answer: "`3`"
+
+- ask: |-
+    An order was placed on 30 December 2026 and shipped on 3 January 2027. What does PostgreSQL return for that order?
+
+    ```sql
+    SELECT ship_date - order_date AS days_to_ship
+    FROM orders;
+    ```
+  one_of:
+    - "`4`"
+    - "`-4`"
+    - "`2027-01-03`"
+    - "An error, because dates can't be subtracted."
+  answer: "`4`"
+
+- ask: |-
+    An order was shipped on the same day it was placed. What's the result of `ship_date - order_date` for that order?
+  one_of:
+    - "`0`"
+    - "`1`"
+    - "`NULL`"
+    - "The date of the order."
+  answer: "`0`"
+
+- ask: |-
+    What does `AS days_to_ship` do in this query?
+
+    ```sql
+    SELECT order_id, ship_date - order_date AS days_to_ship
+    FROM orders
+    ORDER BY days_to_ship DESC;
+    ```
+  one_of:
+    - "It creates a column called `days_to_ship` in the `orders` table."
+    - "It converts the result into text."
+    - "It checks that the order has shipped."
+    - "It gives our calculation a name, which we can also use in `ORDER BY`."
+  answer: "It gives our calculation a name, which we can also use in `ORDER BY`."
+
+- ask: |-
+    Imagine `orders` only contained these three rows.
+
+    ```text
+        order_id    | order_date | ship_date
+    ----------------+------------+------------
+     CA-2023-153623 | 2023-11-24 | 2023-12-05
+     US-2026-138618 | 2026-12-01 | 2026-12-08
+     CA-2026-143500 | 2026-12-30 | 2027-01-03
+    ```
+
+    Which order does this query return?
+
+    ```sql
+    SELECT order_id, ship_date - order_date AS days_to_ship
+    FROM orders
+    ORDER BY days_to_ship DESC
+    LIMIT 1;
+    ```
+  one_of:
+    - "`CA-2023-153623`, which took 11 days to ship."
+    - "`US-2026-138618`, which took 7 days to ship."
+    - "`CA-2026-143500`, which took 4 days to ship."
+    - "`CA-2026-143500`, the most recent order."
+  answer: "`CA-2023-153623`, which took 11 days to ship."
+
+- ask: |-
+    Imagine `orders` only contained these three rows.
+
+    ```text
+        order_id    | order_date | ship_date
+    ----------------+------------+------------
+     CA-2023-153623 | 2023-11-24 | 2023-12-05
+     US-2026-138618 | 2026-12-01 | 2026-12-08
+     CA-2026-143500 | 2026-12-30 | 2027-01-03
+    ```
+
+    We can use the same calculation in a `WHERE` clause. How many rows does this query return?
+
+    ```sql
+    SELECT order_id
+    FROM orders
+    WHERE ship_date - order_date >= 7;
+    ```
+  one_of:
+    - "None."
+    - "One."
+    - "Two."
+    - "Three."
+  answer: "Two."
+
+- ask: |-
+    Imagine `orders` only contained these three rows.
+
+    ```text
+        order_id    | order_date | ship_date
+    ----------------+------------+------------
+     CA-2023-153623 | 2023-11-24 | 2023-12-05
+     US-2026-138618 | 2026-12-01 | 2026-12-08
+     CA-2026-143500 | 2026-12-30 | 2027-01-03
+    ```
+
+    Logistics wants the orders placed in December 2026 that took seven days or more to ship. How many rows does this query return?
+
+    ```sql
+    SELECT order_id
+    FROM orders
+    WHERE order_date BETWEEN '2026-12-01' AND '2026-12-31'
+      AND ship_date - order_date >= 7;
+    ```
+  one_of:
+    - "None."
+    - "One: `US-2026-138618`."
+    - "Two."
+    - "Three."
+  answer: "One: `US-2026-138618`."

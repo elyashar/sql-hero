@@ -1,0 +1,144 @@
+- ask: |-
+    What does `SELECT` do in this statement?
+
+    ```sql
+    SELECT 'Hello, Superstore!';
+    ```
+  one_of:
+    - "It stores the text in our database."
+    - "It asks PostgreSQL to return a result."
+    - "It creates a table."
+    - "It connects us to the `superstore` database."
+  answer: "It asks PostgreSQL to return a result."
+
+- ask: "In SQL, what do we call a piece of text enclosed in single quotes, such as `'Hello, Superstore!'`?"
+  one_of:
+    - "A keyword."
+    - "An alias."
+    - "A string literal."
+    - "A function."
+  answer: "A string literal."
+
+- ask: "A customer buys three office chairs at 149.99 each. Which query calculates the total?"
+  one_of:
+    - "`SELECT 149.99 x 3;`"
+    - "`149.99 * 3;`"
+    - "`SELECT '149.99 * 3';`"
+    - "`SELECT 149.99 * 3;`"
+  answer: "`SELECT 149.99 * 3;`"
+
+- ask: |-
+    Why is the column in this result called `?column?`?
+
+    ```text
+    superstore=> SELECT 149.99 * 3;
+     ?column?
+    ----------
+       449.97
+    (1 row)
+    ```
+  one_of:
+    - "We haven't given the result a name."
+    - "The query has caused an error."
+    - "PostgreSQL doesn't know the result."
+    - "Our database doesn't have any tables."
+  answer: "We haven't given the result a name."
+
+- ask: |-
+    What is `total_price` in this query?
+
+    ```sql
+    SELECT 149.99 * 3 AS total_price;
+    ```
+  one_of:
+    - "A table in our database."
+    - "An alias, which is a temporary name for the result."
+    - "A string literal."
+    - "A built-in function."
+  answer: "An alias, which is a temporary name for the result."
+
+- ask: |-
+    Which parts of this query are SQL keywords?
+
+    ```sql
+    SELECT 'Office Chair' AS product_name;
+    ```
+  any_of:
+    - "`SELECT`"
+    - "`'Office Chair'`"
+    - "`AS`"
+    - "`product_name`"
+  answer: ["`SELECT`","`AS`"]
+
+- ask: |-
+    How many rows and columns will the result of this query have?
+
+    ```sql
+    SELECT
+        'Office Chair' AS product_name,
+        149.99 AS unit_price,
+        3 AS quantity;
+    ```
+  one_of:
+    - "3 rows, 1 column"
+    - "3 rows, 3 columns"
+    - "1 row, 3 columns"
+    - "1 row, 1 column"
+  answer: "1 row, 3 columns"
+
+- ask: |-
+    What is `current_database()` in this query?
+
+    ```text
+    superstore=> SELECT current_database();
+     current_database
+    ------------------
+     superstore
+    (1 row)
+    ```
+  one_of:
+    - "A string literal."
+    - "An alias."
+    - "A meta-command."
+    - "A built-in function."
+  answer: "A built-in function."
+
+- ask: "We'd like PostgreSQL to tell us which user we're connected as, whichever account we happen to be using. Which query should we write?"
+  one_of:
+    - "`SELECT current_user;`"
+    - "`SELECT current_user();`"
+    - "`SELECT 'analyst';`"
+    - "`SELECT username;`"
+  answer: "`SELECT current_user;`"
+
+- ask: "Both of these tell us which database we're connected to. Which one is SQL?"
+  one_of:
+    - '`\conninfo`'
+    - "`SELECT current_database();`"
+    - "Both."
+    - "Neither."
+  answer: "`SELECT current_database();`"
+
+- ask: "In PostgreSQL we write `SELECT current_database();`. In MySQL we'd write `SELECT DATABASE();`. What do we call these differences between database engines?"
+  one_of:
+    - "Aliases."
+    - "Meta-commands."
+    - "SQL dialects."
+    - "Operators."
+  answer: "SQL dialects."
+
+- ask: |-
+    Which query produces this result?
+
+    ```text
+     database_name | username
+    ---------------+----------
+     superstore    | analyst
+    (1 row)
+    ```
+  one_of:
+    - "`SELECT current_database(), current_user;`"
+    - "`SELECT database_name, username;`"
+    - "`SELECT current_database() AS database_name, current_user AS username;`"
+    - "`SELECT current_database() AS username, current_user AS database_name;`"
+  answer: "`SELECT current_database() AS database_name, current_user AS username;`"
