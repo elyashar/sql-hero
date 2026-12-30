@@ -1,0 +1,31 @@
+{
+  "id": "quiz-your-first-sql-query",
+  "quizChecks": [
+    "4fe1c2da1f923bc1e1a31f0c6676a7cb7eb03b088820958edc08a24bd2c069a6",
+    "9e753b4764e011fcafee29967998349f86faf6b72135721d19ff615594ec12c2",
+    "546cec72b5762648bc47cd4a3855550c3add55a9e5a2fe45061cd755ade02122",
+    "5550b6b29381b76441b5cd1b2579ef4750c427f2132ce00f58a12d5d906fa7ca",
+    "1030f2f47749bb33cd1533a1ec1b2b942dd254d39096d00da0a75b4df6303afc",
+    "3dd44f4c882d865b8b508bb7f444225d76561170c6be7da15b211f7f7df0b22f",
+    "b447a48c83f9d162c69c6f89d8fc0a6447950ddac970c393b6f0c9d01a36dc7f",
+    "b2d5020ffa7d36477f9b440549d5372447c4376cf7797491232be13dfd5588e2",
+    "125fc8488bc982efddca2e69b92225382d38fb97c05cfb4da94e2babf8da830a",
+    "13ea18c0ae4bdb23351f7b187deddb56e7a2ab4afae7b3c1a51cc876416958b0",
+    "0473d3e0d202fde33c912c6152fdf87c092e174eae11ae0b72cceb6d5562a54a",
+    "b323534945f946f3366f12872a1bf22a7bc4b502c0f346f3e4179ce14310aa6c"
+  ],
+  "attempts": [
+    {
+      "at": "2026-12-30T17:27:03.950Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T17:27:50.056Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T17:27:53.350Z",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  [
+    "A database client, such as `psql`."
+  ],
+  [
+    "A mistake could delete an entire database.",
+    "A mistake could change the permissions of other users.",
+    "A mistake could remove another user's account."
+  ],
+  [
+    "The principle of least privilege."
+  ],
+  [
+    "`CREATE USER analyst;`"
+  ],
+  [
+    "`CREATE`",
+    "`USER`"
+  ],
+  [
+    "Yes. SQL keywords aren't case-sensitive."
+  ],
+  [
+    "It's a convention. The keywords stand out from the names we've chosen, which makes a statement easier to read."
+  ],
+  [
+    "A semicolon to end the statement."
+  ],
+  [
+    "In PostgreSQL, a user is a role that can log in."
+  ],
+  [
+    "`postgres`"
+  ],
+  [
+    "`analyst`"
+  ],
+  [
+    "Nothing. It's still there."
+  ],
+  [
+    "`psql -U analyst -d superstore`"
+  ],
+  [
+    "`postgres=#`"
+  ]
+]

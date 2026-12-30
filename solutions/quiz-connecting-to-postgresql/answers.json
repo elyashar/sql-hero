@@ -1,0 +1,38 @@
+[
+  [
+    "The server."
+  ],
+  [
+    "A database client."
+  ],
+  [
+    "`superstore`"
+  ],
+  [
+    "The host, which is the address of the computer running the database server."
+  ],
+  [
+    "`localhost`"
+  ],
+  [
+    "`postgres`"
+  ],
+  [
+    "`\\conninfo`"
+  ],
+  [
+    "`\\l`"
+  ],
+  [
+    "It keeps running in the background."
+  ],
+  [
+    "`postgres=#`"
+  ],
+  [
+    "Meta-commands."
+  ],
+  [
+    "The PostgreSQL server is running and ready."
+  ]
+]

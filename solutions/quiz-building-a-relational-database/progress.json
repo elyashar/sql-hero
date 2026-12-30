@@ -1,0 +1,105 @@
+{
+  "id": "quiz-building-a-relational-database",
+  "quizChecks": [
+    "86e750506f560a8045d72062d76065678d766afea3a565123859af72f32d7105",
+    "b8fc5e783f6b330826069f1d5f6bd690f15d7a80ee780f6c6516a4aa0a66a559",
+    "993c23726a52bcf0203b1ea5bce22cf0b264c8b49770cba3814e1814828f1462",
+    "8b0d46eb489fa1d34788fc16c8d1023db5adbcc0ef90bbb45b656ba23ef441d6",
+    "c4a397fb05a925ee6dc658537c8100d7d5cad965bbc89f242225e375961ae12e",
+    "ac3ed55bf555ab94d6f710c0b944cb18210dde8d94ed0c44271f3b1b58a72f50",
+    "7bd14fd0f93e6314a2e5edf5b52104de2105cfafcd5a90090936f5480f375ef6",
+    "7fee4e1d39dbabaf8953ae88034b7dd406a1a843dc593e44b463c1bca24ca36a",
+    "b10ab245057234fb0bb9fbbabfd92914ecdb689a539329cbf728a0d947447ee2",
+    "036ab0428cbf282cc710b7466d552f6b0be8a5f975e853bc82b56fee26518b2a"
+  ],
+  "attempts": [
+    {
+      "at": "2026-12-29T10:47:12.717Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:15:24.982Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:15:31.628Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:16:56.295Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:17:04.729Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:18:12.150Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:18:54.149Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:19:48.046Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:19:52.749Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:20:38.401Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:20:53.893Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:22:11.053Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:22:14.928Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:23:17.072Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:23:39.549Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:23:43.166Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:23:45.735Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:24:08.392Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:24:15.852Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:24:19.730Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:24:24.016Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-29T17:24:26.946Z",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "quiz-connecting-to-postgresql",
+  "quizChecks": [
+    "00273a0b46ea2bd07329b61d4193c45e063cd01bc76c8863d3f8ca83eaf82c01",
+    "f479a68392a837a2a28f4492be7d45ab4688ac207fbd25ad82352c6a9841782b",
+    "5af9ea273a4ff124694dc181f5e89504f197d27400e199f9be08dab811f3060b",
+    "cfa1c0d158f5a5dd23f1f09306916ad23b762f052ba95088581fafda336f0454",
+    "ec8d9a6fdfcbafa1317fdd979b1a8f8613e87bcedf89951d9424875f457d66c0",
+    "7014500ea67bdba36dd2af8b033d84f1acb35f553e1ab63ab6d59ac925191a72",
+    "60f8c9b0934e02f8b082b8463cf52affc2a08123909fb91dde3d3b06bf4c5193",
+    "649d78bd0f27477ab2ae9b91cd2eccef59112309801b2518dccf54ba7c444503",
+    "a561552d598a35f093b99ac40d724852b0779e3691303b81d5a7dc72462f92e8",
+    "41fc4aea90ae6a4f8b3ca52c0cb3ca4465ede774af5f6717d1722cfdcbf2f705",
+    "c7fe5dcc7c377d62bb2494033d3d500fc996ddb5d478243a509f75e687207717",
+    "6adea659ee30b5aa3ca1f7dc7a5851563215fbeb47c39e555c2575dc71a0ca8b"
+  ],
+  "attempts": [
+    {
+      "at": "2026-12-30T16:22:21.155Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:22:26.589Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:22:40.518Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:23:25.728Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:23:45.757Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:23:49.956Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:23:52.628Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:23:58.290Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:24:15.174Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:24:20.959Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:25:10.544Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:25:13.623Z",
+      "passed": false
+    },
+    {
+      "at": "2026-12-30T16:25:15.932Z",
+      "passed": true
+    }
+  ]
+}

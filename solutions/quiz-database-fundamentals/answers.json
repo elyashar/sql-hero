@@ -1,9 +1,9 @@
 [
   [
-    "To reduce data duplication and improve data consistency."
+    "Structured Query Language"
   ],
   [
-    "Structured Query Language"
+    "Relational Database Management System"
   ],
   [
     "PostgreSQL",
@@ -14,13 +14,18 @@
     "A single record."
   ],
   [
+    "`price` is a column.",
+    "The details of the Office Chair are a row.",
+    "`149.99` is a value."
+  ],
+  [
     "SQL is a language, and PostgreSQL is software that executes SQL instructions."
   ],
   [
     "On your laptop.",
-    "Inside a Docker container.",
+    "Inside a virtual machine.",
     "On a cloud server.",
-    "Inside a virtual machine."
+    "Inside a Docker container."
   ],
   [
     "Installing, updating and removing software."

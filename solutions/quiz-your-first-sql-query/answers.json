@@ -1,0 +1,39 @@
+[
+  [
+    "It asks PostgreSQL to return a result."
+  ],
+  [
+    "A string literal."
+  ],
+  [
+    "`SELECT 149.99 * 3;`"
+  ],
+  [
+    "We haven't given the result a name."
+  ],
+  [
+    "An alias, which is a temporary name for the result."
+  ],
+  [
+    "`SELECT`",
+    "`AS`"
+  ],
+  [
+    "1 row, 3 columns"
+  ],
+  [
+    "A built-in function."
+  ],
+  [
+    "`SELECT current_user;`"
+  ],
+  [
+    "`SELECT current_database();`"
+  ],
+  [
+    "SQL dialects."
+  ],
+  [
+    "`SELECT current_database() AS database_name, current_user AS username;`"
+  ]
+]

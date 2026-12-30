@@ -2,7 +2,7 @@
 
 # SQL Hero
 
-![SQL Hero — A caped cat wields the primary key against a spreadsheet monster.](assets/sql-hero.png)
+![SQL Hero — The Primary Key. An orange tabby carries a key across the rooftops towards a database.](assets/sql-hero.webp)
 
 Learn SQL by helping Superstore move its data from Excel to PostgreSQL.
 
@@ -22,132 +22,178 @@ The course runs on PostgreSQL 17 in an isolated virtual machine. You don’t nee
 
 ## Your progress
 
-28 of 78 solved.
+31 of 124 solved.
 
 ### Getting Started with SQL
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
 | Welcome to Superstore! | Solved | 1 |
+| Quiz: Superstore's Data | Solved | 2 |
 | Databases and SQL | Solved | 1 |
 | Meet PostgreSQL | Solved | 1 |
-| Quiz: Database Fundamentals | Solved | 2 |
+| Quiz: Database Fundamentals | Solved | 4 |
 | Connecting to PostgreSQL | Solved | 1 |
-| Creating Users and Databases | Solved | 1 |
+| Quiz: Connecting to PostgreSQL | Solved | 13 |
+| Creating Users and Databases | Solved | 2 |
+| Quiz: Users and Databases | Solved | 1 |
 | Your First SQL Query | Solved | 1 |
+| Quiz: Your First SQL Query | Solved | 3 |
 
 ### Designing Your First Table
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
 | Understanding Tables and Schemas | Solved | 1 |
+| Quiz: Tables and Schemas | — | 0 |
 | Understanding Data Types | Solved | 1 |
 | Quiz: Choosing the Right Data Type | Solved | 2 |
 | Creating Your First Table | Solved | 1 |
+| Quiz: Creating a Table | — | 0 |
 | Understanding NULL and NOT NULL | Solved | 1 |
+| Quiz: NULL and NOT NULL | — | 0 |
 | Primary Keys and Unique Constraints | Solved | 1 |
+| Quiz: Primary Keys and Unique Constraints | — | 0 |
 | The CHECK Constraint | Solved | 1 |
-| Quiz: Tables, Data Types and Constraints | Not yet | 38 |
+| Quiz: The CHECK Constraint | — | 0 |
 
 ### Working with Data
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
 | Inserting Your First Records | Solved | 1 |
+| Quiz: Inserting Records | — | 0 |
 | Missing Values and Apostrophes | Solved | 1 |
+| Quiz: Missing Values and Apostrophes | — | 0 |
 | Finding Specific Records | Solved | 1 |
+| Quiz: Finding Specific Records | — | 0 |
 | Updating Records | Solved | 1 |
+| Quiz: Updating Records | — | 0 |
 | Deleting Records | Solved | 1 |
+| Quiz: Deleting Records | — | 0 |
 | Transactions and Rollbacks | Solved | 1 |
+| Quiz: Transactions and Rollbacks | — | 0 |
 | Practical Exercise: Customer Maintenance | Solved | 1 |
-| Quiz: Working with Data | Solved | 7 |
 
 ### Building a Relational Database
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
 | One Customer, Many Orders | Solved | 1 |
+| Quiz: One Customer, Many Orders | — | 0 |
 | Connecting Tables with Foreign Keys | Solved | 1 |
+| Quiz: Foreign Keys | — | 0 |
 | Protecting Related Records | Solved | 1 |
+| Quiz: Protecting Related Records | — | 0 |
 | Building the Product Catalogue | Solved | 1 |
+| Quiz: The Product Catalogue | — | 0 |
 | Many-to-Many Relationships | Solved | 1 |
+| Quiz: Many-to-Many Relationships | — | 0 |
 | Recording Returns | Solved | 1 |
+| Quiz: Recording Returns | — | 0 |
 | Practical Exercise: A Returned Order | — | 0 |
-| Quiz: Building a Relational Database | — | 0 |
 
 ### Migrating Superstore's Data
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
 | From Excel to CSV | — | 0 |
+| Quiz: From Excel to CSV | — | 0 |
 | Importing CSV Files with psql | — | 0 |
+| Quiz: Importing CSV Files | — | 0 |
 | Cleaning Postal Codes | — | 0 |
+| Quiz: Cleaning Postal Codes | — | 0 |
 | Which Harry Olson? | — | 0 |
+| Quiz: Which Harry Olson? | — | 0 |
 | Migrating Customers and Products | — | 0 |
+| Quiz: Migrating Customers and Products | — | 0 |
 | Migrating Orders | — | 0 |
+| Quiz: Migrating Orders | — | 0 |
 | Matching Products to Order Items | — | 0 |
+| Quiz: Matching Products to Order Items | — | 0 |
 | Practical Exercise: Finishing the Migration | — | 0 |
-| Quiz: Migrating Superstore's Data | — | 0 |
 
 ### Asking Questions
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
 | Sorting and Limiting Results | — | 0 |
+| Quiz: Sorting and Limiting Results | — | 0 |
 | Combining Conditions | — | 0 |
+| Quiz: Combining Conditions | — | 0 |
 | Ranges and Dates | — | 0 |
+| Quiz: Ranges and Dates | — | 0 |
 | Searching Text | — | 0 |
+| Quiz: Searching Text | — | 0 |
 | Calculating with Columns | — | 0 |
+| Quiz: Calculating with Columns | — | 0 |
 | Practical Exercise: The Year-End Review | — | 0 |
-| Quiz: Asking Questions | — | 0 |
 
 ### Summarising Data
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
 | Counting Rows | — | 0 |
+| Quiz: Counting Rows | — | 0 |
 | Totals and Averages | — | 0 |
+| Quiz: Totals and Averages | — | 0 |
 | Grouping Rows | — | 0 |
+| Quiz: Grouping Rows | — | 0 |
 | Filtering Groups | — | 0 |
+| Quiz: Filtering Groups | — | 0 |
 | Grouping by Dates | — | 0 |
+| Quiz: Grouping by Dates | — | 0 |
 | Practical Exercise: The Board Meeting | — | 0 |
-| Quiz: Summarising Data | — | 0 |
 
 ### Joining Tables
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
 | Joining Two Tables | — | 0 |
+| Quiz: Joining Two Tables | — | 0 |
 | Joining Several Tables | — | 0 |
+| Quiz: Joining Several Tables | — | 0 |
 | Summarising Joined Tables | — | 0 |
+| Quiz: Summarising Joined Tables | — | 0 |
 | Rows Without a Match | — | 0 |
+| Quiz: Rows Without a Match | — | 0 |
 | Measuring Returns | — | 0 |
+| Quiz: Measuring Returns | — | 0 |
 | Practical Exercise: The Action Plan | — | 0 |
-| Quiz: Joining Tables | — | 0 |
 
 ### Evolving the Database
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
 | Closing the Harry Olson Case | — | 0 |
+| Quiz: Closing the Harry Olson Case | — | 0 |
 | Adding a Column | — | 0 |
+| Quiz: Adding a Column | — | 0 |
 | Regions and Managers | — | 0 |
+| Quiz: Regions and Managers | — | 0 |
 | Shipping Addresses | — | 0 |
+| Quiz: Shipping Addresses | — | 0 |
 | Views | — | 0 |
+| Quiz: Views | — | 0 |
 | Indexes | — | 0 |
+| Quiz: Indexes | — | 0 |
 | Practical Exercise: Retiring the Staging Area | — | 0 |
-| Quiz: Evolving the Database | — | 0 |
 
 ### Answering Tougher Questions
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
 | Subqueries and the Average Order | — | 0 |
+| Quiz: Subqueries and the Average Order | — | 0 |
 | Common Table Expressions | — | 0 |
+| Quiz: Common Table Expressions | — | 0 |
 | Window Functions | — | 0 |
+| Quiz: Window Functions | — | 0 |
 | Ranking Customers | — | 0 |
+| Quiz: Ranking Customers | — | 0 |
 | Comparing Months with LAG | — | 0 |
+| Quiz: Comparing Months with LAG | — | 0 |
 | Making Decisions with CASE | — | 0 |
+| Quiz: Making Decisions with CASE | — | 0 |
 | Final Project: One Last Email | — | 0 |
-| Quiz: Answering Tougher Questions | — | 0 |
 | You're a SQL Hero! | — | 0 |

@@ -1,0 +1,37 @@
+[
+  [
+    "One customer, one order and three order items."
+  ],
+  [
+    "`customers`"
+  ],
+  [
+    "The foreign key would prevent the insert."
+  ],
+  [
+    "It can contain the same ID in several rows.",
+    "It references the primary key of `customers`."
+  ],
+  [
+    "PostgreSQL would reject the deletion."
+  ],
+  [
+    "The Excel code sometimes appears with different names. We kept it and gave each catalogue entry its own ID."
+  ],
+  [
+    "How many chairs Vivek bought.",
+    "The discount on Vivek's purchase.",
+    "The profit on that particular line."
+  ],
+  [
+    "The same product can appear on two different lines of the same order."
+  ],
+  [
+    "The primary key on `returns.order_id`."
+  ],
+  [
+    "The customer who placed the order.",
+    "The product being purchased.",
+    "The order itself."
+  ]
+]
