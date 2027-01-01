@@ -22,7 +22,7 @@ The course runs on PostgreSQL 17 in an isolated virtual machine. You don’t nee
 
 ## Your progress
 
-31 of 124 solved.
+32 of 124 solved.
 
 ### Getting Started with SQL
 
@@ -45,7 +45,7 @@ The course runs on PostgreSQL 17 in an isolated virtual machine. You don’t nee
 | Exercise | Result | Attempts |
 | --- | --- | --- |
 | Understanding Tables and Schemas | Solved | 1 |
-| Quiz: Tables and Schemas | — | 0 |
+| Quiz: Tables and Schemas | Solved | 5 |
 | Understanding Data Types | Solved | 1 |
 | Quiz: Choosing the Right Data Type | Solved | 2 |
 | Creating Your First Table | Solved | 1 |

@@ -1,0 +1,39 @@
+[
+  [
+    "`customers`"
+  ],
+  [
+    "`customer_id`"
+  ],
+  [
+    "`products`",
+    "`order_items`"
+  ],
+  [
+    "No. They're conventions we've chosen ourselves. Following them consistently makes our database easier to understand."
+  ],
+  [
+    "One database, three schemas and seven tables."
+  ],
+  [
+    "`accounting.invoices`"
+  ],
+  [
+    "The schema."
+  ],
+  [
+    "`public`"
+  ],
+  [
+    "The command we executed was `\\dn`.",
+    "Our database contains one schema.",
+    "PostgreSQL created `public` for us. It's the default schema."
+  ],
+  [
+    "Our database doesn't contain any tables yet."
+  ],
+  [
+    "The overall design and structure of a database.",
+    "A named container inside a database that holds tables and other objects."
+  ]
+]
