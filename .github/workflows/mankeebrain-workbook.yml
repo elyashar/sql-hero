@@ -1,0 +1,81 @@
+# Added by MankeeBrain. Builds your course workbook and publishes it with GitHub Pages.
+# It runs only when you press Publish in the app. Pushing a backup never starts it.
+name: Publish workbook
+run-name: Publish workbook${{ inputs.notes && ' with notes' || '' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: Include my notes on the website
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build workbook
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out your backup
+        uses: actions/checkout@v7
+        with:
+          path: student
+          persist-credentials: false
+      - name: Check out the workbook generator
+        uses: actions/checkout@v7
+        with:
+          repository: mankee-brain/course-workbook
+          ref: v1
+          path: generator
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: generator/package-lock.json
+      - name: Restore pages from the last build
+        uses: actions/cache/restore@v6
+        with:
+          path: generator/.workbook-cache
+          key: workbook-${{ inputs.notes }}-${{ github.run_id }}
+          restore-keys: |
+            workbook-${{ inputs.notes }}-
+      - name: Install the generator
+        working-directory: generator
+        run: npm ci
+      - name: Build workbook
+        working-directory: generator
+        env:
+          COURSE_DIR: ../student
+          INCLUDE_NOTES: ${{ inputs.notes }}
+        run: npm run build
+      - name: Keep pages for the next build
+        uses: actions/cache/save@v6
+        with:
+          path: generator/.workbook-cache
+          key: workbook-${{ inputs.notes }}-${{ github.run_id }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: generator/dist
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

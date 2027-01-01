@@ -20,6 +20,13 @@ The course runs on PostgreSQL 17 in an isolated virtual machine. You don’t nee
 > [!NOTE]
 > The Superstore workbook used throughout this course comes from [Tableau Public’s sample data collection](https://public.tableau.com/app/learn/sample-data).
 
+## Course Workbook
+
+Check your progress here 👉 [elyashar.github.io/sql-hero](https://elyashar.github.io/sql-hero/)
+
+> [!NOTE]
+> The website is **public**, and it goes online when its owner presses **Publish** in MankeeBrain. On GitHub’s **free plan** the course repository has to be **public** too. On a **paid plan** such as GitHub Pro, the repository can be **private** while the website stays public.
+
 ## Your progress
 
 36 of 124 solved.
