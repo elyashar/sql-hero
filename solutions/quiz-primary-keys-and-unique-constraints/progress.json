@@ -1,0 +1,43 @@
+{
+  "id": "quiz-primary-keys-and-unique-constraints",
+  "quizChecks": [
+    "86d7f9c5a7422b291b519f3b9b282add004ddc1482bd4375dbf2a401d43fc49d",
+    "1645519f252c49e7e5969b527d61c16676392be49bbe7ca7cc9e9d91c2d411b4",
+    "c41961f58ed2d3ca170e02ef1535dd1417854bbcb96c7b661996b77c8d6f1d94",
+    "e621c5ed6cabaf2bf98722fea902b068518828de66c32c332dac7400f548e5f9",
+    "1fe6e89a98809a6f3a6766f46476a9242c18ac46b134c081de680d29cdea2267",
+    "0e41d173992dfcf27aefb9d65f9c59e3f9f2ceefe06bf78cbb6b853cc45fef54",
+    "96aa15a879c533725a9583b7bc05be895517825d4cca7f1b518850e7d498e8a1",
+    "b3f68768d673cf38e7907aa5fc77314c57fb313e776f430d94325a2dec95d49e",
+    "b84339a131e8d5d4ec3e2baa83ddbffaf8b2cc603092ff71fcd99bde6e2b2eac",
+    "46109d3e08e4192c9f675d0b8c50618ccc7edd418c3403c4cb8c01dbdfc15a51",
+    "9a28f697feb3b2b28943dcb8ae636ba6b849ebb937a602a35ff2aade47d4d6ea",
+    "78a834dfe823ed5062bdf65edbf58a811f1139121c0a7d3a5c8ee9ac40d1fb1e",
+    "df4dd59eb258692df8c9366e451a4a16c1a189a5ce3b5f8e6055e99e73828655",
+    "c0ab934ce387f2b2e67ce0d5cc6afe8636275eeda6507aa78b79cf47be3521b2",
+    "1b14f117d60176112d27c0e02cf284c730237b72f3faab234dcc717d2267b29b",
+    "f04f4ca348a228ba183ca031ea77fa789b2a777747e7da98ddea232061e9e434"
+  ],
+  "attempts": [
+    {
+      "at": "2027-01-01T15:51:17.772Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-01T15:51:50.053Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-01T15:52:05.231Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-01T15:52:09.688Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-01T15:52:32.816Z",
+      "passed": true
+    }
+  ]
+}

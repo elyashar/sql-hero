@@ -1,0 +1,51 @@
+[
+  [
+    "Yes. Both rows have an ID and a name, and nothing forces the IDs to be different."
+  ],
+  [
+    "A column, or a combination of columns, that uniquely identifies each row of a table."
+  ],
+  [
+    "Several customers can share the same name."
+  ],
+  [
+    "Yes, as long as the new customer has a different customer ID."
+  ],
+  [
+    "The IDs contain letters, numbers and a hyphen."
+  ],
+  [
+    "Two rows can't have the same primary key value.",
+    "A primary key can't contain `NULL`."
+  ],
+  [
+    "Yes. A primary key only has to be unique within its own table."
+  ],
+  [
+    "No. A primary key already guarantees that its values are unique and not null."
+  ],
+  [
+    "A composite primary key."
+  ],
+  [
+    "`membership_number TEXT UNIQUE`"
+  ],
+  [
+    "No. By default, PostgreSQL considers null values distinct from one another."
+  ],
+  [
+    "PostgreSQL rejects it. Darren already has that number."
+  ],
+  [
+    "One primary key and as many `UNIQUE` constraints as we need."
+  ],
+  [
+    "`ALTER TABLE customers ADD PRIMARY KEY (customer_id);`"
+  ],
+  [
+    "The name PostgreSQL has given to our primary key constraint."
+  ],
+  [
+    "A unique index."
+  ]
+]

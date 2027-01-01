@@ -1,0 +1,39 @@
+[
+  [
+    "Missing or unknown information."
+  ],
+  [
+    "The notebook is free. We don't know the price of the chair yet."
+  ],
+  [
+    "`NULL`"
+  ],
+  [
+    "By default, `psql` displays null values as blank spaces."
+  ],
+  [
+    "It changes how `psql` displays null values in our current session."
+  ],
+  [
+    "`NULL`"
+  ],
+  [
+    "A rule that restricts the data we can store in a table."
+  ],
+  [
+    "Only `segment`."
+  ],
+  [
+    "`ALTER TABLE customers ALTER COLUMN name SET NOT NULL;`"
+  ],
+  [
+    "`customer_id`",
+    "`name`"
+  ],
+  [
+    "`'Darren Powers'`",
+    "`''`",
+    "`'NULL'`",
+    "`'   '` (three spaces)"
+  ]
+]

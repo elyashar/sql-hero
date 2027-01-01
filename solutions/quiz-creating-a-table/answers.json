@@ -1,0 +1,40 @@
+[
+  [
+    "The name of the column and its data type."
+  ],
+  [
+    "There's a comma after the last column definition."
+  ],
+  [
+    "`public`"
+  ],
+  [
+    "A closing parenthesis."
+  ],
+  [
+    "Press Ctrl+C."
+  ],
+  [
+    "The table lives in the `public` schema.",
+    "The table belongs to the user `analyst`.",
+    "Our database contains one table."
+  ],
+  [
+    "`\\d customers`"
+  ],
+  [
+    "All the columns."
+  ],
+  [
+    "The table has its columns, but we haven't inserted any data yet."
+  ],
+  [
+    "Our `customers` table. In PostgreSQL, a table is a type of relation."
+  ],
+  [
+    "It notices that the table already exists and skips its creation."
+  ],
+  [
+    "No. `IF NOT EXISTS` only checks whether a table with that name already exists."
+  ]
+]

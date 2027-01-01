@@ -1,0 +1,35 @@
+{
+  "id": "quiz-creating-a-table",
+  "quizChecks": [
+    "f8bb48f5f1b69f8582b8d8765e7488dc2c5c0cdb34f0f02496c6cc4738369cd7",
+    "26eb72e72e60b305fcb56adf3c8828075a04ce61acc47de0a648f21f1f0004f6",
+    "861fe61049ffa05aee71bef9eaac1be64e8243e7f1a23fdb78173003af6eca3b",
+    "5fb61d6106e04379347fe90d39f7d0f0399f7c1532c4189cb0f0ac1fed1eeb8e",
+    "b5fce44d6c61309fe842614032eec422e70d8eb3fe0482cdf99bcac49dfcec9e",
+    "7becd2a69d05a11ff1ac98ab811f775122d508ad3a5969864fcf8c596193a9fe",
+    "66868a08d92372c1f7bc979dd22c281ed31e7b4145a19e4c4b0f31efe41900c9",
+    "898afc3cf6eac03e62c6e1359d88602e937a851e57d8d288bb665e40836b5b8d",
+    "939547e6ae143f27f368af4bbf6112ea104cae9fbaa6455dcd41907f1958e66b",
+    "6faba124e0f05a3bb13a12ee40f50f16038f48d969b668223975cb526297081e",
+    "dcd57eca3d4979c41bb8fae87fda9493f1c9d6cd749c7f92022350b34479c098",
+    "8b9ad8bf1a40295fda245c4e571f4f298084bce8fe7e684580463d4aceca35b3"
+  ],
+  "attempts": [
+    {
+      "at": "2027-01-01T14:23:19.688Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-01T14:23:55.780Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-01T14:24:31.572Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-01T14:24:55.509Z",
+      "passed": true
+    }
+  ]
+}

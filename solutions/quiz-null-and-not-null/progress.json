@@ -1,0 +1,30 @@
+{
+  "id": "quiz-null-and-not-null",
+  "quizChecks": [
+    "4e6f5e39ee826ebcc7f228ee65aba7d584473bc2e7440f4f26ae56d6851708d8",
+    "dc22778c47c5087b01c14bb061ef216302a80065e97c877dc13de26bf15fae63",
+    "3cf07ff8f6dc23540ff01d38dbc9d66606723da5cde69e0fb26e4bfeabaaa834",
+    "ce7190d2ad5636cb07adda118d56a8e61f3fa515a5c16f3fafe94e4ca7e2c93f",
+    "326139e16e696540dbce1b218b82762ddb86547b91c77f9e9872dc952bc726d3",
+    "c8d58583d8abf3232058ff9f2e304d516ac6eb4720d768902dee8d55fadf8629",
+    "7cebed86ac54f3fba7a1c8cd6ba98e8605c472671e756a6a8159ee1d31c0e0b0",
+    "73221720f0769e038ced41bb0df5cbc31f0a61470b6de4cd3433bc9d7350250c",
+    "33db8723a45a732d7b96b74f4719e0e5f547ae01623c73b4a6796f185e174fcd",
+    "f00d0eef8f79518b2262744c4f6328825140991fb3bc0c0b41962a21d7d814d3",
+    "6cc58787e91c7b1cb21051d170627fed499b39794e33f393e9a0d67cda0095c2"
+  ],
+  "attempts": [
+    {
+      "at": "2027-01-01T15:02:35.455Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-01T15:03:57.723Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-01T15:04:01.726Z",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[
+  [
+    "Specify a condition that the data stored in a table must satisfy."
+  ],
+  [
+    "`price >= 0`"
+  ],
+  [
+    "`t`, which means TRUE."
+  ],
+  [
+    "`f`, which means FALSE."
+  ],
+  [
+    "`NULL`"
+  ],
+  [
+    "`TRUE`",
+    "`NULL`"
+  ],
+  [
+    "`'Corporate'`",
+    "`NULL`"
+  ],
+  [
+    "Combine `NOT NULL` and `CHECK` on the same column."
+  ],
+  [
+    "The name we've chosen for the constraint."
+  ],
+  [
+    "`products_price_check`"
+  ],
+  [
+    "PostgreSQL rejects the statement, because an existing row violates the constraint."
+  ],
+  [
+    "`customer_id` is the primary key.",
+    "The table lives in the `public` schema.",
+    "A customer can be stored without a segment."
+  ],
+  [
+    "The `CHECK` constraint on `segment`."
+  ],
+  [
+    "None. PostgreSQL would accept this customer."
+  ],
+  [
+    "The primary key."
+  ],
+  [
+    "The `NOT NULL` constraint on `name`."
+  ]
+]

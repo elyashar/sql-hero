@@ -22,7 +22,7 @@ The course runs on PostgreSQL 17 in an isolated virtual machine. You don’t nee
 
 ## Your progress
 
-32 of 124 solved.
+36 of 124 solved.
 
 ### Getting Started with SQL
 
@@ -34,11 +34,11 @@ The course runs on PostgreSQL 17 in an isolated virtual machine. You don’t nee
 | Meet PostgreSQL | Solved | 1 |
 | Quiz: Database Fundamentals | Solved | 4 |
 | Connecting to PostgreSQL | Solved | 1 |
-| Quiz: Connecting to PostgreSQL | Solved | 13 |
+| Quiz: Connecting to PostgreSQL | Solved | 15 |
 | Creating Users and Databases | Solved | 2 |
-| Quiz: Users and Databases | Solved | 1 |
+| Quiz: Users and Databases | Solved | 2 |
 | Your First SQL Query | Solved | 1 |
-| Quiz: Your First SQL Query | Solved | 3 |
+| Quiz: Your First SQL Query | Solved | 4 |
 
 ### Designing Your First Table
 
@@ -49,13 +49,13 @@ The course runs on PostgreSQL 17 in an isolated virtual machine. You don’t nee
 | Understanding Data Types | Solved | 1 |
 | Quiz: Choosing the Right Data Type | Solved | 2 |
 | Creating Your First Table | Solved | 1 |
-| Quiz: Creating a Table | — | 0 |
+| Quiz: Creating a Table | Solved | 4 |
 | Understanding NULL and NOT NULL | Solved | 1 |
-| Quiz: NULL and NOT NULL | — | 0 |
+| Quiz: NULL and NOT NULL | Solved | 3 |
 | Primary Keys and Unique Constraints | Solved | 1 |
-| Quiz: Primary Keys and Unique Constraints | — | 0 |
-| The CHECK Constraint | Solved | 1 |
-| Quiz: The CHECK Constraint | — | 0 |
+| Quiz: Primary Keys and Unique Constraints | Solved | 5 |
+| The CHECK Constraint | Solved | 2 |
+| Quiz: The CHECK Constraint | Solved | 24 |
 
 ### Working with Data
 
