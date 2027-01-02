@@ -1,0 +1,60 @@
+{
+  "id": "quiz-inserting-records",
+  "quizChecks": [
+    "645ce33741fa6ea2f8299981de002f05cf5e5cb303447e9a05b9d8fd1b65a920",
+    "35a556fdde795ddf4efe910696071cf7eea10472c85b87f114511e141ff11984",
+    "c126d5d1ea9800878b0f3b23c8ac4ec73f6eed3bf36dcec2080b957799327bf6",
+    "6e3e47cb1780d280ba52dce239acaf07fb7383244cec4d1827a4c3c11ff9918d",
+    "8096a0f55c604944a1fabfcb95f54a0cdd87ddef3454b5f671ec73417831384f",
+    "84c42707aaa9707fdf51aa3c89749a256bafc8d69168046aa326e0973c0ddf06",
+    "fd811111276584ba6e809a860d9eaaae3870ddfaaf9751d854689238fa139890",
+    "d5a52b04dcda7523d81abe47914b24add30555ea5481d8802813239c18948c6b",
+    "8a71bbe7e5a343a1c54765947206feb1046426b8ecabbd5dde4f7205844a7a41",
+    "bd50ff2bedcfb60f9788e8f084dd810af777fb4f74a19c63991bf4934035cdab",
+    "c4c042d2ced31c3f30f5d8c98e7c0b3aa7655598418638258cf662ee15706c63",
+    "699ba5205349dd11c039dc0d47ef51fc5e840ec250511c54e018f82ec8af05fc",
+    "ca7e3652b39db446fc351c00035187baeedae2b92180be6041d1d320798ca55d"
+  ],
+  "attempts": [
+    {
+      "at": "2027-01-02T13:53:44.261Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T13:53:55.827Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T13:54:28.418Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T13:54:33.023Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T13:54:36.607Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T13:55:29.641Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T13:55:58.156Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T13:56:09.485Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T13:56:57.430Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T13:57:03.229Z",
+      "passed": true
+    }
+  ]
+}

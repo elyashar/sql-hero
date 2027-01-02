@@ -29,7 +29,7 @@ Check your progress here 👉 [elyashar.github.io/sql-hero](https://elyashar.git
 
 ## Your progress
 
-36 of 124 solved.
+42 of 124 solved.
 
 ### Getting Started with SQL
 
@@ -68,18 +68,18 @@ Check your progress here 👉 [elyashar.github.io/sql-hero](https://elyashar.git
 
 | Exercise | Result | Attempts |
 | --- | --- | --- |
-| Inserting Your First Records | Solved | 1 |
-| Quiz: Inserting Records | — | 0 |
+| Inserting Your First Records | Solved | 3 |
+| Quiz: Inserting Records | Solved | 10 |
 | Missing Values and Apostrophes | Solved | 1 |
-| Quiz: Missing Values and Apostrophes | — | 0 |
+| Quiz: Missing Values and Apostrophes | Solved | 17 |
 | Finding Specific Records | Solved | 1 |
-| Quiz: Finding Specific Records | — | 0 |
+| Quiz: Finding Specific Records | Solved | 4 |
 | Updating Records | Solved | 1 |
-| Quiz: Updating Records | — | 0 |
+| Quiz: Updating Records | Solved | 11 |
 | Deleting Records | Solved | 1 |
-| Quiz: Deleting Records | — | 0 |
+| Quiz: Deleting Records | Solved | 5 |
 | Transactions and Rollbacks | Solved | 1 |
-| Quiz: Transactions and Rollbacks | — | 0 |
+| Quiz: Transactions and Rollbacks | Solved | 3 |
 | Practical Exercise: Customer Maintenance | Solved | 1 |
 
 ### Building a Relational Database

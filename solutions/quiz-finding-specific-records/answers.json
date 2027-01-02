@@ -1,0 +1,31 @@
+[
+  [
+    "`SELECT name, segment FROM customers;`"
+  ],
+  [
+    "The `WHERE` clause."
+  ],
+  [
+    "A condition. PostgreSQL evaluates it for each row."
+  ],
+  [
+    "True."
+  ],
+  [
+    "It contains two rows.",
+    "It contains a single column."
+  ],
+  [
+    "PostgreSQL would report that there's no column called `corporate`."
+  ],
+  [
+    "Zero."
+  ],
+  [
+    "Four."
+  ],
+  [
+    "`WHERE segment IS NULL`",
+    "`WHERE customer_id = 'LS-17230'`"
+  ]
+]

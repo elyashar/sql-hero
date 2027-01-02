@@ -1,0 +1,38 @@
+[
+  [
+    "A group of SQL statements treated as a single unit. We keep all of their changes or none of them."
+  ],
+  [
+    "`COMMIT;`"
+  ],
+  [
+    "`ROLLBACK;`"
+  ],
+  [
+    "We're inside a transaction.",
+    "The changes we've made since `BEGIN` haven't been saved yet.",
+    "Executing `ROLLBACK;` would discard those changes."
+  ],
+  [
+    "No. The deletion was committed as soon as it succeeded, so there's no transaction to roll back."
+  ],
+  [
+    "One. We can already see the deletion in our own session."
+  ],
+  [
+    "The table contains the same three rows we started with.",
+    "The test record is still in the table.",
+    "Seth Vernon isn't in the table."
+  ],
+  [
+    "Execute `ROLLBACK;` and start again. Seth's insert is discarded as well."
+  ],
+  [
+    "No. We never executed `COMMIT;`, so our changes were discarded when the session ended."
+  ],
+  [
+    "Lycoris and Vivek now belong to the Consumer segment.",
+    "Jack still belongs to the Corporate segment.",
+    "A new connection will see the updated segments."
+  ]
+]

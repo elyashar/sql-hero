@@ -1,0 +1,31 @@
+[
+  [
+    "`'Jack O''Briant'`"
+  ],
+  [
+    "`Sarah O'Connor`"
+  ],
+  [
+    "`psql` is waiting for us to close a string. The apostrophe in `O'Briant` ended Jack's name too soon."
+  ],
+  [
+    "`NULL`"
+  ],
+  [
+    "PostgreSQL would reject the statement."
+  ],
+  [
+    "PostgreSQL would reject the row. `'NULL'` is a string of four letters, and it isn't one of the three segments."
+  ],
+  [
+    "Leave `segment` out of the column list.",
+    "Supply `NULL`, without quotes, for the segment."
+  ],
+  [
+    "PostgreSQL would reject the row because a customer can't have a missing name."
+  ],
+  [
+    "Her segment is `NULL`. By default, `psql` displays missing values as blanks.",
+    "`\\pset null '[NULL]'` would make missing values easier to spot for the rest of our session."
+  ]
+]

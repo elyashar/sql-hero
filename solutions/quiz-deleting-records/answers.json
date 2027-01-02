@@ -1,0 +1,25 @@
+[
+  [
+    "It would delete both Melanies and respond with `DELETE 2`."
+  ],
+  [
+    "`DELETE FROM customers WHERE customer_id = 'TEST-017';`"
+  ],
+  [
+    "`DELETE` always removes entire rows."
+  ],
+  [
+    "`SELECT * FROM customers WHERE customer_id = 'TEST-017';`"
+  ],
+  [
+    "`DELETE 1`, followed by `DELETE 0`."
+  ],
+  [
+    "Three rows. The test record would keep its ID and its name, and lose its segment."
+  ],
+  [
+    "The table still has its three columns.",
+    "The table contains zero rows.",
+    "The primary key and the other constraints are still in place."
+  ]
+]

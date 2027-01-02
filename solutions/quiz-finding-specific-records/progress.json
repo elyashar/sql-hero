@@ -1,0 +1,32 @@
+{
+  "id": "quiz-finding-specific-records",
+  "quizChecks": [
+    "7e624e6d0b7f752ca0a7d63077b4c28b6220c4d11413a2852a7c6d8ce9d4842d",
+    "865a59eb7f5b26f9c59363e6f1c731ff70c4f319a12f04b87847b13e2e15ac96",
+    "8c5b4127f03195d932f1248ce0f62f1a87af569e46cbd03f500316d1991374c2",
+    "85c5fb1b1c01186300e4e8e0336d2e3d326086f822503c529e5c950cae443e3f",
+    "5f2a899b3398e546469b5bdd2ad5855c295230c465bce6797476d29726e0886e",
+    "dd7ad3a948da908343258016b72f152322470744db882f62e2b0fd8154bbb5d4",
+    "06d12e3dcadb6b148959bd96788a1f55b12a4f38400fefab1dd5263e32678df9",
+    "0fd135eb8b9652d0fc0a072cd4660fdbc33ce4e8cf8f10f2bce057c67f944a13",
+    "da0da9b78b64db97c611656621bf4a1e7d81569b783ad6fa8ddbc7d562b4b987"
+  ],
+  "attempts": [
+    {
+      "at": "2027-01-02T14:27:37.745Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T14:27:50.603Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T14:28:11.955Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T14:28:36.325Z",
+      "passed": true
+    }
+  ]
+}

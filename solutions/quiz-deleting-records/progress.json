@@ -1,0 +1,34 @@
+{
+  "id": "quiz-deleting-records",
+  "quizChecks": [
+    "0e7e2b3a03696c7c888b1be04f447bb65570e0ce98b636ed9d3d37c34f94b94e",
+    "78aec90e24ccd1744b0c9a6fef6dfa35e32a13ee7e6a426bd9c5be0a12cde477",
+    "4cd358f061c7ad80e81529b16eec047d3f6f233833a8587cf4651723ef52fc64",
+    "e31c76286d0ffffbe5e955ad569983221790b5f6c0d66961cae81dfd722766ff",
+    "f441aa34df2aaf2be3d593337af18ba9a731be5ed431e6c153bed325545899e5",
+    "6fb6a5e04eb8ef1f67c7b1727854b0646829c7dfb60d3592cc0a7c3716660819",
+    "4b8cb82baf7cd80489f747c101fd4a3a0f988ac344f85c7538d6d15a990e3665"
+  ],
+  "attempts": [
+    {
+      "at": "2027-01-02T14:54:23.301Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T14:54:30.269Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T14:54:41.001Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T14:54:43.297Z",
+      "passed": false
+    },
+    {
+      "at": "2027-01-02T14:55:12.258Z",
+      "passed": true
+    }
+  ]
+}

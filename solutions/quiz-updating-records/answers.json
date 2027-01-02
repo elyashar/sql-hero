@@ -1,0 +1,37 @@
+[
+  [
+    "PostgreSQL would reject the row because her customer ID already exists. To modify a record, we use `UPDATE`."
+  ],
+  [
+    "The `SET` clause."
+  ],
+  [
+    "`UPDATE customers SET segment = 'Corporate' WHERE customer_id = 'ME-17320';`"
+  ],
+  [
+    "Our primary key guarantees that the ID matches at most one customer. Nothing prevents two customers from sharing a name."
+  ],
+  [
+    "`SELECT * FROM customers WHERE segment = 'Home Office';`"
+  ],
+  [
+    "`UPDATE 2`"
+  ],
+  [
+    "All five customers would belong to the Consumer segment."
+  ],
+  [
+    "PostgreSQL would reject the statement and nobody's segment would change."
+  ],
+  [
+    "`UPDATE 0`"
+  ],
+  [
+    "`UPDATE customers SET segment = NULL WHERE customer_id = 'JO-15145';`"
+  ],
+  [
+    "PostgreSQL responds with `UPDATE 2`.",
+    "A query using `WHERE segment IS NULL` no longer finds anyone.",
+    "Lycoris now belongs to the Consumer segment."
+  ]
+]

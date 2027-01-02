@@ -1,0 +1,43 @@
+[
+  [
+    "Two. We store each customer once, however many products they've bought."
+  ],
+  [
+    "The column list. It names the columns we're providing values for."
+  ],
+  [
+    "`INSERT INTO`",
+    "`VALUES`"
+  ],
+  [
+    "One row has been inserted."
+  ],
+  [
+    "`INSERT 0 2`"
+  ],
+  [
+    "Mick would be inserted. The line with Maria would cause a syntax error."
+  ],
+  [
+    "Mick Brown, with the ID `MB-18085`, in the Consumer segment."
+  ],
+  [
+    "No. Every constraint is satisfied, so we'd store a customer whose ID is `Darren Powers`."
+  ],
+  [
+    "PostgreSQL would reject the row because `MB-18085` isn't one of our three segments."
+  ],
+  [
+    "`'149.99'`",
+    "`'NULL'`"
+  ],
+  [
+    "Report that there's no column called `PO-19195`."
+  ],
+  [
+    "PostgreSQL would reject the row because the customer ID already exists."
+  ],
+  [
+    "No. SQL doesn't guarantee an order unless we ask for one with `ORDER BY`."
+  ]
+]
